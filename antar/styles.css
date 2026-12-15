@@ -202,6 +202,7 @@ h2 {
 
 .btn:hover { background: #232836; border-color: rgba(238, 240, 245, 0.2); }
 .btn:active { transform: scale(0.98); }
+.btn[hidden] { display: none; }
 
 .btn.primary {
   background: var(--gold);
@@ -671,27 +672,6 @@ h2 {
 .toggle:hover { color: var(--text-2); }
 .toggle[aria-pressed="true"] { background: var(--raised); color: var(--text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--text-3);
-  white-space: nowrap;
-}
-
-.status-pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--text-3);
-}
-
-.status-pill.live::before { background: var(--theme); }
-.status-pill.demo::before { background: var(--gold); }
-
 .ref-note {
   flex: 1 1 100%;
   padding-top: 8px;
@@ -1044,7 +1024,6 @@ body.show-score .chapter-score.score-only { display: inline; }
   .ov-note { margin-top: 2px; font-size: 12px; line-height: 16px; }
   .ov-caption { font-size: 13px; line-height: 18px; }
 
-  .status-pill { margin-left: 0; }
   .tl-chapter { padding: 0 4px; }
   .tl-chapter .tl-title { display: none; }
   .tl-chapter.active .tl-title { display: inline; }

@@ -57,7 +57,6 @@
     demoBtn: $("demoBtn"),
     notesBtn: $("notesBtn"),
     overlayBtn: $("overlayBtn"),
-    statusPill: $("statusPill"),
     curTime: $("curTime"),
     durTime: $("durTime"),
     timeline: $("timeline"),
@@ -355,25 +354,17 @@
 
   }
 
+  // The demo clock is only a fallback for when the YouTube video can't load
+  // (opened from disk, embed blocked, very slow network). Its play/pause button
+  // appears only then; with the video playing there is nothing to choose.
   function updateModeUI() {
-    els.statusPill.classList.remove("live", "demo");
-    if (state.mode === "youtube") {
-      els.statusPill.textContent = "YouTube player";
-      els.statusPill.classList.add("live");
-      els.demoBtn.textContent = "Preview with demo clock";
-      els.demoBtn.classList.remove("primary");
-    } else if (state.mode === "demo") {
-      els.statusPill.textContent = state.demoPlaying ? "Demo clock · playing" : "Demo clock · paused";
-      els.statusPill.classList.add("demo");
-      if (state.playerReady) {
-        els.demoBtn.textContent = "Back to YouTube video";
-        els.demoBtn.classList.remove("primary");
-      } else {
-        els.demoBtn.textContent = state.demoPlaying ? "Pause demo clock" : "Play demo clock";
-        els.demoBtn.classList.add("primary");
-      }
-    } else {
-      els.statusPill.textContent = "Loading player";
+    const fallback = state.mode === "demo";
+    els.demoBtn.hidden = !fallback;
+    if (fallback) {
+      els.demoBtn.textContent = state.playerReady
+        ? "Back to the video"
+        : (state.demoPlaying ? "Pause demo clock" : "Play demo clock");
+      els.demoBtn.classList.add("primary");
     }
   }
 
@@ -673,10 +664,7 @@
   });
 
   els.demoBtn.addEventListener("click", function () {
-    if (state.mode === "youtube") {
-      const cur = getYouTubeRelTime();
-      enterDemoFrom(cur == null ? state.lastTime : cur, true, true);
-    } else if (state.mode === "demo") {
+    if (state.mode === "demo") {
       if (state.playerReady) {
         state.userChoseDemo = false;
         state.demoPlaying = false;
@@ -688,8 +676,6 @@
         state.demoPlaying = !state.demoPlaying;
         updateModeUI();
       }
-    } else {
-      enterDemoFrom(state.demoTime, true, true);
     }
   });
 
