@@ -1,32 +1,41 @@
 /* Antar · Movement IV — annotated listening
-   Direction: a concert hall at night. Warm graphite surfaces, one brass-gold accent,
-   colour saved for the orchestra map. Signature: boxed rehearsal marks for chapters. */
+   Theme: Night score. Ink-neutral page, an ink-blue broadcast band for the captions,
+   amber for the primary action and the melody, one colour per cue type.
+   Signature: boxed rehearsal marks for chapters. */
 
 :root {
-  --deep: #12110f;
-  --bg: #161513;
-  --card: #1c1a18;
-  --raised: #262421;
-  --hair: rgba(239, 233, 222, 0.08);
-  --hair-strong: rgba(239, 233, 222, 0.14);
+  --deep: #07080d;
+  --bg: #0b0d14;
+  --card: #11141c;
+  --raised: #1a1e28;
+  --hair: rgba(238, 240, 245, 0.08);
+  --hair-strong: rgba(238, 240, 245, 0.14);
 
-  --text: #efe9de;
-  --text-2: #aaa398;
-  --text-3: #8a847a;
+  --text: #eef0f5;
+  --text-2: #a3a9b8;
+  --text-3: #7a8296;
 
-  --gold: #e6b450;
-  --gold-soft: rgba(230, 180, 80, 0.14);
-  --on-gold: #1f1b16;
-  --sage: #9cc2a4;
+  /* amber: primary action, the melody seat, the playhead */
+  --gold: #f2b544;
+  --gold-hover: #f6c25f;
+  --on-gold: #1a1203;
 
-  /* cue types: only story and theme get their own colour */
-  --story: var(--gold);
-  --theme: var(--sage);
-  --note: #7d776e;
-  --tip: var(--note);
-  --instrument: var(--note);
-  --form: var(--note);
-  --craft: var(--note);
+  /* caption band over the video */
+  --band: rgba(24, 62, 128, 0.92);
+  --band-text: #ffffff;
+  --band-sub: rgba(225, 235, 255, 0.8);
+
+  /* orchestra map */
+  --seat-active: #223a63;
+  --seat-active-dot: #4a6da8;
+
+  /* one colour per cue type */
+  --story: #f2b544;
+  --theme: #4fd1c5;
+  --tip: #9cc3ff;
+  --instrument: #ff9a6b;
+  --form: #b9a6ff;
+  --craft: #f28cb8;
 
   --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --serif: "Newsreader", Georgia, "Iowan Old Style", "Times New Roman", serif;
@@ -178,7 +187,7 @@ h2 {
   transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease);
 }
 
-.btn:hover { background: #2e2b28; border-color: rgba(239, 233, 222, 0.2); }
+.btn:hover { background: #232836; border-color: rgba(238, 240, 245, 0.2); }
 .btn:active { transform: scale(0.98); }
 
 .btn.primary {
@@ -188,7 +197,7 @@ h2 {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.btn.primary:hover { background: #edc062; border-color: #edc062; }
+.btn.primary:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
 
 /* ---------- Player ---------- */
 .player-card { overflow: hidden; border-radius: 8px; background: var(--deep); }
@@ -206,7 +215,7 @@ h2 {
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(to bottom, transparent 0, transparent 15px, rgba(239, 233, 222, 0.03) 16px);
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 15px, rgba(238, 240, 245, 0.03) 16px);
   pointer-events: none;
   z-index: 0;
 }
@@ -282,12 +291,12 @@ h2 {
   transition: background-color 150ms var(--ease), transform 150ms var(--ease);
 }
 
-.unmute-btn:hover { background: #edc062; }
+.unmute-btn:hover { background: var(--gold-hover); }
 .unmute-btn:active { transform: scale(0.98); }
 .unmute-btn[hidden] { display: none; }
 
 /* Mobile fallback: a label, not a button, so taps reach YouTube's own play button */
-.unmute-btn.hint { pointer-events: none; background: rgba(22, 21, 19, 0.92); border-color: var(--hair-strong); color: var(--text-2); box-shadow: none; font-weight: 500; }
+.unmute-btn.hint { pointer-events: none; background: rgba(11, 13, 20, 0.92); border-color: var(--hair-strong); color: var(--text-2); box-shadow: none; font-weight: 500; }
 .unmute-btn.hint .icon { display: none; }
 
 /* ---------- Caption card over the video ---------- */
@@ -307,8 +316,8 @@ h2 {
 
 .overlay-inner {
   --kind-color: var(--gold);
-  background: rgba(22, 21, 19, 0.94);
-  border: 1px solid var(--hair-strong);
+  background: var(--band);
+  color: var(--band-text);
   border-radius: 12px;
   padding: 12px clamp(12px, 2vw, 20px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -328,11 +337,14 @@ h2 {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--text-2);
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--kind-color);
+  color: #0b0d14;
+  font-weight: 600;
 }
 
-.ov-tag::before,
 .legend-dot::before,
 .cue-dot {
   content: "";
@@ -349,7 +361,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--text-2);
+  color: var(--band-sub);
   white-space: nowrap;
   overflow: hidden;
 }
@@ -360,7 +372,7 @@ h2 {
 .ov-counter {
   flex: none;
   margin-left: auto;
-  color: var(--text-3);
+  color: var(--band-sub);
   font-variant-numeric: tabular-nums;
 }
 
@@ -368,7 +380,7 @@ h2 {
   margin: 0 0 4px;
   font-size: 13px;
   line-height: 20px;
-  color: var(--text-2);
+  color: var(--band-sub);
 }
 
 .ov-role:empty { display: none; }
@@ -378,7 +390,7 @@ h2 {
   font-size: clamp(15px, 1.8vw, 20px);
   line-height: 1.35;
   font-weight: 500;
-  color: var(--text);
+  color: var(--band-text);
   text-wrap: balance;
 }
 
@@ -386,7 +398,7 @@ h2 {
   margin: 4px 0 0;
   font-size: 13px;
   line-height: 20px;
-  color: var(--text-3);
+  color: var(--band-sub);
   display: none;
 }
 
@@ -410,7 +422,7 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.ov-chapter .mark { min-width: 16px; height: 16px; font-size: 12px; color: var(--gold); }
+.ov-chapter .mark { min-width: 16px; height: 16px; font-size: 12px; }
 
 /* ---------- Orchestra ---------- */
 .stage-card {
@@ -462,7 +474,7 @@ h2 {
 .seat.sect-perc text { font-size: 6.5px; }
 
 /* playing: the seat warms, as if a light came up over it */
-.seat.active .shape { fill: #4a3f2c; }
+.seat.active .shape { fill: var(--seat-active); }
 .seat.active text { fill: var(--text); }
 
 /* carrying the melody: full stage light */
@@ -495,7 +507,7 @@ h2 {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #4a3f2c;
+  background: var(--seat-active-dot);
 }
 
 .chip.lead { color: var(--text); }
@@ -529,8 +541,8 @@ h2 {
 
 .tl-chapter .mark { min-width: 16px; height: 16px; font-size: 12px; }
 .tl-chapter .tl-title { overflow: hidden; text-overflow: ellipsis; }
-.tl-chapter:hover { color: var(--text); background: rgba(239, 233, 222, 0.03); }
-.tl-chapter.active { color: var(--text); background: rgba(239, 233, 222, 0.05); }
+.tl-chapter:hover { color: var(--text); background: rgba(238, 240, 245, 0.03); }
+.tl-chapter.active { color: var(--text); background: rgba(238, 240, 245, 0.05); }
 .tl-chapter.active .mark { color: var(--gold); }
 
 .timeline {
@@ -550,7 +562,7 @@ h2 {
   top: 0;
   bottom: 0;
   width: 0%;
-  background: rgba(239, 233, 222, 0.06);
+  background: rgba(238, 240, 245, 0.06);
   box-shadow: inset -2px 0 0 var(--gold);
   pointer-events: none;
 }
@@ -671,7 +683,7 @@ h2 {
   background: var(--text-3);
 }
 
-.status-pill.live::before { background: var(--sage); }
+.status-pill.live::before { background: var(--theme); }
 .status-pill.demo::before { background: var(--gold); }
 
 .ref-note {
@@ -726,7 +738,7 @@ h2 {
 }
 
 .chapter-item .mark { margin-top: 1px; color: var(--text-3); }
-.chapter-item:hover { background: rgba(239, 233, 222, 0.03); }
+.chapter-item:hover { background: rgba(238, 240, 245, 0.03); }
 .chapter-item.active { background: var(--raised); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
 .chapter-item.active .mark { color: var(--gold); }
 .chapter-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
@@ -808,11 +820,11 @@ h2 {
   overflow-y: auto;
   flex: 1;
   scrollbar-width: thin;
-  scrollbar-color: rgba(239, 233, 222, 0.14) transparent;
+  scrollbar-color: rgba(238, 240, 245, 0.14) transparent;
 }
 
 .cue-list::-webkit-scrollbar { width: 8px; }
-.cue-list::-webkit-scrollbar-thumb { background: rgba(239, 233, 222, 0.14); border-radius: 8px; }
+.cue-list::-webkit-scrollbar-thumb { background: rgba(238, 240, 245, 0.14); border-radius: 8px; }
 
 .cue-item {
   --kind-color: var(--gold);
@@ -826,7 +838,7 @@ h2 {
   transition: background-color 150ms var(--ease);
 }
 
-.cue-item:hover { background: rgba(239, 233, 222, 0.03); }
+.cue-item:hover { background: rgba(238, 240, 245, 0.03); }
 .cue-item:focus-visible { box-shadow: inset 0 0 0 2px var(--gold); }
 
 .cue-item.active {
@@ -911,7 +923,8 @@ h2 {
 .score-only { display: none; }
 body.show-score .score-only { display: block; }
 body.show-score .chapter-score.score-only { display: inline; }
-.cue-score, .ov-score { margin: 4px 0 0; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.cue-score { margin: 4px 0 0; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ov-score { margin: 4px 0 0; font-size: 12px; color: var(--band-sub); font-variant-numeric: tabular-nums; }
 
 /* ---------- Footer ---------- */
 .foot {
@@ -931,7 +944,7 @@ body.show-score .chapter-score.score-only { display: inline; }
 .foot a:hover { color: var(--text); }
 .foot .src { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .made-by { flex: 1 1 100%; }
-.made-by a[data-next-piece] { color: var(--gold); text-decoration-color: rgba(230, 180, 80, 0.4); }
+.made-by a[data-next-piece] { color: var(--gold); text-decoration-color: rgba(242, 181, 68, 0.4); }
 
 /* ---------- "Which piece next?" nudge ---------- */
 .next-nudge {
@@ -967,7 +980,7 @@ body.show-score .chapter-score.score-only { display: inline; }
   cursor: pointer;
 }
 
-.next-nudge-close:hover { color: var(--text); background: rgba(239, 233, 222, 0.06); }
+.next-nudge-close:hover { color: var(--text); background: rgba(238, 240, 245, 0.06); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {

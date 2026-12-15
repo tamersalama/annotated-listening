@@ -165,12 +165,7 @@
     const marks = [0, DURATION / 4, DURATION / 2, (3 * DURATION) / 4, DURATION];
     els.timelineLabels.innerHTML = marks.map((t) => `<span>${fmt(t)}</span>`).join("");
 
-    // Only story and theme carry their own colour; the other cue types share one neutral.
-    const legend = [
-      { label: "Story", color: "var(--story)" },
-      { label: "Theme", color: "var(--theme)" },
-      { label: "Listening tips, instruments, form and craft", color: "var(--note)" }
-    ];
+    const legend = Object.values(KIND);
     els.timelineLegend.innerHTML = legend.map((k) =>
       `<span class="legend-dot" style="--kind-color:${k.color}">${esc(k.label)}</span>`).join("");
 
