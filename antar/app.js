@@ -17,8 +17,7 @@
 
   const cues = DATA.cues.map((c) => {
     const k = KIND[c.kind] || KIND.story;
-    const kindLabel = c.interpretation ? k.label + " · one way to hear it" : k.label;
-    return Object.assign({}, c, { color: k.color, kindLabel: kindLabel });
+    return Object.assign({}, c, { color: k.color, kindLabel: k.label });
   });
   const STORY = DATA.story || { intro: null, chapters: [] };
   const chapters = STORY.chapters;

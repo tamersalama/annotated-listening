@@ -48,5 +48,5 @@ uv run --no-project --python 3.12 antar/build.py
 
   This writes `antar-mvt4.annotations.json` and `annotations.js`, and fails if a cue names an unknown seat or uses cellos/basses after their *tacet al fine*.
 - Cue kinds: `story`, `theme`, `tip`, `instrument`, `form`, `craft`. Seats: `flutes`, `oboes` (incl. cor anglais), `clarinets`, `bassoons`, `horns`, `trumpets`, `trombones`, `timpani`, `harp`, `violins1`, `violins2`, `violas`, `cellos`, `basses`, or `all`.
-- **Story layer:** `cues.source.json` → `story` holds the intro card text and six chapters (each `from`/`to` score marks). Chapters show as a band over the timeline, a chapter list, and a chapter line in the caption overlay. Story cues carry `interpretation: true` and are labelled "one way to hear it".
+- **Story layer:** `cues.source.json` → `story` holds the intro card text and six chapters (each `from`/`to` score marks). Chapters show as a band over the timeline, a chapter list, and a chapter line in the caption overlay. Story cues carry `interpretation: true`; the page labels them simply "Story", and the chapter list notes that story readings are one way to hear it.
 - **Score details** (rehearsal letter / page) are hidden by default; the "Score details" button shows them (remembered per browser).
