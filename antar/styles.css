@@ -87,8 +87,7 @@ a { color: inherit; }
   grid-template-areas:
     "eyebrow btn"
     "title   btn"
-    "sub     sub"
-    "meta    meta";
+    "sub     sub";
   column-gap: 24px;
   margin-bottom: 24px;
 }
@@ -97,7 +96,6 @@ a { color: inherit; }
 .hero .eyebrow { grid-area: eyebrow; }
 .hero h1 { grid-area: title; max-width: 760px; }
 .hero p.sub { grid-area: sub; }
-.hero-meta { grid-area: meta; }
 .hero .next-btn { grid-area: btn; align-self: end; margin-bottom: 18px; }
 .next-btn .lbl-short { display: none; }
 
@@ -127,15 +125,6 @@ h1 cite { font-style: italic; }
   line-height: 24px;
 }
 
-.hero-meta {
-  margin: 12px 0 0;
-  font-size: 13px;
-  color: var(--text-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-meta span { color: var(--text-2); }
-
 /* ---------- Surfaces ---------- */
 /* Only the video and the scrolling cue sheet are framed; everything else is a
    plain section on the page, separated by hairline rules. */
@@ -150,13 +139,26 @@ h2 {
 }
 
 /* ---------- Layout ---------- */
-/* Prime row: the video and the orchestra side by side at one height */
+/* Prime row: the video frame on the left; the orchestra map and the player
+   controls stacked on the right, together as tall as the frame. */
 .prime {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 16px;
   align-items: stretch;
   margin-bottom: 16px;
+}
+
+.prime .player-card { grid-column: 1; grid-row: 1 / span 2; }
+.prime .stage-card { grid-column: 2; grid-row: 1; }
+.prime .controls-card { grid-column: 2; grid-row: 2; }
+
+.controls-card {
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
 }
 
 .layout {
@@ -522,7 +524,7 @@ h2 {
 .stage-role b { color: var(--text); font-weight: 500; }
 
 /* ---------- Transport: chapters, timeline, controls ---------- */
-.transport-card { padding: 16px 0 0; }
+.transport-card { padding: 8px 0 16px; border-bottom: 1px solid var(--hair); }
 
 .timeline-chapters { position: relative; height: 24px; margin-bottom: 8px; }
 
@@ -628,11 +630,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  margin-top: 16px;
-  padding: 12px 0;
-  border-top: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
+  gap: 12px;
 }
 
 .clock {
@@ -696,6 +694,8 @@ h2 {
 
 .ref-note {
   flex: 1 1 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--hair);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -996,14 +996,15 @@ body.show-score .chapter-score.score-only { display: inline; }
   .side-col { position: static; }
   .script-card { max-height: 560px; min-height: 0; }
 
-  /* Stacked: video frame, then the timeline, then the orchestra. The frame
-     sticks to the top while the rest scrolls under it. */
+  /* Stacked: video frame, orchestra map, timeline, then the controls. The
+     frame sticks to the top while the rest scrolls under it. */
   main { display: flex; flex-direction: column; }
   .prime { display: contents; }
-  .player-card { order: 1; position: sticky; top: 0; z-index: 20; margin-bottom: 8px; }
-  .transport-card { order: 2; margin-bottom: 16px; }
-  .stage-card { order: 3; max-width: 480px; margin: 0 auto; width: 100%; }
-  .layout { order: 4; }
+  .player-card { order: 1; position: sticky; top: 0; z-index: 20; margin-bottom: 12px; }
+  .stage-card { order: 2; max-width: 480px; margin: 0 auto 8px; width: 100%; }
+  .transport-card { order: 3; border-bottom: 0; padding-bottom: 12px; }
+  .controls-card { order: 4; }
+  .layout { order: 5; }
 }
 
 @media (max-width: 640px) {
@@ -1017,7 +1018,6 @@ body.show-score .chapter-score.score-only { display: inline; }
   .next-btn .lbl-long { display: none; }
   .next-btn .lbl-short { display: inline; }
   .hero p.sub { font-size: 14px; line-height: 20px; }
-  .hero-meta { display: none; }
 
   .stage-card { gap: 4px; }
   .cast-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -1026,7 +1026,16 @@ body.show-score .chapter-score.score-only { display: inline; }
   /* Frame and band, compact. The note is off by default here
      (the Notes toggle turns it on). */
   .player-card { padding: 4px; border-radius: 10px; }
-  .frame-strip { height: 32px; padding: 0 4px 4px; }
+  .frame-strip { display: none; }
+
+  /* "Tap to unmute" rides on the band's top-right corner, over the cue pill */
+  .overlay { position: relative; }
+  .overlay .unmute-btn { position: absolute; top: 5px; right: 8px; z-index: 2; height: 20px; padding: 0 8px; gap: 6px; font-size: 11px; border-radius: 4px; }
+  .overlay .unmute-btn .icon { width: 14px; height: 14px; }
+  .overlay .unmute-btn.hint { padding: 0 8px; background: var(--band); }
+  .hide-overlay .overlay { display: flex !important; justify-content: flex-end; }
+  .hide-overlay .overlay-inner { display: none; }
+  .hide-overlay .overlay .unmute-btn { position: static; }
   .overlay { margin-top: 4px; }
   .overlay-inner { padding: 6px 8px 8px; border-radius: 6px; }
   .ov-top { margin-bottom: 2px; font-size: 11px; }
@@ -1035,8 +1044,6 @@ body.show-score .chapter-score.score-only { display: inline; }
   .ov-note { margin-top: 2px; font-size: 12px; line-height: 16px; }
   .ov-caption { font-size: 13px; line-height: 18px; }
 
-  .transport-card { padding-top: 12px; }
-  .player-bar { margin-top: 12px; }
   .status-pill { margin-left: 0; }
   .tl-chapter { padding: 0 4px; }
   .tl-chapter .tl-title { display: none; }

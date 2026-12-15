@@ -27,6 +27,7 @@
   const mark = (n) => '<span class="mark">' + n + '</span>';
 
   const $ = (id) => document.getElementById(id);
+  const PHONE = window.matchMedia ? window.matchMedia("(max-width: 640px)") : { matches: false };
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -111,9 +112,6 @@
     els.chapterList.addEventListener("click", jump);
     els.chapterList.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(e); } });
     els.timelineChapters.addEventListener("click", jump);
-    const bc = $("badge-chapters"), bq = $("badge-cues");
-    if (bc) bc.textContent = String(chapters.length);
-    if (bq) bq.textContent = String(cues.length);
   }
 
   let activeChapterId = null;
@@ -213,7 +211,7 @@
     replayEndAt: null,
     lastTs: 0,
     // Notes start off on phones (the band is already tall there), on elsewhere.
-    notesOn: !(window.matchMedia && window.matchMedia("(max-width: 640px)").matches),
+    notesOn: !PHONE.matches,
     ytMuted: true,          // mirrors the player's reported state (infoDelivery.muted), never guessed
     tapHint: false          // mobile fallback: ask for a tap on YouTube's own play button
   };
@@ -567,6 +565,13 @@
     if (data.event === "infoDelivery" && data.info) {
       if (typeof data.info.currentTime === "number") yt.currentTime = data.info.currentTime;
       if (typeof data.info.playerState === "number") yt.playerState = data.info.playerState;
+      // Show the video's own YouTube title in the frame strip once the player reports it.
+      const vd = data.info.videoData;
+      if (vd && vd.title && !yt.titleShown) {
+        yt.titleShown = true;
+        const ft = $("frame-title");
+        if (ft) ft.textContent = vd.author ? vd.title + " · " + vd.author : vd.title;
+      }
       let soundChanged = false;
       if (typeof data.info.muted === "boolean") {
         yt.mutedKnown = true;
@@ -703,6 +708,16 @@
 
   els.notesBtn.setAttribute("aria-pressed", String(state.notesOn));
   els.overlay.classList.toggle("show-notes", state.notesOn);
+
+  // "Tap to unmute" sits in the frame strip on wider screens; on phones the strip
+  // is hidden and the button rides on the top-right of the caption band instead.
+  function placeUnmute() {
+    const host = PHONE.matches ? els.overlay : $("frame-strip");
+    if (host && els.unmuteBtn.parentNode !== host) host.appendChild(els.unmuteBtn);
+  }
+  placeUnmute();
+  if (PHONE.addEventListener) PHONE.addEventListener("change", placeUnmute);
+  else if (PHONE.addListener) PHONE.addListener(placeUnmute);
 
   els.notesBtn.addEventListener("click", function () {
     state.notesOn = !state.notesOn;

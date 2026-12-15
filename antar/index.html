@@ -32,7 +32,6 @@
         <p class="sub">
           “The Joy of Love.” A listener’s guide, timed to the music.
         </p>
-        <p class="hero-meta" aria-label="Summary"><span id="badge-chapters">6</span> chapters · <span id="badge-cues">21</span> cues · timed to the score</p>
       </div>
       <button class="btn next-btn" type="button" data-next-piece aria-label="Which piece next?"><span class="lbl-long">Which piece next?</span><span class="lbl-short">Next piece?</span></button>
     </header>
@@ -40,8 +39,8 @@
     <main>
       <section class="prime" aria-label="Annotated player">
         <div class="card player-card">
-          <div class="frame-strip">
-            <span class="frame-ref">Rotterdam Philharmonic · David Zinman</span>
+          <div class="frame-strip" id="frame-strip">
+            <span class="frame-ref" id="frame-title">Rimsky-Korsakov — Antar, Movement IV · Rotterdam Philharmonic · David Zinman</span>
             <button class="unmute-btn" id="unmute-btn" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A2 2 0 0 1 5 8.2H3a1 1 0 0 0-1 1v5.6a1 1 0 0 0 1 1h2a2 2 0 0 1 1.4.6l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg><span id="unmute-label">Tap to unmute</span></button>
           </div>
           <div class="stage" id="stage">
@@ -99,16 +98,8 @@
           </div>
           <p class="stage-role" id="stage-role" aria-live="polite"></p>
         </div>
-      </section>
 
-      <div class="card transport-card">
-          <div class="timeline-chapters" id="timeline-chapters" aria-label="Story chapters"></div>
-          <div class="timeline" id="timeline" role="slider" aria-label="Movement timeline (click to seek)" aria-valuemin="0" aria-valuemax="496" aria-valuenow="0" tabindex="0">
-            <div class="progress" id="progress"></div>
-            <div class="timeline-cues" id="timeline-cues"></div>
-          </div>
-          <div class="timeline-labels" id="timeline-labels" aria-hidden="true"></div>
-          <div class="timeline-legend" id="timeline-legend" aria-label="Cue types"></div>
+        <div class="card controls-card">
           <div class="player-bar">
             <span class="clock"><b id="curTime">0:00</b> / <span id="durTime">8:16</span></span>
             <div class="toggles" role="group" aria-label="Show on the video">
@@ -122,6 +113,17 @@
               <span id="ref-detail">Movement IV starts at 22:15 · timed to the score (±2 s) · <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></span>
             </div>
           </div>
+        </div>
+      </section>
+
+      <div class="card transport-card">
+          <div class="timeline-chapters" id="timeline-chapters" aria-label="Story chapters"></div>
+          <div class="timeline" id="timeline" role="slider" aria-label="Movement timeline (click to seek)" aria-valuemin="0" aria-valuemax="496" aria-valuenow="0" tabindex="0">
+            <div class="progress" id="progress"></div>
+            <div class="timeline-cues" id="timeline-cues"></div>
+          </div>
+          <div class="timeline-labels" id="timeline-labels" aria-hidden="true"></div>
+          <div class="timeline-legend" id="timeline-legend" aria-label="Cue types"></div>
       </div>
 
       <div class="layout">
