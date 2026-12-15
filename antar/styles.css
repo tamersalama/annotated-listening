@@ -99,6 +99,7 @@ a { color: inherit; }
 .hero p.sub { grid-area: sub; }
 .hero-meta { grid-area: meta; }
 .hero .next-btn { grid-area: btn; align-self: end; margin-bottom: 18px; }
+.next-btn .lbl-short { display: none; }
 
 .eyebrow {
   font-size: 13px;
@@ -451,8 +452,6 @@ h2 {
   min-width: 0;
 }
 
-.stage-head { text-align: center; }
-
 .seat-map-wrap {
   flex: 1 1 auto;
   min-width: 0;
@@ -467,8 +466,8 @@ h2 {
 /* Desktop: the video sets the row height; the orchestra card fills it (contain: size
    keeps the map's own height from stretching the row) and the map scales to fit. */
 @media (min-width: 981px) {
-  .prime .stage-card { contain: size; }
-  .prime .seat-map { height: 100%; }
+  .prime .stage-card { contain: size; justify-content: center; }
+  .prime .seat-map-wrap { flex: 0 1 auto; }
 }
 
 .stage-floor { fill: url(#stage-floor); }
@@ -995,21 +994,21 @@ body.show-score .chapter-score.score-only { display: inline; }
 }
 
 @media (max-width: 640px) {
-  .page { padding: 24px 16px 40px; }
-  .hero { margin-bottom: 16px; column-gap: 12px; }
-  .hero h1 { font-size: 28px; }
-  .hero .next-btn {
-    align-self: start;
-    margin: 0;
-    height: auto;
-    min-height: 32px;
-    max-width: 96px;
-    padding: 6px 10px;
-    white-space: normal;
-    line-height: 16px;
-    text-align: center;
-  }
-  .hero p.sub { font-size: 15px; line-height: 22px; }
+  .page { padding: 16px 16px 40px; }
+  /* Header: tighter rhythm, short button label, no meta line (the timeline
+     already shows chapters and cues). */
+  .hero { margin-bottom: 12px; column-gap: 12px; }
+  .hero .eyebrow { margin-bottom: 4px; }
+  .hero h1 { font-size: 28px; margin-bottom: 8px; }
+  .hero .next-btn { align-self: start; margin: 0; height: 28px; padding: 0 10px; font-size: 12px; }
+  .next-btn .lbl-long { display: none; }
+  .next-btn .lbl-short { display: inline; }
+  .hero p.sub { font-size: 14px; line-height: 20px; }
+  .hero-meta { display: none; }
+
+  /* Orchestra: no extra air above or below, so the timeline shows sooner */
+  .prime { gap: 8px; margin-bottom: 8px; }
+  .stage-card { gap: 4px; }
   .cast-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .story-card, .section-card { padding: 20px 0 24px; }
 
