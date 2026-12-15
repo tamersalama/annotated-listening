@@ -340,6 +340,42 @@
     }
   }
 
+  // The band keeps one height for the whole movement: the tallest any cue needs at
+  // the current width and settings. Cue changes then never push the page around;
+  // only a resize, a font swap or the Notes / Score toggles re-measure it.
+  let bandWidth = 0;
+  function sizeBand() {
+    const inner = els.ovInner;
+    const width = inner.offsetWidth;
+    bandWidth = width;
+    if (!width) return;                       // captions switched off
+    const probe = inner.cloneNode(true);
+    probe.removeAttribute("id");
+    probe.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText = "position:absolute;left:0;top:0;width:" + width + "px;min-height:0;visibility:hidden;pointer-events:none";
+    const part = (cls) => probe.querySelector("." + cls);
+    const pChapter = part("ov-chapter"), pTag = part("ov-tag"), pCounter = part("ov-counter");
+    const pStory = part("ov-story"), pCaption = part("ov-caption"), pNote = part("ov-note"), pScore = part("ov-score");
+    els.overlay.appendChild(probe);
+    let tallest = 0;
+    cues.forEach((c, i) => {
+      const ci = chapters.findIndex((ch) => c.start >= ch.start && c.start < ch.end);
+      const ch = chapters[ci];
+      pChapter.innerHTML = ch ? mark(ci + 1) + '<span class="tl-title">' + esc(ch.title) + "</span>" : "";
+      pStory.textContent = ch ? ch.text : "";
+      pTag.textContent = c.kindLabel;
+      pCounter.textContent = (i + 1) + " / " + cues.length;
+      pCaption.textContent = c.caption;
+      pNote.textContent = c.note || "";
+      pNote.style.display = state.notesOn && c.note ? "block" : "none";
+      pScore.textContent = scoreRef(c.score);
+      tallest = Math.max(tallest, probe.offsetHeight);
+    });
+    probe.remove();
+    inner.style.minHeight = tallest + "px";
+  }
+
   function renderAt(t) {
     t = clamp(Number(t) || 0, 0, DURATION);
     state.lastTime = t;
@@ -709,12 +745,14 @@
     state.notesOn = !state.notesOn;
     els.notesBtn.setAttribute("aria-pressed", String(state.notesOn));
     els.overlay.classList.toggle("show-notes", state.notesOn);
+    sizeBand();
   });
 
   els.overlayBtn.addEventListener("click", function () {
     const next = els.overlayBtn.getAttribute("aria-pressed") === "false";
     els.overlayBtn.setAttribute("aria-pressed", String(next));
     document.body.classList.toggle("hide-overlay", !next);
+    sizeBand();
   });
 
   els.scoreBtn.addEventListener("click", function () {
@@ -722,6 +760,7 @@
     els.scoreBtn.setAttribute("aria-pressed", String(next));
     document.body.classList.toggle("show-score", next);
     try { localStorage.setItem("antar.showScore", next ? "1" : "0"); } catch (e) {}
+    sizeBand();
   });
   try { if (localStorage.getItem("antar.showScore") === "1") els.scoreBtn.click(); } catch (e) {}
 
@@ -734,6 +773,14 @@
   renderSources();
   renderAt(0);
   updateModeUI();
+
+  sizeBand();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeBand);
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => { if (els.ovInner.offsetWidth !== bandWidth) sizeBand(); }).observe(els.ovInner);
+  } else {
+    window.addEventListener("resize", sizeBand);
+  }
   const ytLink = $("yt-link");
   if (ytLink) {
     ytLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(REF.videoId) + "&t=" + OFFSET + "s";

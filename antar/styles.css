@@ -333,7 +333,7 @@ h2 {
 .unmute-btn.hint .icon { display: none; }
 
 /* ---------- Caption band, docked under the video ---------- */
-.overlay { margin-top: 6px; }
+.overlay { position: relative; margin-top: 6px; }  /* holds the off-screen probe that sizes the band */
 
 .overlay-inner {
   --kind-color: var(--gold);
