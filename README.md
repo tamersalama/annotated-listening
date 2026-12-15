@@ -1,0 +1,52 @@
+# Antar · Movement IV — Annotated Listening MVP
+
+A static, single-page concept for timed annotations over a YouTube performance:
+
+- **YouTube IFrame player** (official embed) with caption overlay + notes
+- **Full JSON annotation data** (20 cues, themes, replay prompts, sources)
+- **Cue sheet** sidebar synced to playback
+- **Timeline** with clickable kind-coloured cue markers
+- **On stage now** — a compact stylised orchestra seating map that glows for the active instruments, plus simple instrument chips and a `Melody: … · With: …` line in the caption overlay
+- **Per-cue instrumentation metadata** (`instruments` with `name`, `role`, `prominence`, `seats`)
+- **Replay snippets** (auto-pause at the end of the replay window)
+- **Autoplay** — starts muted (required by browser autoplay policies) and shows a **Tap to unmute** button; any tap on the page unmutes too
+- **Demo clock fallback** so the concept works even without the video
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | Page markup |
+| `styles.css` | Styling / overlay look |
+| `app.js` | Player sync, timeline, cue list, replay logic |
+| `antar-mvt4.annotations.json` | Full annotation script (source of truth) |
+| `annotations.js` | Same JSON wrapped as `window.ANTAR_MVP` so `file://` works without fetch |
+
+## How to open
+
+**Quick look (no server):** double-click `index.html`.  
+Because YouTube embeds reject `file://`, the page automatically runs its **demo clock** — captions advance on a local 8:16 timeline, and the cue sheet / timeline / replay still work.
+
+**With the YouTube video:** serve over HTTP so the official embed can load:
+
+```bash
+cd annotated-listening/antar
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+If the embed is unavailable for any reason, the page falls back to the demo clock automatically.
+
+## Notes
+
+- **Reference video:** `RauemJWOicI` — Rotterdam Philharmonic / David Zinman score video; Movement IV starts at **22:15** (offset `1335s`) and runs ~495 s.
+- **Cues follow the score** (Belaieff 1875-revision full score, IMSLP48364, pp. 119–150). `score-map.json` holds page-turn times (from scene detection on the score video) and every rehearsal letter A–P with its time, tempo, key and texture. `cues.source.json` defines cues by score mark (`from`/`to` + optional offsets). Build:
+
+```bash
+uv run --no-project --python 3.12 antar/build.py
+```
+
+  This writes `antar-mvt4.annotations.json` and `annotations.js`, and fails if a cue names an unknown seat or uses cellos/basses after their *tacet al fine*.
+- Cue kinds: `story`, `theme`, `tip`, `instrument`, `form`, `craft`. Seats: `flutes`, `oboes` (incl. cor anglais), `clarinets`, `bassoons`, `horns`, `trumpets`, `trombones`, `timpani`, `harp`, `violins1`, `violins2`, `violas`, `cellos`, `basses`, or `all`.
+- **Story layer:** `cues.source.json` → `story` holds the intro card text and six chapters (each `from`/`to` score marks). Chapters show as a band over the timeline, a chapter list, and a chapter line in the caption overlay. Story cues carry `interpretation: true` and are labelled "one way to hear it".
+- **Score details** (rehearsal letter / page) are hidden by default; the "Score details" button shows them (remembered per browser).
