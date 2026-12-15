@@ -79,16 +79,26 @@ a { color: inherit; }
 }
 
 /* ---------- Header ---------- */
+/* The "Which piece next?" button sits to the right of the title at every width,
+   so on phones it doesn't take a row of its own above the video. */
 .hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "eyebrow btn"
+    "title   btn"
+    "sub     sub"
+    "meta    meta";
+  column-gap: 24px;
   margin-bottom: 24px;
 }
 
-.hero-text { min-width: 0; max-width: 760px; }
+.hero-text { display: contents; }
+.hero .eyebrow { grid-area: eyebrow; }
+.hero h1 { grid-area: title; max-width: 760px; }
+.hero p.sub { grid-area: sub; }
+.hero-meta { grid-area: meta; }
+.hero .next-btn { grid-area: btn; align-self: end; margin-bottom: 18px; }
 
 .eyebrow {
   font-size: 13px;
@@ -984,7 +994,19 @@ body.show-score .chapter-score.score-only { display: inline; }
 
 @media (max-width: 640px) {
   .page { padding: 24px 16px 40px; }
-  .hero { margin-bottom: 16px; }
+  .hero { margin-bottom: 16px; column-gap: 12px; }
+  .hero h1 { font-size: 28px; }
+  .hero .next-btn {
+    align-self: start;
+    margin: 0;
+    height: auto;
+    min-height: 32px;
+    max-width: 96px;
+    padding: 6px 10px;
+    white-space: normal;
+    line-height: 16px;
+    text-align: center;
+  }
   .hero p.sub { font-size: 15px; line-height: 22px; }
   .cast-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .story-card, .section-card { padding: 20px 0 24px; }
