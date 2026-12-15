@@ -15,14 +15,6 @@
     craft:      { label: "Craft",        color: "var(--craft)" }
   };
 
-  const ROLE_LABELS = {
-    melody: "melody",
-    accompaniment: "with",
-    colour: "colour",
-    bass: "bass",
-    accent: "accent"
-  };
-
   const cues = DATA.cues.map((c) => {
     const k = KIND[c.kind] || KIND.story;
     const kindLabel = c.interpretation ? k.label + " · one way to hear it" : k.label;
@@ -57,11 +49,11 @@
     ovInner: $("ov-inner"),
     ovTag: $("ov-tag"),
     ovCounter: $("ov-counter"),
-    ovRole: $("ov-role"),
+    ovStory: $("ov-story"),
     ovCaption: $("ov-caption"),
     ovNote: $("ov-note"),
     seatMap: $("seat-map"),
-    instChips: $("inst-chips"),
+    stageRole: $("stage-role"),
     demoBtn: $("demoBtn"),
     notesBtn: $("notesBtn"),
     overlayBtn: $("overlayBtn"),
@@ -133,6 +125,7 @@
     if (id === activeChapterId) return;
     activeChapterId = id;
     els.ovChapter.innerHTML = ch ? mark(idx + 1) + '<span class="tl-title">' + esc(ch.title) + "</span>" : "";
+    els.ovStory.textContent = ch ? ch.text : "";
     els.chapterList.querySelectorAll(".chapter-item").forEach((el) => el.classList.toggle("active", el.dataset.id === id));
     els.timelineChapters.querySelectorAll(".tl-chapter").forEach((el) => el.classList.toggle("active", el.dataset.id === id));
   }
@@ -286,8 +279,8 @@
     const leads = insts.filter((i) => i.role === "melody").map((i) => i.name);
     const others = insts.filter((i) => i.role !== "melody").map((i) => i.name);
     const parts = [];
-    if (leads.length) parts.push("Melody: " + leads.join(" + "));
-    if (others.length) parts.push("With: " + others.join(" + "));
+    if (leads.length) parts.push("<b>Melody:</b> " + esc(leads.join(" + ")));
+    if (others.length) parts.push("<b>With:</b> " + esc(others.join(" + ")));
     return parts.join(" · ");
   }
 
@@ -298,13 +291,12 @@
     seats.forEach((el) => allSeats.push(el.dataset.seat));
 
     if (!cue) {
-      els.ovRole.textContent = "";
-      els.instChips.innerHTML = "";
+      els.stageRole.innerHTML = "";
       seats.forEach((el) => el.classList.remove("active", "lead"));
       return;
     }
 
-    els.ovRole.textContent = roleLine(cue);
+    els.stageRole.innerHTML = roleLine(cue);
 
     const active = new Set();
     const lead = new Set();
@@ -321,13 +313,6 @@
       el.classList.toggle("active", tokens.some((t) => active.has(t)));
       el.classList.toggle("lead", tokens.some((t) => lead.has(t)));
     });
-
-    els.instChips.innerHTML = insts.map((i) => {
-      const leadClass = i.role === "melody" ? " lead" : "";
-      const roleText = ROLE_LABELS[i.role] || i.role;
-      return '<span class="chip' + leadClass + '" title="' + esc(i.name + " · " + roleText) + '">' +
-        '<span class="chip-name">' + esc(i.name) + '</span></span>';
-    }).join("");
   }
 
   function setActive(cue) {

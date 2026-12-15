@@ -302,8 +302,8 @@ h2 {
 /* ---------- Caption card over the video ---------- */
 .overlay {
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 8px;
+  right: 8px;
   bottom: clamp(56px, 16%, 92px);
   z-index: 4;
   pointer-events: none;
@@ -319,7 +319,7 @@ h2 {
   background: var(--band);
   color: var(--band-text);
   border-radius: 12px;
-  padding: 12px clamp(12px, 2vw, 20px);
+  padding: 10px 14px 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -333,17 +333,22 @@ h2 {
   line-height: 16px;
 }
 
-.ov-tag {
+/* cue type and position share one pill, pushed to the right */
+.ov-pill {
   flex: none;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
-  height: 18px;
-  padding: 0 6px;
+  gap: 6px;
+  height: 20px;
+  padding: 0 8px;
   border-radius: 4px;
   background: var(--kind-color);
   color: #0b0d14;
-  font-weight: 600;
+  white-space: nowrap;
 }
+
+.ov-tag { font-weight: 600; }
 
 .legend-dot::before,
 .cue-dot {
@@ -370,20 +375,23 @@ h2 {
 .ov-chapter .tl-title { overflow: hidden; text-overflow: ellipsis; }
 
 .ov-counter {
-  flex: none;
-  margin-left: auto;
-  color: var(--band-sub);
+  padding-left: 6px;
+  border-left: 1px solid rgba(11, 13, 20, 0.3);
+  font-weight: 500;
+  opacity: 0.8;
   font-variant-numeric: tabular-nums;
 }
 
-.ov-role {
-  margin: 0 0 4px;
-  font-size: 13px;
-  line-height: 20px;
+/* the chapter's story, in the serif: the narrator's voice, above the cue */
+.ov-story {
+  margin: 4px 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(13px, 1.25vw, 15px);
+  line-height: 1.4;
   color: var(--band-sub);
 }
 
-.ov-role:empty { display: none; }
+.ov-story:empty { display: none; }
 
 .ov-caption {
   margin: 0;
@@ -391,7 +399,7 @@ h2 {
   line-height: 1.35;
   font-weight: 500;
   color: var(--band-text);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .ov-note {
@@ -484,34 +492,17 @@ h2 {
 .conductor path { fill: var(--deep); stroke: var(--hair-strong); stroke-width: 1; }
 .conductor text { fill: var(--text-3); font-family: var(--sans); font-size: 6.5px; text-anchor: middle; }
 
-.inst-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 16px;
+/* who is playing, as one line under the map */
+.stage-role {
+  margin: 0;
   min-height: 20px;
   font-size: 13px;
   line-height: 20px;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   color: var(--text-2);
-  transition: color 200ms var(--ease);
+  text-align: center;
 }
 
-.chip::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--seat-active-dot);
-}
-
-.chip.lead { color: var(--text); }
-.chip.lead::before { background: var(--gold); }
+.stage-role b { color: var(--text); font-weight: 500; }
 
 /* ---------- Transport: chapters, timeline, controls ---------- */
 .transport-card { padding: 16px 0 0; }
@@ -998,12 +989,15 @@ body.show-score .chapter-score.score-only { display: inline; }
   .cast-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .story-card, .section-card { padding: 20px 0 24px; }
 
-  /* captions stay over the video, smaller: no role line, no note */
-  .overlay { left: 8px; right: 8px; bottom: 44px; }
-  .overlay-inner { padding: 8px 12px; border-radius: 10px; }
-  .ov-top { margin-bottom: 2px; }
-  .ov-role, .ov-note { display: none !important; }
-  .ov-caption { font-size: 14px; line-height: 20px; }
+  /* captions stay over the video, smaller: story line + caption, no note.
+     Anchored low so the taller band clears the unmute button. */
+  .overlay { left: 4px; right: 4px; bottom: 4px; }
+  .overlay-inner { padding: 6px 8px 8px; border-radius: 8px; }
+  .ov-top { margin-bottom: 2px; font-size: 11px; }
+  .ov-pill { height: 18px; padding: 0 6px; }
+  .ov-story { margin: 2px 0 4px; font-size: 12px; line-height: 16px; }
+  .ov-note { display: none !important; }
+  .ov-caption { font-size: 13px; line-height: 18px; }
 
   .unmute-btn { top: 8px; right: 8px; height: 32px; }
   .transport-card { padding-top: 12px; }
