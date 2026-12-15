@@ -117,11 +117,9 @@ h1 cite { font-style: italic; }
 .hero-meta span { color: var(--text-2); }
 
 /* ---------- Surfaces ---------- */
-.card {
-  background: var(--card);
-  border: 1px solid var(--hair);
-  border-radius: 16px;
-}
+/* Only the video and the scrolling cue sheet are framed; everything else is a
+   plain section on the page, separated by hairline rules. */
+.card { min-width: 0; }
 
 h2 {
   font-family: var(--serif);
@@ -144,12 +142,12 @@ h2 {
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
-  gap: 16px;
+  gap: 32px;
   align-items: start;
-  margin-top: 32px;
+  margin-top: 8px;
 }
 
-.main-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.main-col { display: flex; flex-direction: column; min-width: 0; }
 
 .side-col {
   display: flex;
@@ -183,23 +181,17 @@ h2 {
 .btn:hover { background: #2e2b28; border-color: rgba(239, 233, 222, 0.2); }
 .btn:active { transform: scale(0.98); }
 
-.btn-accent,
 .btn.primary {
-  height: 36px;
-  padding: 0 16px;
   background: var(--gold);
   border-color: var(--gold);
   color: var(--on-gold);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.btn-accent:hover,
 .btn.primary:hover { background: #edc062; border-color: #edc062; }
 
-.btn.primary { height: 32px; padding: 0 12px; }
-
 /* ---------- Player ---------- */
-.player-card { overflow: hidden; }
+.player-card { overflow: hidden; border-radius: 8px; background: var(--deep); }
 
 .stage {
   position: relative;
@@ -278,24 +270,24 @@ h2 {
   gap: 8px;
   height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--hair-strong);
+  border: 1px solid var(--gold);
   border-radius: 8px;
-  background: rgba(22, 21, 19, 0.92);
-  color: var(--text);
+  background: var(--gold);
+  color: var(--on-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.3);
   font: inherit;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 150ms var(--ease), transform 150ms var(--ease);
 }
 
-.unmute-btn .icon { color: var(--gold); }
-.unmute-btn:hover { background: var(--raised); }
+.unmute-btn:hover { background: #edc062; }
 .unmute-btn:active { transform: scale(0.98); }
 .unmute-btn[hidden] { display: none; }
 
 /* Mobile fallback: a label, not a button, so taps reach YouTube's own play button */
-.unmute-btn.hint { pointer-events: none; color: var(--text-2); }
+.unmute-btn.hint { pointer-events: none; background: rgba(22, 21, 19, 0.92); border-color: var(--hair-strong); color: var(--text-2); box-shadow: none; font-weight: 500; }
 .unmute-btn.hint .icon { display: none; }
 
 /* ---------- Caption card over the video ---------- */
@@ -317,7 +309,6 @@ h2 {
   --kind-color: var(--gold);
   background: rgba(22, 21, 19, 0.94);
   border: 1px solid var(--hair-strong);
-  border-left: 2px solid var(--kind-color);
   border-radius: 12px;
   padding: 12px clamp(12px, 2vw, 20px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -423,7 +414,7 @@ h2 {
 
 /* ---------- Orchestra ---------- */
 .stage-card {
-  padding: 16px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -511,7 +502,7 @@ h2 {
 .chip.lead::before { background: var(--gold); }
 
 /* ---------- Transport: chapters, timeline, controls ---------- */
-.transport-card { padding: 16px 16px 0; overflow: hidden; }
+.transport-card { padding: 16px 0 0; }
 
 .timeline-chapters { position: relative; height: 24px; margin-bottom: 8px; }
 
@@ -539,7 +530,7 @@ h2 {
 .tl-chapter .mark { min-width: 16px; height: 16px; font-size: 12px; }
 .tl-chapter .tl-title { overflow: hidden; text-overflow: ellipsis; }
 .tl-chapter:hover { color: var(--text); background: rgba(239, 233, 222, 0.03); }
-.tl-chapter.active { color: var(--text); border-left-color: var(--gold); }
+.tl-chapter.active { color: var(--text); background: rgba(239, 233, 222, 0.05); }
 .tl-chapter.active .mark { color: var(--gold); }
 
 .timeline {
@@ -618,9 +609,10 @@ h2 {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
-  margin: 16px -16px 0;
-  padding: 12px 16px;
+  margin-top: 16px;
+  padding: 12px 0;
   border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
 }
 
 .clock {
@@ -696,7 +688,9 @@ h2 {
 .ref-note a:hover { color: var(--text); text-decoration-color: var(--text-3); }
 
 /* ---------- Story ---------- */
-.story-card { padding: 24px; }
+.story-card,
+.section-card { padding: 24px 0 32px; border-top: 1px solid var(--hair); }
+.main-col > :first-child { border-top: 0; padding-top: 16px; }
 .story-card summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 4px; position: relative; }
 .story-card summary::-webkit-details-marker { display: none; }
 .story-card summary::after { content: "Hide"; position: absolute; top: 0; right: 0; font-size: 13px; color: var(--text-3); }
@@ -708,7 +702,6 @@ h2 {
 .story-intro p { margin: 12px 0 0; color: var(--text); font-size: 16px; line-height: 26px; }
 .story-credit { margin: 16px 0 0; font-size: 12px; color: var(--text-3); }
 
-.section-card { padding: 20px 24px 24px; }
 
 .card-title {
   display: flex;
@@ -787,6 +780,9 @@ h2 {
 
 /* ---------- Cue sheet ---------- */
 .script-card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 32px);
@@ -835,7 +831,7 @@ h2 {
 
 .cue-item.active {
   background: var(--raised);
-  box-shadow: inset 2px 0 0 var(--kind-color), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .cue-time {
@@ -987,7 +983,7 @@ body.show-score .chapter-score.score-only { display: inline; }
   .hero { margin-bottom: 16px; }
   .hero p.sub { font-size: 15px; line-height: 22px; }
   .cast-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .story-card, .section-card { padding: 20px; }
+  .story-card, .section-card { padding: 20px 0 24px; }
 
   /* captions stay over the video, smaller: no role line, no note */
   .overlay { left: 8px; right: 8px; bottom: 44px; }
@@ -997,8 +993,8 @@ body.show-score .chapter-score.score-only { display: inline; }
   .ov-caption { font-size: 14px; line-height: 20px; }
 
   .unmute-btn { top: 8px; right: 8px; height: 32px; }
-  .transport-card { padding: 12px 12px 0; }
-  .player-bar { margin: 12px -12px 0; padding: 12px; }
+  .transport-card { padding-top: 12px; }
+  .player-bar { margin-top: 12px; }
   .status-pill { margin-left: 0; }
   .tl-chapter { padding: 0 4px; }
   .tl-chapter .tl-title { display: none; }
