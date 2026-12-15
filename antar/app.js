@@ -212,7 +212,8 @@
     activeId: null,
     replayEndAt: null,
     lastTs: 0,
-    notesOn: true,
+    // Notes start off on phones (the band is already tall there), on elsewhere.
+    notesOn: !(window.matchMedia && window.matchMedia("(max-width: 640px)").matches),
     ytMuted: true,          // mirrors the player's reported state (infoDelivery.muted), never guessed
     tapHint: false          // mobile fallback: ask for a tap on YouTube's own play button
   };
@@ -702,6 +703,9 @@
     if (e.target === els.unmuteBtn) return;
     unmuteYouTube(false);
   }, true);
+
+  els.notesBtn.setAttribute("aria-pressed", String(state.notesOn));
+  els.overlay.classList.toggle("show-notes", state.notesOn);
 
   els.notesBtn.addEventListener("click", function () {
     state.notesOn = !state.notesOn;

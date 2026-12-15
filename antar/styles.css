@@ -1012,14 +1012,15 @@ body.show-score .chapter-score.score-only { display: inline; }
   .cast-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .story-card, .section-card { padding: 20px 0 24px; }
 
-  /* captions stay over the video, smaller: story line + caption, no note.
-     Anchored low so the taller band clears the unmute button. */
+  /* captions stay over the video, smaller. The note is off by default here
+     (the Notes toggle turns it on). Anchored low so the taller band clears
+     the unmute button. */
   .overlay { left: 4px; right: 4px; bottom: 4px; }
   .overlay-inner { padding: 6px 8px 8px; border-radius: 8px; }
   .ov-top { margin-bottom: 2px; font-size: 11px; }
   .ov-pill { height: 18px; padding: 0 6px; }
   .ov-story { margin: 2px 0 4px; font-size: 12px; line-height: 16px; }
-  .ov-note { display: none !important; }
+  .ov-note { margin-top: 2px; font-size: 12px; line-height: 16px; }
   .ov-caption { font-size: 13px; line-height: 18px; }
 
   .unmute-btn { top: 8px; right: 8px; height: 32px; }
