@@ -1042,3 +1042,6 @@ body.show-score .chapter-score.score-only { display: inline; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ?rec=1 recording mode */
+.rec-mode, .rec-mode * { cursor: none !important; }

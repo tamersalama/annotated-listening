@@ -547,6 +547,10 @@
     );
   }
 
+  // ?rec=1 — clean recording mode: no YouTube control bar, no mouse cursor over the page.
+  const RECORDING = /[?&]rec=1\b/.test(location.search);
+  if (RECORDING) document.documentElement.classList.add("rec-mode");
+
   function embedUrl(overrides) {
     const params = new URLSearchParams(Object.assign({
       enablejsapi: "1",
@@ -557,7 +561,7 @@
       modestbranding: "1",
       playsinline: "1",
       iv_load_policy: "3"
-    }, overrides || {}));
+    }, RECORDING ? { controls: "0", disablekb: "1" } : {}, overrides || {}));
     if (location.protocol === "http:" || location.protocol === "https:") {
       params.set("origin", location.origin);
     }
