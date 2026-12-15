@@ -479,10 +479,10 @@ h2 {
 @media (min-width: 981px) {
   /* Three rows: frame strip, video, caption band. The frame spans all three as
      a subgrid, so the controls card starts on the band's top edge and the
-     orchestra map fills the height of the strip and the video. */
+     orchestra map sits centred beside the strip and the video. */
   .prime { grid-template-rows: auto auto auto; row-gap: 0; }
   .prime .player-card { grid-row: 1 / span 3; display: grid; grid-template-rows: subgrid; }
-  .prime .stage-card { grid-row: 1 / span 2; contain: size; justify-content: flex-start; margin-bottom: 10px; }
+  .prime .stage-card { grid-row: 1 / span 2; contain: size; justify-content: center; margin-bottom: 10px; }
   .prime .controls-card { grid-row: 3; align-self: start; margin-top: 6px; }  /* = the band's top margin */
   .prime .seat-map-wrap { flex: 0 1 auto; }
 }
