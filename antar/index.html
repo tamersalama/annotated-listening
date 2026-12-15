@@ -26,17 +26,8 @@
       </div>
     </header>
 
-    <main class="layout">
-      <section class="main-col" aria-label="Annotated player">
-        <details class="card story-card" id="story-card" open>
-          <summary>
-            <span class="story-eyebrow">Before you listen</span>
-            <h2 id="story-title">The story so far</h2>
-          </summary>
-          <div class="story-intro" id="story-intro"></div>
-          <p class="story-credit" id="story-credit"></p>
-        </details>
-
+    <main>
+      <section class="prime" aria-label="Annotated player">
         <div class="card player-card">
           <div class="stage" id="stage">
             <div class="yt-holder" id="yt-holder">
@@ -53,9 +44,9 @@
 
             <div class="overlay show-notes" id="overlay" aria-live="polite">
               <div class="overlay-inner" id="ov-inner">
-                <div class="ov-chapter" id="ov-chapter"></div>
                 <div class="ov-top">
                   <span class="ov-tag" id="ov-tag">Theme</span>
+                  <span class="ov-chapter" id="ov-chapter"></span>
                   <span class="ov-counter" id="ov-counter"></span>
                 </div>
                 <div class="ov-role" id="ov-role"></div>
@@ -65,7 +56,45 @@
               </div>
             </div>
           </div>
+        </div>
 
+        <div class="card stage-card" id="stage-card" aria-label="Orchestra: who is playing now">
+          <div class="stage-head">
+            <h2>On stage now</h2>
+          </div>
+          <div class="seat-map-wrap">
+            <svg id="seat-map" class="seat-map" viewBox="0 0 360 234" role="img" aria-label="Orchestra seating map">
+            <g class="seat sect-harp" data-seat="harp"><path class="shape" d="M 48.0 202.6 L 6.0 202.2 A 174 174 0 0 1 15.9 146.2 L 55.5 160.2 A 132 132 0 0 0 48.0 202.6 Z"/><text x="29.3" y="179.8">Harp</text></g>
+            <g class="seat sect-perc" data-seat="timpani"><path class="shape" d="M 56.4 157.6 L 17.1 142.8 A 174 174 0 0 1 81.2 60.8 L 105.0 95.3 A 132 132 0 0 0 56.4 157.6 Z"/><text x="59.4" y="112.2">Percussion</text></g>
+            <g class="seat sect-perc" data-seat="timpani"><path class="shape" d="M 107.3 93.8 L 84.2 58.7 A 174 174 0 0 1 136.1 35.6 L 146.7 76.3 A 132 132 0 0 0 107.3 93.8 Z"/><text x="117.8" y="66.6">Timpani</text></g>
+            <g class="seat sect-brass" data-seat="trumpets"><path class="shape" d="M 149.4 75.6 L 139.7 34.7 A 174 174 0 0 1 208.4 32.3 L 201.6 73.8 A 132 132 0 0 0 149.4 75.6 Z"/><text x="174.7" y="53.5">Trumpets</text></g>
+            <g class="seat sect-brass" data-seat="trombones"><path class="shape" d="M 204.3 74.3 L 212.0 33.0 A 174 174 0 0 1 275.8 58.7 L 252.7 93.8 A 132 132 0 0 0 204.3 74.3 Z"/><text x="237.3" y="60.9">Trom-</text><text x="237.3" y="68.5">bones</text></g>
+            <g class="seat sect-brass" data-seat="trombones"><path class="shape" d="M 255.0 95.3 L 278.8 60.8 A 174 174 0 0 1 326.6 110.3 L 291.2 132.9 A 132 132 0 0 0 255.0 95.3 Z"/><text x="290.1" y="100.1">Tuba</text></g>
+            <g class="seat sect-strings" data-seat="basses"><path class="shape" d="M 265.4 151.9 L 328.5 113.3 A 174 174 0 0 1 354.0 202.2 L 280.0 203.0 A 100 100 0 0 0 265.4 151.9 Z"/><text x="311.7" y="168.6">Basses</text></g>
+            <g class="seat sect-brass" data-seat="horns"><path class="shape" d="M 128.4 119.5 L 112.8 93.9 A 129 129 0 0 1 247.2 93.9 L 231.6 119.5 A 99 99 0 0 0 128.4 119.5 Z"/><text x="180.0" y="92.4">French horns</text></g>
+            <g class="seat sect-strings" data-seat="violins1"><path class="shape" d="M 146.0 203.6 L 51.0 202.6 A 129 129 0 0 1 66.5 142.6 L 150.1 187.8 A 34 34 0 0 0 146.0 203.6 Z"/><text x="101.1" y="182.4">First</text><text x="101.1" y="190.0">violins</text></g>
+            <g class="seat sect-strings" data-seat="violins2"><path class="shape" d="M 150.4 187.2 L 67.8 140.3 A 129 129 0 0 1 110.5 95.3 L 161.7 175.4 A 34 34 0 0 0 150.4 187.2 Z"/><text x="120.9" y="146.7">Second</text><text x="120.9" y="154.3">violins</text></g>
+            <g class="seat sect-strings" data-seat="violas"><path class="shape" d="M 198.3 175.4 L 249.5 95.3 A 129 129 0 0 1 288.7 134.5 L 208.6 185.7 A 34 34 0 0 0 198.3 175.4 Z"/><text x="237.6" y="148.8">Violas</text></g>
+            <g class="seat sect-strings" data-seat="cellos"><path class="shape" d="M 209.0 186.3 L 262.8 153.5 A 97 97 0 0 1 277.0 203.0 L 214.0 203.6 A 34 34 0 0 0 209.0 186.3 Z"/><text x="243.0" y="188.3">Cellos</text></g>
+            <g class="seat sect-woodwinds" data-seat="clarinets"><path class="shape" d="M 145.6 147.7 L 129.5 121.2 A 97 97 0 0 1 179.0 107.0 L 179.3 138.0 A 66 66 0 0 0 145.6 147.7 Z"/><text x="157.5" y="128.1">Clarinets</text></g>
+            <g class="seat sect-woodwinds" data-seat="bassoons"><path class="shape" d="M 180.7 138.0 L 181.0 107.0 A 97 97 0 0 1 230.5 121.2 L 214.4 147.7 A 66 66 0 0 0 180.7 138.0 Z"/><text x="202.5" y="128.1">Bassoons</text></g>
+            <g class="seat sect-woodwinds" data-seat="flutes"><path class="shape" d="M 162.3 175.0 L 146.7 149.4 A 64 64 0 0 1 179.3 140.0 L 179.6 170.0 A 34 34 0 0 0 162.3 175.0 Z"/><text x="166.5" y="159.3">Flutes</text></g>
+            <g class="seat sect-woodwinds" data-seat="oboes"><path class="shape" d="M 180.4 170.0 L 180.7 140.0 A 64 64 0 0 1 213.3 149.4 L 197.7 175.0 A 34 34 0 0 0 180.4 170.0 Z"/><text x="193.5" y="159.3">Oboes</text></g>
+            <g class="conductor"><path d="M 156 214 A 24 24 0 0 1 204 214 Z"/><text x="180" y="211">Conductor</text></g>
+            </svg>
+          </div>
+          <div class="inst-chips" id="inst-chips" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <div class="card transport-card">
+          <div class="timeline-chapters" id="timeline-chapters" aria-label="Story chapters"></div>
+          <div class="timeline" id="timeline" role="slider" aria-label="Movement timeline (click to seek)" aria-valuemin="0" aria-valuemax="496" aria-valuenow="0" tabindex="0">
+            <div class="progress" id="progress"></div>
+            <div class="timeline-cues" id="timeline-cues"></div>
+          </div>
+          <div class="timeline-labels" id="timeline-labels" aria-hidden="true"></div>
+          <div class="timeline-legend" id="timeline-legend" aria-label="Cue types"></div>
           <div class="player-bar">
             <div class="ref-note">
               <span><strong>Reference:</strong> Rotterdam Philharmonic · David Zinman · score video</span>
@@ -78,17 +107,18 @@
             <span class="status-pill" id="statusPill">Loading player</span>
             <span class="clock"><b id="curTime">0:00</b> / <span id="durTime">8:16</span></span>
           </div>
-        </div>
+      </div>
 
-        <div class="card timeline-card">
-          <div class="timeline-chapters" id="timeline-chapters" aria-label="Story chapters"></div>
-          <div class="timeline" id="timeline" role="slider" aria-label="Movement timeline (click to seek)" aria-valuemin="0" aria-valuemax="496" aria-valuenow="0" tabindex="0">
-            <div class="progress" id="progress"></div>
-            <div class="timeline-cues" id="timeline-cues"></div>
-          </div>
-          <div class="timeline-labels" id="timeline-labels" aria-hidden="true"></div>
-          <div class="timeline-legend" id="timeline-legend" aria-label="Cue types"></div>
-        </div>
+      <div class="layout">
+        <section class="main-col" aria-label="Story and themes">
+        <details class="card story-card" id="story-card" open>
+          <summary>
+            <span class="story-eyebrow">Before you listen</span>
+            <h2 id="story-title">The story so far</h2>
+          </summary>
+          <div class="story-intro" id="story-intro"></div>
+          <p class="story-credit" id="story-credit"></p>
+        </details>
 
         <div class="card cast-card">
           <div class="card-title">
@@ -113,34 +143,9 @@
           </div>
           <div class="replay-prompts" id="replay-prompts"></div>
         </div>
-      </section>
+        </section>
 
-      <aside class="side-col" aria-label="Orchestra and annotation script">
-        <div class="card stage-card" id="stage-card">
-          <div class="seat-map-wrap">
-            <svg id="seat-map" class="seat-map" viewBox="0 0 360 234" role="img" aria-label="Orchestra seating map">
-            <g class="seat sect-harp" data-seat="harp"><path class="shape" d="M 48.0 202.6 L 6.0 202.2 A 174 174 0 0 1 15.9 146.2 L 55.5 160.2 A 132 132 0 0 0 48.0 202.6 Z"/><text x="29.3" y="179.8">Harp</text></g>
-            <g class="seat sect-perc" data-seat="timpani"><path class="shape" d="M 56.4 157.6 L 17.1 142.8 A 174 174 0 0 1 81.2 60.8 L 105.0 95.3 A 132 132 0 0 0 56.4 157.6 Z"/><text x="59.4" y="112.2">Percussion</text></g>
-            <g class="seat sect-perc" data-seat="timpani"><path class="shape" d="M 107.3 93.8 L 84.2 58.7 A 174 174 0 0 1 136.1 35.6 L 146.7 76.3 A 132 132 0 0 0 107.3 93.8 Z"/><text x="117.8" y="66.6">Timpani</text></g>
-            <g class="seat sect-brass" data-seat="trumpets"><path class="shape" d="M 149.4 75.6 L 139.7 34.7 A 174 174 0 0 1 208.4 32.3 L 201.6 73.8 A 132 132 0 0 0 149.4 75.6 Z"/><text x="174.7" y="53.5">Trumpets</text></g>
-            <g class="seat sect-brass" data-seat="trombones"><path class="shape" d="M 204.3 74.3 L 212.0 33.0 A 174 174 0 0 1 275.8 58.7 L 252.7 93.8 A 132 132 0 0 0 204.3 74.3 Z"/><text x="237.3" y="60.9">Trom-</text><text x="237.3" y="68.5">bones</text></g>
-            <g class="seat sect-brass" data-seat="trombones"><path class="shape" d="M 255.0 95.3 L 278.8 60.8 A 174 174 0 0 1 326.6 110.3 L 291.2 132.9 A 132 132 0 0 0 255.0 95.3 Z"/><text x="290.1" y="100.1">Tuba</text></g>
-            <g class="seat sect-strings" data-seat="basses"><path class="shape" d="M 265.4 151.9 L 328.5 113.3 A 174 174 0 0 1 354.0 202.2 L 280.0 203.0 A 100 100 0 0 0 265.4 151.9 Z"/><text x="311.7" y="168.6">Basses</text></g>
-            <g class="seat sect-brass" data-seat="horns"><path class="shape" d="M 128.4 119.5 L 112.8 93.9 A 129 129 0 0 1 247.2 93.9 L 231.6 119.5 A 99 99 0 0 0 128.4 119.5 Z"/><text x="180.0" y="92.4">French horns</text></g>
-            <g class="seat sect-strings" data-seat="violins1"><path class="shape" d="M 146.0 203.6 L 51.0 202.6 A 129 129 0 0 1 66.5 142.6 L 150.1 187.8 A 34 34 0 0 0 146.0 203.6 Z"/><text x="101.1" y="182.4">First</text><text x="101.1" y="190.0">violins</text></g>
-            <g class="seat sect-strings" data-seat="violins2"><path class="shape" d="M 150.4 187.2 L 67.8 140.3 A 129 129 0 0 1 110.5 95.3 L 161.7 175.4 A 34 34 0 0 0 150.4 187.2 Z"/><text x="120.9" y="146.7">Second</text><text x="120.9" y="154.3">violins</text></g>
-            <g class="seat sect-strings" data-seat="violas"><path class="shape" d="M 198.3 175.4 L 249.5 95.3 A 129 129 0 0 1 288.7 134.5 L 208.6 185.7 A 34 34 0 0 0 198.3 175.4 Z"/><text x="237.6" y="148.8">Violas</text></g>
-            <g class="seat sect-strings" data-seat="cellos"><path class="shape" d="M 209.0 186.3 L 262.8 153.5 A 97 97 0 0 1 277.0 203.0 L 214.0 203.6 A 34 34 0 0 0 209.0 186.3 Z"/><text x="243.0" y="188.3">Cellos</text></g>
-            <g class="seat sect-woodwinds" data-seat="clarinets"><path class="shape" d="M 145.6 147.7 L 129.5 121.2 A 97 97 0 0 1 179.0 107.0 L 179.3 138.0 A 66 66 0 0 0 145.6 147.7 Z"/><text x="157.5" y="128.1">Clarinets</text></g>
-            <g class="seat sect-woodwinds" data-seat="bassoons"><path class="shape" d="M 180.7 138.0 L 181.0 107.0 A 97 97 0 0 1 230.5 121.2 L 214.4 147.7 A 66 66 0 0 0 180.7 138.0 Z"/><text x="202.5" y="128.1">Bassoons</text></g>
-            <g class="seat sect-woodwinds" data-seat="flutes"><path class="shape" d="M 162.3 175.0 L 146.7 149.4 A 64 64 0 0 1 179.3 140.0 L 179.6 170.0 A 34 34 0 0 0 162.3 175.0 Z"/><text x="166.5" y="159.3">Flutes</text></g>
-            <g class="seat sect-woodwinds" data-seat="oboes"><path class="shape" d="M 180.4 170.0 L 180.7 140.0 A 64 64 0 0 1 213.3 149.4 L 197.7 175.0 A 34 34 0 0 0 180.4 170.0 Z"/><text x="193.5" y="159.3">Oboes</text></g>
-            <g class="conductor"><path d="M 156 214 A 24 24 0 0 1 204 214 Z"/><text x="180" y="211">Conductor</text></g>
-            </svg>
-          </div>
-          <div class="inst-chips" id="inst-chips" aria-live="polite"></div>
-        </div>
-
+        <aside class="side-col" aria-label="Cue sheet">
         <div class="card script-card">
           <div class="script-head">
             <h2>Cue sheet</h2>
@@ -148,7 +153,8 @@
           </div>
           <ol class="cue-list" id="cue-list"></ol>
         </div>
-      </aside>
+        </aside>
+      </div>
     </main>
 
     <footer class="foot">

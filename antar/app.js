@@ -216,19 +216,56 @@
     replayEndAt: null,
     lastTs: 0,
     notesOn: true,
-    ytMuted: true
+    ytMuted: true,          // mirrors the player's reported state (infoDelivery.muted), never guessed
+    tapHint: false          // mobile fallback: ask for a tap on YouTube's own play button
   };
 
+  // ---------- Sound ----------
+  // Desktop browsers let a click on this page unmute the embed. iOS Safari (and some
+  // Android browsers) do not: the click is not passed into the cross-origin iframe, so
+  // unMute is refused or the video is paused. The player reports what really happened,
+  // so we check after a moment and, if sound is still off, reload the player unmuted at
+  // the same spot and ask for one tap on YouTube's play button — a tap inside the video
+  // is allowed to start sound everywhere.
+  let unmuteCheckTimer = null;
+
   function updateUnmuteBtn() {
-    els.unmuteBtn.hidden = !(state.ytMuted && state.playerReady && state.mode === "youtube");
+    const ready = state.playerReady && state.mode === "youtube";
+    const show = ready && (state.ytMuted || state.tapHint);
+    els.unmuteBtn.hidden = !show;
+    els.unmuteBtn.classList.toggle("hint", show && state.tapHint);
+    els.unmuteBtn.textContent = state.tapHint ? "Tap ▶ in the video to play with sound" : "Tap to unmute";
   }
 
-  function unmuteYouTube() {
-    if (!state.ytMuted) return;
-    state.ytMuted = false;
+  function unmuteYouTube(fromButton) {
+    if (!state.ytMuted || !state.playerReady || state.mode !== "youtube") return;
     ytSend("unMute", []);
     ytSend("setVolume", [80]);
+    if (!fromButton) return;
+    window.clearTimeout(unmuteCheckTimer);
+    unmuteCheckTimer = window.setTimeout(checkUnmuted, 1200);
+  }
+
+  function checkUnmuted() {
+    if (state.mode !== "youtube") return;
+    if (!yt.mutedKnown && yt.playerState === 1) {
+      // This player never reported its mute state; it is still playing, so trust the unmute.
+      state.ytMuted = false;
+    } else if (state.ytMuted) {
+      reloadUnmuted();
+    } else if (yt.playerState === 2) {
+      // Unmuted, but the browser paused it for lack of a direct tap on the video.
+      state.tapHint = true;
+    }
     updateUnmuteBtn();
+  }
+
+  function reloadUnmuted() {
+    const at = Math.max(OFFSET, Math.floor(yt.currentTime || OFFSET));
+    state.ytMuted = false;
+    state.tapHint = true;
+    yt.playerState = -1;
+    yt.frame.src = embedUrl({ autoplay: "0", mute: "0", start: String(at) });
   }
 
   function scrollCueIntoView(el) {
@@ -433,6 +470,7 @@
     currentTime: 0,
     playerState: -1,
     loaded: false,
+    mutedKnown: false,
     didInitialSeek: false,
     lastPoll: 0
   };
@@ -499,15 +537,8 @@
     );
   }
 
-  function initYouTubePlayer() {
-    if (!yt.frame) return;
-    yt.frame.addEventListener("load", function () {
-      yt.loaded = true;
-      ytListen();
-      window.setTimeout(ytListen, 500);
-      window.setTimeout(ytListen, 1500);
-    });
-    const params = new URLSearchParams({
+  function embedUrl(overrides) {
+    const params = new URLSearchParams(Object.assign({
       enablejsapi: "1",
       autoplay: "1",
       mute: "1",
@@ -516,11 +547,22 @@
       modestbranding: "1",
       playsinline: "1",
       iv_load_policy: "3"
-    });
+    }, overrides || {}));
     if (location.protocol === "http:" || location.protocol === "https:") {
       params.set("origin", location.origin);
     }
-    yt.frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(REF.videoId) + "?" + params.toString();
+    return "https://www.youtube.com/embed/" + encodeURIComponent(REF.videoId) + "?" + params.toString();
+  }
+
+  function initYouTubePlayer() {
+    if (!yt.frame) return;
+    yt.frame.addEventListener("load", function () {
+      yt.loaded = true;
+      ytListen();
+      window.setTimeout(ytListen, 500);
+      window.setTimeout(ytListen, 1500);
+    });
+    yt.frame.src = embedUrl();
     window.setTimeout(function () {
       if (!state.playerReady && state.mode === "loading") {
         fallBackToDemo("YouTube is slow to load");
@@ -540,6 +582,17 @@
     if (data.event === "infoDelivery" && data.info) {
       if (typeof data.info.currentTime === "number") yt.currentTime = data.info.currentTime;
       if (typeof data.info.playerState === "number") yt.playerState = data.info.playerState;
+      let soundChanged = false;
+      if (typeof data.info.muted === "boolean") {
+        yt.mutedKnown = true;
+        soundChanged = data.info.muted !== state.ytMuted;
+        state.ytMuted = data.info.muted;
+      }
+      if (state.tapHint && yt.playerState === 1 && !state.ytMuted) {
+        state.tapHint = false;
+        soundChanged = true;
+      }
+      if (soundChanged) updateUnmuteBtn();
       if (!state.playerReady) onPlayerReady();
     } else if (data.event === "onReady") {
       if (!state.playerReady) onPlayerReady();
@@ -652,11 +705,15 @@
 
   els.unmuteBtn.addEventListener("click", function (e) {
     e.stopPropagation();
-    unmuteYouTube();
+    unmuteYouTube(true);
   });
 
-  document.addEventListener("pointerdown", function () {
-    if (state.ytMuted && state.playerReady && state.mode === "youtube") unmuteYouTube();
+  // Any click on the page also tries to unmute (works on desktop). This listens for
+  // "click", not "pointerdown": a touch pointerdown is not a user activation, so mobile
+  // browsers would refuse the unmute — and the old code then hid the button anyway.
+  document.addEventListener("click", function (e) {
+    if (e.target === els.unmuteBtn) return;
+    unmuteYouTube(false);
   }, true);
 
   els.notesBtn.addEventListener("click", function () {
