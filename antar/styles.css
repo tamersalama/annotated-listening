@@ -386,6 +386,8 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-family: var(--serif);          /* same voice as the story line below it */
+  font-size: clamp(13px, 1.25vw, 15px);
   color: var(--band-sub);
   white-space: nowrap;
   overflow: hidden;
@@ -450,7 +452,7 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.ov-chapter .mark { min-width: 16px; height: 16px; font-size: 12px; }
+.ov-chapter .mark { min-width: 18px; height: 18px; font-size: inherit; font-weight: 400; }
 
 /* ---------- Orchestra ---------- */
 .stage-card {
@@ -1020,6 +1022,8 @@ body.show-score .chapter-score.score-only { display: inline; }
   .overlay-inner { padding: 6px 8px 8px; border-radius: 6px; }
   .ov-top { margin-bottom: 2px; font-size: 11px; }
   .ov-pill { height: 18px; padding: 0 6px; }
+  .ov-chapter { font-size: 12px; }
+  .ov-chapter .mark { min-width: 16px; height: 16px; }
   .ov-story { margin: 2px 0 4px; font-size: 12px; line-height: 16px; }
   .ov-note { margin-top: 2px; font-size: 12px; line-height: 16px; }
   .ov-caption { font-size: 13px; line-height: 18px; }
