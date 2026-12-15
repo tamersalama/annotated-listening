@@ -355,9 +355,6 @@
     const cue = cues.find((c) => t >= c.start && t < c.end) || null;
     if ((cue ? cue.id : null) !== state.activeId) setActive(cue);
 
-    if (state.mode !== "loading") {
-      els.overlay.classList.toggle("visible", !!cue);
-    }
   }
 
   function updateModeUI() {

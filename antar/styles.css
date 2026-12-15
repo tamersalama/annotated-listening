@@ -211,13 +211,35 @@ h2 {
 .btn.primary:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
 
 /* ---------- Player ---------- */
-.player-card { overflow: hidden; border-radius: 8px; background: var(--deep); }
+/* The frame: a slim strip, the video, and the caption band docked beneath it.
+   YouTube's embed rules forbid anything in front of the player, so nothing of
+   ours sits on the video itself. */
+.player-card {
+  padding: 6px;
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+}
+
+.frame-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 34px;
+  padding: 0 4px 6px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.frame-ref { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .stage {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   background: var(--deep);
+  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -280,23 +302,20 @@ h2 {
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .unmute-btn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 6;
+  flex: none;
   appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
-  padding: 0 12px;
+  height: 28px;
+  padding: 0 10px;
   border: 1px solid var(--gold);
   border-radius: 8px;
   background: var(--gold);
   color: var(--on-gold);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 150ms var(--ease), transform 150ms var(--ease);
@@ -307,31 +326,18 @@ h2 {
 .unmute-btn[hidden] { display: none; }
 
 /* Mobile fallback: a label, not a button, so taps reach YouTube's own play button */
-.unmute-btn.hint { pointer-events: none; background: rgba(11, 13, 20, 0.92); border-color: var(--hair-strong); color: var(--text-2); box-shadow: none; font-weight: 500; }
+.unmute-btn.hint { pointer-events: none; background: transparent; border-color: transparent; color: var(--gold); box-shadow: none; font-weight: 500; padding: 0; }
 .unmute-btn.hint .icon { display: none; }
 
-/* ---------- Caption card over the video ---------- */
-.overlay {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: clamp(56px, 16%, 92px);
-  z-index: 4;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 300ms var(--ease), transform 300ms var(--ease);
-}
-
-.overlay.visible { opacity: 1; transform: translateY(0); }
+/* ---------- Caption band, docked under the video ---------- */
+.overlay { margin-top: 6px; }
 
 .overlay-inner {
   --kind-color: var(--gold);
   background: var(--band);
   color: var(--band-text);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 10px 14px 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .ov-top {
@@ -986,11 +992,18 @@ body.show-score .chapter-score.score-only { display: inline; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .prime,
   .layout { grid-template-columns: minmax(0, 1fr); }
   .side-col { position: static; }
   .script-card { max-height: 560px; min-height: 0; }
-  .stage-card { max-width: 480px; margin: 0 auto; width: 100%; }
+
+  /* Stacked: video frame, then the timeline, then the orchestra. The frame
+     sticks to the top while the rest scrolls under it. */
+  main { display: flex; flex-direction: column; }
+  .prime { display: contents; }
+  .player-card { order: 1; position: sticky; top: 0; z-index: 20; margin-bottom: 8px; }
+  .transport-card { order: 2; margin-bottom: 16px; }
+  .stage-card { order: 3; max-width: 480px; margin: 0 auto; width: 100%; }
+  .layout { order: 4; }
 }
 
 @media (max-width: 640px) {
@@ -1006,24 +1019,22 @@ body.show-score .chapter-score.score-only { display: inline; }
   .hero p.sub { font-size: 14px; line-height: 20px; }
   .hero-meta { display: none; }
 
-  /* Orchestra: no extra air above or below, so the timeline shows sooner */
-  .prime { gap: 8px; margin-bottom: 8px; }
   .stage-card { gap: 4px; }
   .cast-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .story-card, .section-card { padding: 20px 0 24px; }
 
-  /* captions stay over the video, smaller. The note is off by default here
-     (the Notes toggle turns it on). Anchored low so the taller band clears
-     the unmute button. */
-  .overlay { left: 4px; right: 4px; bottom: 4px; }
-  .overlay-inner { padding: 6px 8px 8px; border-radius: 8px; }
+  /* Frame and band, compact. The note is off by default here
+     (the Notes toggle turns it on). */
+  .player-card { padding: 4px; border-radius: 10px; }
+  .frame-strip { height: 32px; padding: 0 4px 4px; }
+  .overlay { margin-top: 4px; }
+  .overlay-inner { padding: 6px 8px 8px; border-radius: 6px; }
   .ov-top { margin-bottom: 2px; font-size: 11px; }
   .ov-pill { height: 18px; padding: 0 6px; }
   .ov-story { margin: 2px 0 4px; font-size: 12px; line-height: 16px; }
   .ov-note { margin-top: 2px; font-size: 12px; line-height: 16px; }
   .ov-caption { font-size: 13px; line-height: 18px; }
 
-  .unmute-btn { top: 8px; right: 8px; height: 32px; }
   .transport-card { padding-top: 12px; }
   .player-bar { margin-top: 12px; }
   .status-pill { margin-left: 0; }

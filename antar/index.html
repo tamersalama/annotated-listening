@@ -40,6 +40,10 @@
     <main>
       <section class="prime" aria-label="Annotated player">
         <div class="card player-card">
+          <div class="frame-strip">
+            <span class="frame-ref">Rotterdam Philharmonic · David Zinman</span>
+            <button class="unmute-btn" id="unmute-btn" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A2 2 0 0 1 5 8.2H3a1 1 0 0 0-1 1v5.6a1 1 0 0 0 1 1h2a2 2 0 0 1 1.4.6l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg><span id="unmute-label">Tap to unmute</span></button>
+          </div>
           <div class="stage" id="stage">
             <div class="yt-holder" id="yt-holder">
               <iframe id="yt-frame" class="yt-frame" title="Rimsky-Korsakov — Antar, Movement IV (Rotterdam Philharmonic / David Zinman)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -50,20 +54,18 @@
               <div class="msg-title" id="msg-title">Loading the performance…</div>
               <div class="msg-sub" id="msg-sub">Movement IV begins at 22:15 in the score video.</div>
             </div>
+          </div>
 
-            <button class="unmute-btn" id="unmute-btn" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A2 2 0 0 1 5 8.2H3a1 1 0 0 0-1 1v5.6a1 1 0 0 0 1 1h2a2 2 0 0 1 1.4.6l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg><span id="unmute-label">Tap to unmute</span></button>
-
-            <div class="overlay show-notes" id="overlay" aria-live="polite">
-              <div class="overlay-inner" id="ov-inner">
-                <div class="ov-top">
-                  <span class="ov-chapter" id="ov-chapter"></span>
-                  <span class="ov-pill"><span class="ov-tag" id="ov-tag">Theme</span><span class="ov-counter" id="ov-counter"></span></span>
-                </div>
-                <p class="ov-story" id="ov-story"></p>
-                <p class="ov-caption" id="ov-caption"></p>
-                <p class="ov-note" id="ov-note"></p>
-                <p class="ov-score score-only" id="ov-score"></p>
+          <div class="overlay show-notes" id="overlay" aria-live="polite">
+            <div class="overlay-inner" id="ov-inner">
+              <div class="ov-top">
+                <span class="ov-chapter" id="ov-chapter"></span>
+                <span class="ov-pill"><span class="ov-tag" id="ov-tag">Theme</span><span class="ov-counter" id="ov-counter"></span></span>
               </div>
+              <p class="ov-story" id="ov-story"></p>
+              <p class="ov-caption" id="ov-caption"></p>
+              <p class="ov-note" id="ov-note"></p>
+              <p class="ov-score score-only" id="ov-score"></p>
             </div>
           </div>
         </div>
@@ -117,7 +119,6 @@
             <button class="btn" id="demoBtn" type="button">Preview with demo clock</button>
             <span class="status-pill" id="statusPill">Loading player</span>
             <div class="ref-note">
-              <span>Reference: Rotterdam Philharmonic · David Zinman · score video</span>
               <span id="ref-detail">Movement IV starts at 22:15 · timed to the score (±2 s) · <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></span>
             </div>
           </div>

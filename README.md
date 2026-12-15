@@ -2,7 +2,7 @@
 
 A static, single-page concept for timed annotations over a YouTube performance:
 
-- **YouTube IFrame player** (official embed) with caption overlay + notes
+- **YouTube IFrame player** (official embed) in a frame, with the caption band docked below it. Nothing is drawn over the player, per YouTube's Required Minimum Functionality ("Overlays and frames"). On narrow screens the frame sticks to the top while the page scrolls
 - **Full JSON annotation data** (20 cues, themes, replay prompts, sources)
 - **Cue sheet** sidebar synced to playback
 - **Timeline** with clickable kind-coloured cue markers
@@ -17,7 +17,7 @@ A static, single-page concept for timed annotations over a YouTube performance:
 | File | Purpose |
 |---|---|
 | `index.html` | Page markup |
-| `styles.css` | Styling / overlay look |
+| `styles.css` | Styling |
 | `app.js` | Player sync, timeline, cue list, replay logic |
 | `antar-mvt4.annotations.json` | Full annotation script (source of truth) |
 | `annotations.js` | Same JSON wrapped as `window.ANTAR_MVP` so `file://` works without fetch |
@@ -48,5 +48,5 @@ uv run --no-project --python 3.12 antar/build.py
 
   This writes `antar-mvt4.annotations.json` and `annotations.js`, and fails if a cue names an unknown seat or uses cellos/basses after their *tacet al fine*.
 - Cue kinds: `story`, `theme`, `tip`, `instrument`, `form`, `craft`. Seats: `flutes`, `oboes` (incl. cor anglais), `clarinets`, `bassoons`, `horns`, `trumpets`, `trombones`, `timpani`, `harp`, `violins1`, `violins2`, `violas`, `cellos`, `basses`, or `all`.
-- **Story layer:** `cues.source.json` → `story` holds the intro card text and six chapters (each `from`/`to` score marks). Chapters show as a band over the timeline, a chapter list, and a chapter line in the caption overlay. Story cues carry `interpretation: true`; the page labels them simply "Story", and the chapter list notes that story readings are one way to hear it.
+- **Story layer:** `cues.source.json` → `story` holds the intro card text and six chapters (each `from`/`to` score marks). Chapters show as a band over the timeline, a chapter list, and a chapter line in the caption band. Story cues carry `interpretation: true`; the page labels them simply "Story", and the chapter list notes that story readings are one way to hear it.
 - **Score details** (rehearsal letter / page) are hidden by default; the "Score details" button shows them (remembered per browser).
