@@ -451,6 +451,8 @@ h2 {
   min-width: 0;
 }
 
+.stage-head { text-align: center; }
+
 .seat-map-wrap {
   flex: 1 1 auto;
   min-width: 0;
