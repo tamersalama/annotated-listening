@@ -5,20 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Annotated Listening</title>
   <meta name="description" content="Listening guides for orchestral music: timed notes, themes and instruments synced to a real performance and the score.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
   <style>
-    :root { --bg:#0b0d1a; --card:#161a2f; --line:rgba(255,255,255,.12); --ink:#f4efe6; --muted:#a9a7bd; --gold:#e6b450; }
+    :root { --bg:#161513; --card:#1c1a18; --hair:rgba(239,233,222,.08); --hair-strong:rgba(239,233,222,.16); --text:#efe9de; --text-2:#aaa398; --text-3:#8a847a; --gold:#e6b450; }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,sans-serif; }
-    main { max-width:720px; margin:0 auto; padding:56px 16px; }
-    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.12em; font-size:12px; }
-    h1 { font-family:Georgia,serif; font-weight:500; font-size:clamp(32px,6vw,48px); margin:8px 0 12px; }
-    p { color:var(--muted); }
-    .piece { display:block; margin-top:28px; padding:20px; background:var(--card); border:1px solid var(--line); border-radius:14px; color:inherit; text-decoration:none; }
-    .piece:hover { border-color:var(--gold); }
-    .piece h2 { margin:0 0 4px; font-family:Georgia,serif; font-weight:500; }
-    .soon { opacity:.6; }
-    a { color:var(--gold); }
-    footer { margin-top:40px; font-size:14px; color:var(--muted); }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 "Instrument Sans",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+    main { max-width:720px; margin:0 auto; padding:64px 16px; }
+    .eyebrow { color:var(--text-3); font-size:13px; }
+    h1 { font-family:"Newsreader",Georgia,serif; font-weight:400; font-size:clamp(32px,6vw,48px); line-height:1.08; letter-spacing:-0.02em; margin:8px 0 16px; }
+    p { color:var(--text-2); margin:0; }
+    .piece { display:block; margin-top:32px; padding:20px 24px; background:var(--card); border:1px solid var(--hair); border-radius:16px; color:inherit; text-decoration:none; transition:border-color 150ms cubic-bezier(0.22,1,0.36,1); }
+    .piece + .piece { margin-top:16px; }
+    a.piece:hover { border-color:var(--hair-strong); }
+    a.piece:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .piece h2 { margin:0 0 4px; font-family:"Newsreader",Georgia,serif; font-size:22px; font-weight:500; }
+    .piece p { font-size:14px; }
+    .soon { opacity:.55; }
+    footer { margin-top:40px; font-size:13px; color:var(--text-3); }
+    footer a { color:var(--text-2); text-underline-offset:3px; }
   </style>
 </head>
 <body>

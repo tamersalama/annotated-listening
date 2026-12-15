@@ -19,7 +19,6 @@
     track("form-open-" + (source || "button"));
     var opts = {
       hiddenFields: { ref: ref, piece: PIECE },
-      emoji: { text: "👋", animation: "wave" },
       onSubmit: function () { markSeen(); track("form-submit"); }
     };
     if (window.Tally && window.Tally.openPopup) window.Tally.openPopup(FORM_ID, opts);

@@ -5,25 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A sample annotated listening experience for Movement IV of Rimsky-Korsakov's Antar — a concept for timed classical-music annotations over a YouTube performance.">
   <title>Antar · Movement IV — Annotated Listening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="page">
     <header class="hero">
-      <div>
-        <div class="eyebrow">Annotated listening · An AI Listening Guide</div>
-        <h1>Rimsky-Korsakov — <em>Antar</em>, Movement IV</h1>
+      <div class="hero-text">
+        <div class="eyebrow">Annotated listening · An AI listening guide</div>
+        <h1>Rimsky-Korsakov — <cite>Antar</cite>, Movement IV</h1>
         <p class="sub">
           “The Joy of Love.” A listener’s guide, timed to the music:
           story, themes, instruments and small listening invitations overlaid on the performance.
         </p>
+        <p class="hero-meta" aria-label="Summary"><span id="badge-chapters">6</span> chapters · <span id="badge-cues">21</span> cues · timed to the score</p>
       </div>
-      <div class="hero-badges" aria-label="Summary">
-        <span class="badge"><strong id="badge-chapters">6</strong> chapters</span>
-        <span class="badge"><strong id="badge-cues">21</strong> cues</span>
-        <span class="badge">Timed to the score</span>
-        <button class="btn next-btn" type="button" data-next-piece>👋 Which piece next?</button>
-      </div>
+      <button class="btn btn-accent next-btn" type="button" data-next-piece>Which piece next?</button>
     </header>
 
     <main>
@@ -40,7 +39,7 @@
               <div class="msg-sub" id="msg-sub">Movement IV begins at 22:15 in the score video.</div>
             </div>
 
-            <button class="unmute-btn" id="unmute-btn" type="button" hidden>Tap to unmute</button>
+            <button class="unmute-btn" id="unmute-btn" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A2 2 0 0 1 5 8.2H3a1 1 0 0 0-1 1v5.6a1 1 0 0 0 1 1h2a2 2 0 0 1 1.4.6l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg><span id="unmute-label">Tap to unmute</span></button>
 
             <div class="overlay show-notes" id="overlay" aria-live="polite">
               <div class="overlay-inner" id="ov-inner">
@@ -64,6 +63,11 @@
           </div>
           <div class="seat-map-wrap">
             <svg id="seat-map" class="seat-map" viewBox="0 0 360 234" role="img" aria-label="Orchestra seating map">
+            <defs>
+              <linearGradient id="seat-lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c868"/><stop offset="1" stop-color="#d9a441"/></linearGradient>
+              <radialGradient id="stage-floor" cx="50%" cy="100%" r="85%"><stop offset="0" stop-color="#efe9de" stop-opacity="0.05"/><stop offset="1" stop-color="#efe9de" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path class="stage-floor" d="M 4 204 A 176 176 0 0 1 356 204 Z"/>
             <g class="seat sect-harp" data-seat="harp"><path class="shape" d="M 48.0 202.6 L 6.0 202.2 A 174 174 0 0 1 15.9 146.2 L 55.5 160.2 A 132 132 0 0 0 48.0 202.6 Z"/><text x="29.3" y="179.8">Harp</text></g>
             <g class="seat sect-perc" data-seat="timpani"><path class="shape" d="M 56.4 157.6 L 17.1 142.8 A 174 174 0 0 1 81.2 60.8 L 105.0 95.3 A 132 132 0 0 0 56.4 157.6 Z"/><text x="59.4" y="112.2">Percussion</text></g>
             <g class="seat sect-perc" data-seat="timpani"><path class="shape" d="M 107.3 93.8 L 84.2 58.7 A 174 174 0 0 1 136.1 35.6 L 146.7 76.3 A 132 132 0 0 0 107.3 93.8 Z"/><text x="117.8" y="66.6">Timpani</text></g>
@@ -96,16 +100,18 @@
           <div class="timeline-labels" id="timeline-labels" aria-hidden="true"></div>
           <div class="timeline-legend" id="timeline-legend" aria-label="Cue types"></div>
           <div class="player-bar">
-            <div class="ref-note">
-              <span><strong>Reference:</strong> Rotterdam Philharmonic · David Zinman · score video</span>
-              <span id="ref-detail">Movement IV starts at 22:15 · timed to the score (±2 s) · <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></span>
-            </div>
-            <button class="btn ghost" id="demoBtn" type="button">Preview with demo clock</button>
-            <button class="btn ghost" id="notesBtn" type="button" aria-pressed="true">Notes: on</button>
-            <button class="btn ghost" id="overlayBtn" type="button" aria-pressed="true">Captions: on</button>
-            <button class="btn ghost" id="scoreBtn" type="button" aria-pressed="false" title="Show rehearsal letters and score pages">Score details: off</button>
-            <span class="status-pill" id="statusPill">Loading player</span>
             <span class="clock"><b id="curTime">0:00</b> / <span id="durTime">8:16</span></span>
+            <div class="toggles" role="group" aria-label="Show on the video">
+              <button class="toggle" id="overlayBtn" type="button" aria-pressed="true">Captions</button>
+              <button class="toggle" id="notesBtn" type="button" aria-pressed="true">Notes</button>
+              <button class="toggle" id="scoreBtn" type="button" aria-pressed="false" title="Show rehearsal letters and score pages">Score details</button>
+            </div>
+            <button class="btn" id="demoBtn" type="button">Preview with demo clock</button>
+            <span class="status-pill" id="statusPill">Loading player</span>
+            <div class="ref-note">
+              <span>Reference: Rotterdam Philharmonic · David Zinman · score video</span>
+              <span id="ref-detail">Movement IV starts at 22:15 · timed to the score (±2 s) · <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></span>
+            </div>
           </div>
       </div>
 
@@ -120,7 +126,7 @@
           <p class="story-credit" id="story-credit"></p>
         </details>
 
-        <div class="card cast-card">
+        <div class="card section-card">
           <div class="card-title">
             <h2>The story, chapter by chapter</h2>
             <span>Story readings are one way to hear it — the composer gave the outline, not a bar-by-bar script</span>
@@ -128,7 +134,7 @@
           <ol class="chapter-list" id="chapter-list"></ol>
         </div>
 
-        <div class="card cast-card">
+        <div class="card section-card">
           <div class="card-title">
             <h2>Cast of themes</h2>
             <span>Know these three voices and the movement tells a story</span>
@@ -136,7 +142,7 @@
           <div class="cast-grid" id="cast-grid"></div>
         </div>
 
-        <div class="card cast-card">
+        <div class="card section-card">
           <div class="card-title">
             <h2>Try this next</h2>
             <span>Short replays for active listening</span>
@@ -169,9 +175,9 @@
     </footer>
 
     <div class="next-nudge" id="next-nudge" role="dialog" aria-label="Which piece next?" hidden>
-      <button class="next-nudge-close" id="next-nudge-close" type="button" aria-label="Dismiss">×</button>
-      <p><strong>Enjoying it?</strong> Pick the next piece to annotate — takes 20 seconds.</p>
-      <button class="btn next-btn" type="button" data-next-piece>👋 Which piece next?</button>
+      <button class="next-nudge-close" id="next-nudge-close" type="button" aria-label="Dismiss"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <p><strong>Enjoying it?</strong> Pick the next piece to annotate. It takes 20 seconds.</p>
+      <button class="btn btn-accent next-btn" type="button" data-next-piece>Which piece next?</button>
     </div>
   </div>
 

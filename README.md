@@ -6,10 +6,10 @@ A static, single-page concept for timed annotations over a YouTube performance:
 - **Full JSON annotation data** (20 cues, themes, replay prompts, sources)
 - **Cue sheet** sidebar synced to playback
 - **Timeline** with clickable kind-coloured cue markers
-- **On stage now** — a compact stylised orchestra seating map that glows for the active instruments, plus simple instrument chips and a `Melody: … · With: …` line in the caption overlay
+- **On stage now** — a compact stylised orchestra seating map that lights the sections playing (melody in gold), sitting beside the video at the same height, plus simple instrument chips and a `Melody: … · With: …` line in the caption overlay
 - **Per-cue instrumentation metadata** (`instruments` with `name`, `role`, `prominence`, `seats`)
 - **Replay snippets** (auto-pause at the end of the replay window)
-- **Autoplay** — starts muted (required by browser autoplay policies) and shows a **Tap to unmute** button; any tap on the page unmutes too
+- **Autoplay** — starts muted (required by browser autoplay policies) and shows a **Tap to unmute** button; any click on the page tries to unmute too. The button follows the player's reported mute state. Where the browser refuses an unmute from outside the video (iOS Safari), the player reloads unmuted at the same spot and asks for one tap on YouTube's play button
 - **Demo clock fallback** so the concept works even without the video
 
 ## Files

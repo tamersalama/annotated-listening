@@ -32,6 +32,9 @@
   const chapters = STORY.chapters;
   const scoreRef = (s) => s ? (/^[A-Z]$/.test(s.mark) ? "Score: letter " + s.mark + " · p. " + s.page : "Score: p. " + s.page) : "";
 
+  const ICON_REPLAY = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
+  const mark = (n) => '<span class="mark">' + n + '</span>';
+
   const $ = (id) => document.getElementById(id);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) =>
@@ -46,6 +49,7 @@
   const els = {
     holder: $("yt-holder"),
     unmuteBtn: $("unmute-btn"),
+    unmuteLabel: $("unmute-label"),
     stageMessage: $("stage-message"),
     msgTitle: $("msg-title"),
     msgSub: $("msg-sub"),
@@ -96,7 +100,7 @@
     }
     els.chapterList.innerHTML = chapters.map((ch, i) =>
       `<li class="chapter-item" data-id="${ch.id}" tabindex="0" role="button" aria-label="Jump to chapter ${i + 1}: ${esc(ch.title)}">
-         <span class="chapter-num">${i + 1}</span>
+         ${mark(i + 1)}
          <div>
            <div class="chapter-head"><h3>${esc(ch.title)}</h3><span class="chapter-time">${fmt(ch.start)}</span><span class="score-only chapter-score">${esc(scoreRef(ch.score))}</span></div>
            <p>${esc(ch.text)}</p>
@@ -105,7 +109,7 @@
     els.timelineChapters.innerHTML = chapters.map((ch, i) => {
       const left = (ch.start / DURATION) * 100;
       const width = ((ch.end - ch.start) / DURATION) * 100;
-      return `<button class="tl-chapter" type="button" data-id="${ch.id}" style="left:${left}%;width:${width}%" title="${esc(ch.title)} · ${fmt(ch.start)}"><span>${i + 1}. ${esc(ch.title)}</span></button>`;
+      return `<button class="tl-chapter" type="button" data-id="${ch.id}" style="left:${left}%;width:${width}%" title="${esc(ch.title)} · ${fmt(ch.start)}">${mark(i + 1)}<span class="tl-title">${esc(ch.title)}</span></button>`;
     }).join("");
     const jump = (e) => {
       const el = e.target.closest("[data-id]");
@@ -128,7 +132,7 @@
     const id = ch ? ch.id : null;
     if (id === activeChapterId) return;
     activeChapterId = id;
-    els.ovChapter.textContent = ch ? "Chapter " + (idx + 1) + " · " + ch.title : "";
+    els.ovChapter.innerHTML = ch ? mark(idx + 1) + '<span class="tl-title">' + esc(ch.title) + "</span>" : "";
     els.chapterList.querySelectorAll(".chapter-item").forEach((el) => el.classList.toggle("active", el.dataset.id === id));
     els.timelineChapters.querySelectorAll(".tl-chapter").forEach((el) => el.classList.toggle("active", el.dataset.id === id));
   }
@@ -136,7 +140,7 @@
   // ---------- Static content rendered from JSON ----------
   function renderCast() {
     els.castGrid.innerHTML = DATA.themes.map((t) =>
-      `<div class="cast-item" style="--cast-color:${t.color}">
+      `<div class="cast-item">
          <h3>${esc(t.name)}</h3>
          <p>${esc(t.description)}</p>
        </div>`).join("");
@@ -145,7 +149,7 @@
   function renderReplayPrompts() {
     els.replayPrompts.innerHTML = DATA.replayPrompts.map((r) =>
       `<button class="replay-btn" type="button" data-from="${r.from}" data-to="${r.to}">
-         <span class="r-time">${fmt(r.from)}–${fmt(r.to)}</span> ${esc(r.label)}
+         ${ICON_REPLAY}<span class="r-label">${esc(r.label)}</span><span class="r-time">${fmt(r.from)}–${fmt(r.to)}</span>
        </button>`).join("");
     els.replayPrompts.addEventListener("click", (e) => {
       const btn = e.target.closest(".replay-btn");
@@ -161,7 +165,13 @@
     const marks = [0, DURATION / 4, DURATION / 2, (3 * DURATION) / 4, DURATION];
     els.timelineLabels.innerHTML = marks.map((t) => `<span>${fmt(t)}</span>`).join("");
 
-    els.timelineLegend.innerHTML = Object.values(KIND).map((k) =>
+    // Only story and theme carry their own colour; the other cue types share one neutral.
+    const legend = [
+      { label: "Story", color: "var(--story)" },
+      { label: "Theme", color: "var(--theme)" },
+      { label: "Listening tips, instruments, form and craft", color: "var(--note)" }
+    ];
+    els.timelineLegend.innerHTML = legend.map((k) =>
       `<span class="legend-dot" style="--kind-color:${k.color}">${esc(k.label)}</span>`).join("");
 
     els.timelineCues.innerHTML = cues.map((c) => {
@@ -178,7 +188,7 @@
     els.cueCount.textContent = cues.length + " cues · " + fmt(DURATION);
     els.cueList.innerHTML = cues.map((c) => {
       const replay = c.replay
-        ? `<button class="cue-replay has-replay" type="button" data-replay="${c.id}">↻ Replay ${fmt(c.replay.from)}–${fmt(c.replay.to)}</button>`
+        ? `<button class="cue-replay has-replay" type="button" data-replay="${c.id}">${ICON_REPLAY}Replay ${fmt(c.replay.from)}–${fmt(c.replay.to)}</button>`
         : "";
       return `<li class="cue-item" data-id="${c.id}" tabindex="0" role="button"
                   aria-label="${fmt(c.start)} ${esc(c.kindLabel)}: ${esc(c.caption)}"
@@ -234,7 +244,7 @@
     const show = ready && (state.ytMuted || state.tapHint);
     els.unmuteBtn.hidden = !show;
     els.unmuteBtn.classList.toggle("hint", show && state.tapHint);
-    els.unmuteBtn.textContent = state.tapHint ? "Tap ▶ in the video to play with sound" : "Tap to unmute";
+    els.unmuteLabel.textContent = state.tapHint ? "Tap play in the video for sound" : "Tap to unmute";
   }
 
   function unmuteYouTube(fromButton) {
@@ -311,14 +321,12 @@
         if (i.role === "melody") lead.add(s);
       });
     });
-    if (els.seatMap) els.seatMap.style.setProperty("--seat-lead", cue.color);
     seats.forEach((el) => {
       const tokens = String(el.dataset.seat || "").split(/\s+/).filter(Boolean);
       el.classList.toggle("active", tokens.some((t) => active.has(t)));
       el.classList.toggle("lead", tokens.some((t) => lead.has(t)));
     });
 
-    els.instChips.style.setProperty("--kind-color", cue.color);
     els.instChips.innerHTML = insts.map((i) => {
       const leadClass = i.role === "melody" ? " lead" : "";
       const roleText = ROLE_LABELS[i.role] || i.role;
@@ -718,7 +726,6 @@
 
   els.notesBtn.addEventListener("click", function () {
     state.notesOn = !state.notesOn;
-    els.notesBtn.textContent = state.notesOn ? "Notes: on" : "Notes: off";
     els.notesBtn.setAttribute("aria-pressed", String(state.notesOn));
     els.overlay.classList.toggle("show-notes", state.notesOn);
   });
@@ -726,14 +733,12 @@
   els.overlayBtn.addEventListener("click", function () {
     const next = els.overlayBtn.getAttribute("aria-pressed") === "false";
     els.overlayBtn.setAttribute("aria-pressed", String(next));
-    els.overlayBtn.textContent = next ? "Captions: on" : "Captions: off";
     document.body.classList.toggle("hide-overlay", !next);
   });
 
   els.scoreBtn.addEventListener("click", function () {
     const next = els.scoreBtn.getAttribute("aria-pressed") !== "true";
     els.scoreBtn.setAttribute("aria-pressed", String(next));
-    els.scoreBtn.textContent = next ? "Score details: on" : "Score details: off";
     document.body.classList.toggle("show-score", next);
     try { localStorage.setItem("antar.showScore", next ? "1" : "0"); } catch (e) {}
   });
