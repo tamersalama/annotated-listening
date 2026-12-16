@@ -4,13 +4,29 @@
   var PIECE = "antar";
   var NUDGE_AFTER_MS = 120000; // 2 min of listening time on the page
 
+  function cleanRef(v) {
+    return String(v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
+  }
   var ref = "direct";
-  try { ref = new URLSearchParams(location.search).get("ref") || "direct"; } catch (e) {}
+  try { ref = cleanRef(new URLSearchParams(location.search).get("ref")) || "direct"; } catch (e) {}
+  // Links that don't carry ?ref= still get a channel when the referrer names one.
+  if (ref === "direct") {
+    try {
+      var host = new URL(document.referrer).hostname.replace(/^www\./, "");
+      if (/(^|\.)ycombinator\.com$/.test(host)) ref = "hn";
+      else if (/(^|\.)reddit\.com$/.test(host) || /(^|\.)redd\.it$/.test(host)) ref = "reddit";
+      else if (/(^|\.)(x|twitter)\.com$/.test(host) || /(^|\.)t\.co$/.test(host)) ref = "x";
+      else if (/(^|\.)youtube\.com$/.test(host) || /(^|\.)youtu\.be$/.test(host)) ref = "youtube";
+    } catch (e) {}
+  }
 
   // GoatCounter custom events (no-op until count.js loads; ignored on localhost).
   function track(name) {
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: PIECE + "/" + name, title: name, event: true }); } catch (e) {}
   }
+
+  // Record the channel in GoatCounter so X/direct are no longer "unknown".
+  window.addEventListener("load", function () { if (ref !== "direct") track("ref-" + ref); });
 
   function seen() { try { return localStorage.getItem("tally-nudged") === "1"; } catch (e) { return false; } }
   function markSeen() { try { localStorage.setItem("tally-nudged", "1"); } catch (e) {} }
