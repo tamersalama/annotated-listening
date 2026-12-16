@@ -1,10 +1,17 @@
 (function () {
   "use strict";
 
-  const DATA = window.ANTAR_MVP;
+  // window.PIECE comes from <slug>/data.js (tools/build.py). ?mvt=N picks a movement (1-based).
+  const PIECE = window.PIECE;
+  const MVT_INDEX = (function () {
+    let n = 1;
+    try { n = parseInt(new URLSearchParams(location.search).get("mvt"), 10) || 1; } catch (e) {}
+    return Math.min(Math.max(n, 1), PIECE.movements.length) - 1;
+  })();
+  const DATA = PIECE.movements[MVT_INDEX];
   const REF = DATA.reference;
-  const OFFSET = REF.movementStartSeconds;       // YouTube time where Movement IV begins (from score-map.json)
-  const DURATION = REF.movementDurationSeconds;  // 496.5s
+  const OFFSET = REF.movementStartSeconds;       // YouTube time where this movement begins (from score-map.json)
+  const DURATION = REF.movementDurationSeconds;
 
   const KIND = {
     story:      { label: "Story",        color: "var(--story)" },
@@ -12,7 +19,8 @@
     tip:        { label: "Listening tip", color: "var(--tip)" },
     instrument: { label: "Instrument",   color: "var(--instrument)" },
     form:       { label: "Form",         color: "var(--form)" },
-    craft:      { label: "Craft",        color: "var(--craft)" }
+    craft:      { label: "Craft",        color: "var(--craft)" },
+    context:    { label: "Background",   color: "var(--context)" }
   };
 
   const cues = DATA.cues.map((c) => {
@@ -78,6 +86,33 @@
     ovScore: $("ov-score"),
     scoreBtn: $("scoreBtn")
   };
+
+  // ---------- Movement header + switcher ----------
+  const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+  function renderMovement() {
+    const pg = DATA.page || {};
+    const setText = (id, v) => { const el = $(id); if (el && v) el.textContent = v; };
+    if (pg.heading) $("piece-heading").innerHTML = pg.heading;
+    setText("piece-sub", pg.sub);
+    setText("frame-title", pg.frameTitle);
+    setText("msg-sub", pg.loadingNote);
+    setText("start-note", pg.startNote);
+    const frame = $("yt-frame");
+    if (frame && pg.iframeTitle) frame.title = pg.iframeTitle;
+    const n = DATA.themes.length;
+    setText("cast-sub", "Know these " + (NUMBER_WORDS[n] || n) + " voices and the " +
+      (DATA.movement ? "movement" : "music") + " tells a story");
+
+    const nav = $("mvt-nav");
+    if (!nav || PIECE.movements.length < 2) return;
+    nav.innerHTML = PIECE.movements.map((m, i) => {
+      let q = "";
+      try { const sp = new URLSearchParams(location.search); sp.set("mvt", String(i + 1)); q = "?" + sp.toString(); } catch (e) { q = "?mvt=" + (i + 1); }
+      const label = (m.page && m.page.label) || ("Movement " + (i + 1));
+      return `<a href="${q}"${i === MVT_INDEX ? ' aria-current="page"' : ""} title="${esc(m.movementTitle)}">${esc(label)}</a>`;
+    }).join("");
+    nav.hidden = false;
+  }
 
   // ---------- Story ----------
   function renderStory() {
@@ -154,7 +189,8 @@
     const marks = [0, DURATION / 4, DURATION / 2, (3 * DURATION) / 4, DURATION];
     els.timelineLabels.innerHTML = marks.map((t) => `<span>${fmt(t)}</span>`).join("");
 
-    const legend = Object.values(KIND);
+    const used = new Set(cues.map((c) => c.kind));
+    const legend = Object.keys(KIND).filter((k) => used.has(k)).map((k) => KIND[k]);
     els.timelineLegend.innerHTML = legend.map((k) =>
       `<span class="legend-dot" style="--kind-color:${k.color}">${esc(k.label)}</span>`).join("");
 
@@ -166,6 +202,11 @@
                 title="${fmt(c.start)} — ${esc(c.kindLabel)}"
                 aria-label="Jump to ${fmt(c.start)}: ${esc(c.kindLabel)}"></button>`;
     }).join("");
+  }
+
+  function sourceLabel(url) {
+    const s = (DATA.sources || []).find((x) => x.url === url);
+    return s ? s.label : url;
   }
 
   function renderCueList() {
@@ -186,6 +227,7 @@
                   </div>
                   <p class="cue-text">${esc(c.caption)}</p>
                   ${c.note ? `<p class="cue-note">${esc(c.note)}</p>` : ""}
+                  ${c.source ? `<p class="cue-note cue-source"><a href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">Source: ${esc(sourceLabel(c.source))}</a></p>` : ""}
                   <p class="cue-score score-only">${esc(scoreRef(c.score))}</p>
                   ${replay}
                 </div>
@@ -769,6 +811,7 @@
   try { if (localStorage.getItem("antar.showScore") === "1") els.scoreBtn.click(); } catch (e) {}
 
   // ---------- Init ----------
+  renderMovement();
   renderStory();
   renderCast();
   renderReplayPrompts();

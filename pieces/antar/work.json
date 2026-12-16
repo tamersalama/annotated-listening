@@ -1,0 +1,78 @@
+{
+  "slug": "antar",
+  "composer": "Nikolai Rimsky-Korsakov",
+  "composerShort": "Rimsky-Korsakov",
+  "work": "Antar — Symphonic Suite, Op. 9 (originally Symphony No. 2)",
+  "shortTitle": "Antar",
+  "video": {
+    "videoId": "RauemJWOicI",
+    "label": "Rotterdam Philharmonic Orchestra · David Zinman · score video",
+    "performers": "Rotterdam Philharmonic · David Zinman",
+    "credit": "Score video by <a href=\"https://www.youtube.com/@AltoClef\" target=\"_blank\" rel=\"noopener noreferrer\">AltoClef</a>"
+  },
+  "page": {
+    "title": "Antar · Movement IV — Annotated Listening",
+    "description": "“The Joy of Love.” A listener’s guide, timed to the music: story, themes and instruments over a real performance, cued to the Belaieff full score.",
+    "url": "https://tamersalama.github.io/annotated-listening/antar/",
+    "ogTitle": "Rimsky-Korsakov — Antar, Movement IV · Annotated listening",
+    "ogImage": "https://tamersalama.github.io/annotated-listening/antar/og-v2.png",
+    "ogImageAlt": "Annotated listening for Rimsky-Korsakov’s Antar, Movement IV: a caption band over the score video beside an orchestra map with the playing sections lit.",
+    "footer": "Cues timed to the Belaieff full score (<a href=\"https://imslp.org/wiki/Symphony_No.2,_Op.9_(Rimsky-Korsakov,_Nikolay)\" target=\"_blank\" rel=\"noopener noreferrer\">IMSLP48364</a>), ±2&nbsp;s. Score video by <a href=\"https://www.youtube.com/@AltoClef\" target=\"_blank\" rel=\"noopener noreferrer\">AltoClef</a>; performance by the Rotterdam Philharmonic Orchestra under David Zinman. Corrections welcome."
+  },
+  "themes": [
+    {
+      "name": "Antar",
+      "color": "#6fd3c7",
+      "description": "The hero. A noble upward leap, drifting downward notes, then another leap — spacious and melancholy. First heard on violas in Movement I."
+    },
+    {
+      "name": "Gul-Nazar",
+      "color": "#f29b6b",
+      "description": "The fairy-queen and the gazelle. Lithe, fluttering and ornamented — first a solo flute with harp in Movement I."
+    },
+    {
+      "name": "Mélodie arabe",
+      "color": "#e6b450",
+      "description": "The new love theme of Movement IV and its rondo refrain. A languid, sensuous, ornamented song suggested to Rimsky by Dargomyzhsky."
+    }
+  ],
+  "sources": [
+    {
+      "label": "IMSLP: Symphony No.2, Op.9 — full score (1875 revision)",
+      "url": "https://imslp.org/wiki/Symphony_No.2,_Op.9_(Rimsky-Korsakov,_Nikolay)"
+    },
+    {
+      "label": "BSO programme note by Andrew Burn",
+      "url": "https://bsolive.com/wp-content/uploads/2022/01/Concert-Programme-26-January.pdf"
+    },
+    {
+      "label": "UBC thesis: Rimsky-Korsakov’s Antar Symphony (Krusek)",
+      "url": "https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0166957"
+    },
+    {
+      "label": "Hill Publishing analysis (Zhang & Wang, 2024)",
+      "url": "https://www.hillpublisher.com/UpFile/202407/20240705163446.pdf"
+    },
+    {
+      "label": "Wikipedia: Antar (Rimsky-Korsakov)",
+      "url": "https://en.wikipedia.org/wiki/Antar_(Rimsky-Korsakov)"
+    }
+  ],
+  "movements": [
+    {
+      "dir": "mvt4",
+      "label": "Movement IV",
+      "movement": "IV. Allegretto vivace — Andante amoroso — Animato assai — Tempo I",
+      "title": "The Joy of Love",
+      "tacet": [
+        {
+          "seats": [
+            "cellos",
+            "basses"
+          ],
+          "from": "N2"
+        }
+      ]
+    }
+  ]
+}

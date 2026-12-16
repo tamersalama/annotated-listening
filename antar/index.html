@@ -21,17 +21,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../player/styles.css">
 </head>
 <body>
   <div class="page">
     <header class="hero">
       <div class="hero-text">
         <div class="eyebrow">Annotated listening · A listening guide</div>
-        <h1>Rimsky-Korsakov — <cite>Antar</cite>, Movement IV</h1>
-        <p class="sub">
-          “The Joy of Love.” A listener’s guide, timed to the music.
-        </p>
+        <h1 id="piece-heading">Rimsky-Korsakov — <cite>Antar</cite>, Movement IV</h1>
+        <p class="sub" id="piece-sub">“The Joy of Love.” A listener’s guide, timed to the music.</p>
+        <nav class="mvt-nav" id="mvt-nav" aria-label="Movements" hidden></nav>
       </div>
       <button class="btn next-btn" type="button" data-next-piece aria-label="Which piece next?"><span class="lbl-long">Which piece next?</span><span class="lbl-short">Next piece?</span></button>
     </header>
@@ -51,7 +50,7 @@
             <div class="stage-message" id="stage-message">
               <div class="spinner" aria-hidden="true"></div>
               <div class="msg-title" id="msg-title">Loading the performance…</div>
-              <div class="msg-sub" id="msg-sub">Movement IV begins at 22:15 in the score video.</div>
+              <div class="msg-sub" id="msg-sub">Movement IV begins at 22:15 in the video.</div>
             </div>
           </div>
 
@@ -78,7 +77,7 @@
             </defs>
             <path class="stage-floor" d="M 4 204 A 176 176 0 0 1 356 204 Z"/>
             <g class="seat sect-harp" data-seat="harp"><path class="shape" d="M 48.0 202.6 L 6.0 202.2 A 174 174 0 0 1 15.9 146.2 L 55.5 160.2 A 132 132 0 0 0 48.0 202.6 Z"/><text x="29.3" y="179.8">Harp</text></g>
-            <g class="seat sect-perc" data-seat="timpani"><path class="shape" d="M 56.4 157.6 L 17.1 142.8 A 174 174 0 0 1 81.2 60.8 L 105.0 95.3 A 132 132 0 0 0 56.4 157.6 Z"/><text x="59.4" y="112.2">Percussion</text></g>
+            <g class="seat sect-perc" data-seat="percussion"><path class="shape" d="M 56.4 157.6 L 17.1 142.8 A 174 174 0 0 1 81.2 60.8 L 105.0 95.3 A 132 132 0 0 0 56.4 157.6 Z"/><text x="59.4" y="112.2">Percussion</text></g>
             <g class="seat sect-perc" data-seat="timpani"><path class="shape" d="M 107.3 93.8 L 84.2 58.7 A 174 174 0 0 1 136.1 35.6 L 146.7 76.3 A 132 132 0 0 0 107.3 93.8 Z"/><text x="117.8" y="66.6">Timpani</text></g>
             <g class="seat sect-brass" data-seat="trumpets"><path class="shape" d="M 149.4 75.6 L 139.7 34.7 A 174 174 0 0 1 208.4 32.3 L 201.6 73.8 A 132 132 0 0 0 149.4 75.6 Z"/><text x="174.7" y="53.5">Trumpets</text></g>
             <g class="seat sect-brass" data-seat="trombones"><path class="shape" d="M 204.3 74.3 L 212.0 33.0 A 174 174 0 0 1 275.8 58.7 L 252.7 93.8 A 132 132 0 0 0 204.3 74.3 Z"/><text x="237.3" y="60.9">Trom-</text><text x="237.3" y="68.5">bones</text></g>
@@ -101,7 +100,7 @@
 
         <div class="card controls-card">
           <div class="player-bar">
-            <span class="clock"><b id="curTime">0:00</b> / <span id="durTime">8:16</span></span>
+            <span class="clock"><b id="curTime">0:00</b> / <span id="durTime">8:15</span></span>
             <div class="toggles" role="group" aria-label="Show on the video">
               <button class="toggle" id="overlayBtn" type="button" aria-pressed="true">Captions</button>
               <button class="toggle" id="notesBtn" type="button" aria-pressed="true">Notes</button>
@@ -109,7 +108,7 @@
             </div>
             <button class="btn" id="demoBtn" type="button" hidden>Pause demo clock</button>
             <div class="ref-note">
-              <span id="ref-detail">Movement IV starts at 22:15 · timed to the score (±2 s) · <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a> · Score video by <a href="https://www.youtube.com/@AltoClef" target="_blank" rel="noopener noreferrer">AltoClef</a></span>
+              <span id="ref-detail"><span id="start-note">Movement IV starts at 22:15</span> · timed to the score (±2 s) · <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a> · Score video by <a href="https://www.youtube.com/@AltoClef" target="_blank" rel="noopener noreferrer">AltoClef</a></span>
             </div>
           </div>
         </div>
@@ -117,7 +116,7 @@
 
       <div class="card transport-card">
           <div class="timeline-chapters" id="timeline-chapters" aria-label="Story chapters"></div>
-          <div class="timeline" id="timeline" role="slider" aria-label="Movement timeline (click to seek)" aria-valuemin="0" aria-valuemax="496" aria-valuenow="0" tabindex="0">
+          <div class="timeline" id="timeline" role="slider" aria-label="Movement timeline (click to seek)" aria-valuemin="0" aria-valuemax="495" aria-valuenow="0" tabindex="0">
             <div class="progress" id="progress"></div>
             <div class="timeline-cues" id="timeline-cues"></div>
           </div>
@@ -147,7 +146,7 @@
         <div class="card section-card">
           <div class="card-title">
             <h2>Cast of themes</h2>
-            <span>Know these three voices and the movement tells a story</span>
+            <span id="cast-sub">Know these voices and the music tells a story</span>
           </div>
           <div class="cast-grid" id="cast-grid"></div>
         </div>
@@ -191,10 +190,10 @@
     </div>
   </div>
 
-  <script src="annotations.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js"></script>
+  <script src="../player/app.js"></script>
   <script async src="https://tally.so/widgets/embed.js"></script>
-  <script src="feedback.js"></script>
+  <script src="../player/feedback.js"></script>
   <script data-goatcounter="https://tamersalama.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -36,6 +36,7 @@
   --instrument: #ff9a6b;
   --form: #b9a6ff;
   --craft: #f28cb8;
+  --context: #c8b89a;
 
   --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --serif: "Newsreader", Georgia, "Iowan Old Style", "Times New Roman", serif;
@@ -87,7 +88,8 @@ a { color: inherit; }
   grid-template-areas:
     "eyebrow btn"
     "title   btn"
-    "sub     sub";
+    "sub     sub"
+    "mvts    mvts";
   column-gap: 24px;
   margin-bottom: 24px;
 }
@@ -96,6 +98,7 @@ a { color: inherit; }
 .hero .eyebrow { grid-area: eyebrow; }
 .hero h1 { grid-area: title; max-width: 760px; }
 .hero p.sub { grid-area: sub; }
+.hero .mvt-nav { grid-area: mvts; }
 .hero .next-btn { grid-area: btn; align-self: end; margin-bottom: 18px; }
 .next-btn .lbl-short { display: none; }
 
@@ -124,6 +127,13 @@ h1 cite { font-style: italic; }
   font-size: 16px;
   line-height: 24px;
 }
+
+/* Movement switcher: plain text links, current one underlined in gold. */
+.mvt-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 14px; font-size: 14px; }
+.mvt-nav[hidden] { display: none; }
+.mvt-nav a { color: var(--text-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.mvt-nav a:hover { color: var(--text); }
+.mvt-nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--gold); }
 
 /* ---------- Surfaces ---------- */
 /* Only the video and the scrolling cue sheet are framed; everything else is a
@@ -1045,3 +1055,5 @@ body.show-score .chapter-score.score-only { display: inline; }
 
 /* ?rec=1 recording mode */
 .rec-mode, .rec-mode * { cursor: none !important; }
+
+.cue-source a { color: inherit; text-underline-offset: 3px; }

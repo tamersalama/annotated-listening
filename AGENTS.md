@@ -1,0 +1,73 @@
+# Annotated Listening
+
+Static site: a YouTube performance with timed captions, story chapters and an
+orchestra map that lights the sections playing. One page per piece, served from
+the repo root by GitHub Pages (`/annotated-listening/<slug>/`).
+
+These instructions are for any coding agent (Codex, OpenCode, Claude Code, …).
+Role prompts live in `roles/`; to do a role, read that file and follow it.
+
+## Layout
+
+```
+pieces/<slug>/work.json            title, video, page text, themes, sources, movements list
+pieces/<slug>/<mvt>/score-map.json page turns + rehearsal-letter times and textures
+pieces/<slug>/<mvt>/cues.json      cues, story chapters, replay prompts
+pieces/<slug>/score/               IMSLP PDF (provided by the owner, not committed)
+.work/<slug>/                      downloaded video, frames, scenes.json (not committed)
+
+tools/fetch_video.sh               download the reference video (480p) into .work/
+tools/page_turns.py                scene + silence detection → frames and draft times
+tools/build.py                     validate + compile → <slug>/data.js, <slug>/index.html
+
+player/                            shared page: template.html, app.js, styles.css, feedback.js
+<slug>/                            generated page + data.js (do not edit by hand) + og image
+roles/score-mapper.md              role: video + score → score-map.json
+roles/cue-writer.md                role: score-map → cues.json
+```
+
+`pieces/antar/` is the finished reference example. Read it before writing a new piece.
+
+## Workflow for a new piece
+
+| # | Step | Who |
+|---|---|---|
+| 0 | Choose the video; put the IMSLP full-score PDF in `pieces/<slug>/score/` | Owner |
+| 1 | Write `work.json` (copy Antar's, fill in; `themes` may start empty) | Agent |
+| 2 | `roles/score-mapper.md` for each movement | Agent |
+| 3 | `roles/cue-writer.md` for each movement (the first one also drafts `themes`) | Agent |
+| 4 | `python3 tools/build.py <slug>` until it passes | Agent |
+| 5 | Watch it in the player and list fixes | Owner |
+
+Movements are independent after step 1 and can be done in any order or in parallel.
+Add the piece to the landing page (`index.html`) when the owner says it is ready.
+
+## Commands
+
+```bash
+tools/fetch_video.sh <slug> <videoId>                     # → .work/<slug>/video.mkv
+python3 tools/page_turns.py .work/<slug>/video.mkv --from 0:00 --to 45:00
+pdftoppm -r 50 -png score/<file>.pdf .work/<slug>/pages/p # page images for matching
+python3 tools/build.py [<slug>] [--check]
+python3 -m unittest discover -s tests
+python3 -m http.server 8000                               # then /<slug>/  (?mvt=2 for movement 2)
+```
+
+Needs ffmpeg, poppler (`pdftoppm`), Python 3.9+, and yt-dlp or uv.
+
+## Rules
+
+- **Seats** are fixed for every piece: `flutes oboes clarinets bassoons horns trumpets
+  trombones timpani percussion harp violins1 violins2 violas cellos basses`, or `all`.
+  Doublings share a seat: piccolo → flutes, cor anglais → oboes, bass clarinet → clarinets,
+  contrabassoon → bassoons, tuba → trombones, solo violin → violins1, any other
+  percussion → percussion.
+- Every time comes from the score map. Cues name marks (`"from": "C"`), never raw seconds;
+  small `fromOffset`/`toOffset` (seconds) are allowed.
+- Say only what the score or a cited source supports. Story readings get
+  `"interpretation": true`. Background cues (`"kind": "context"`) must carry a `source`
+  that is listed in `work.json` `sources`; `build.py` enforces it.
+- Never edit `<slug>/data.js` or `<slug>/index.html`; edit the sources and rebuild.
+- Never commit the video, frames or the PDF (`.work/` and `pieces/*/score/` are ignored).
+- The video is downloaded only to time the score. It is not redistributed.
+- Run `python3 tools/build.py --check` and the tests before saying you are done.

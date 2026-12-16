@@ -1,48 +1,31 @@
 {
-  "schema": "antar-annotation-mvp/v1",
-  "work": "Antar — Symphonic Suite, Op. 9 (originally Symphony No. 2)",
-  "composer": "Nikolai Rimsky-Korsakov",
-  "movement": "IV. Allegretto vivace — Andante amoroso — Animato assai — Tempo I",
-  "movementTitle": "The Joy of Love",
-  "reference": {
-    "videoId": "RauemJWOicI",
-    "label": "Rotterdam Philharmonic Orchestra · David Zinman · score video",
-    "movementStartSeconds": 1335.0,
-    "movementStartLabel": "22:15.0",
-    "movementDurationSeconds": 495.2,
-    "note": "Timings derived from score page turns in the video and rehearsal letters (±2 s). Belaieff full score, 1875 revision (IMSLP48364), Movement IV, pp. 119–150"
-  },
-  "themes": [
+  "_doc": "Cues and story chapters tied to score marks. 'from'/'to' are mark ids in score-map.json; optional 'fromOffset'/'toOffset' in seconds. Build with: python3 tools/build.py antar",
+  "replayPrompts": [
     {
-      "name": "Antar",
-      "color": "#6fd3c7",
-      "description": "The hero. A noble upward leap, drifting downward notes, then another leap — spacious and melancholy. First heard on violas in Movement I."
+      "label": "Mélodie arabe — cor anglais",
+      "from": "A",
+      "to": "A.fl"
     },
     {
-      "name": "Gul-Nazar",
-      "color": "#f29b6b",
-      "description": "The fairy-queen and the gazelle. Lithe, fluttering and ornamented — first a solo flute with harp in Movement I."
+      "label": "Mélodie arabe — cellos",
+      "from": "C",
+      "to": "D"
     },
     {
-      "name": "Mélodie arabe",
-      "color": "#e6b450",
-      "description": "The new love theme of Movement IV and its rondo refrain. A languid, sensuous, ornamented song suggested to Rimsky by Dargomyzhsky."
+      "label": "Antar’s theme — bassoons & cellos",
+      "from": "I",
+      "to": "K",
+      "toOffset": -12
     }
   ],
   "cues": [
     {
-      "id": "c01",
-      "start": 0.0,
-      "end": 12.0,
-      "score": {
-        "mark": "start",
-        "page": 119
-      },
+      "from": "start",
+      "to": "A",
+      "toOffset": -12.5,
       "kind": "story",
       "caption": "Three gifts were promised to Antar: vengeance, power… and love. This is the last one.",
       "note": "Rimsky first called this movement ‘The Joy of Love’.",
-      "replay": null,
-      "interpretation": true,
       "instruments": [
         {
           "name": "Flutes",
@@ -68,21 +51,16 @@
             "harp"
           ]
         }
-      ]
+      ],
+      "interpretation": true
     },
     {
-      "id": "c02",
-      "start": 12.0,
-      "end": 24.5,
-      "score": {
-        "mark": "start",
-        "page": 119
-      },
+      "from": "start",
+      "fromOffset": 12,
+      "to": "A",
       "kind": "tip",
       "caption": "Airy, fluttering flutes over one long horn note — a fairy-tale shimmer before the love song begins.",
       "note": "Cellos and basses are silent here: the whole opening floats with no bass at all.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Flutes",
@@ -112,21 +90,16 @@
       ]
     },
     {
-      "id": "c03",
-      "start": 24.5,
-      "end": 63.3,
-      "score": {
-        "mark": "A",
-        "page": 120
-      },
+      "from": "A",
+      "to": "A.fl",
       "kind": "theme",
       "caption": "Andante amoroso. The Mélodie arabe — the love song — on the cor anglais, with bassoons glowing underneath.",
       "note": "The cor anglais is a lower, darker cousin of the oboe; its reedy voice gives the melody its Eastern colour.",
       "replay": {
-        "from": 24.5,
-        "to": 44.5
+        "from": "A",
+        "to": "A",
+        "toOffset": 20
       },
-      "interpretation": false,
       "instruments": [
         {
           "name": "Cor anglais",
@@ -147,18 +120,11 @@
       ]
     },
     {
-      "id": "c04",
-      "start": 63.3,
-      "end": 76.5,
-      "score": {
-        "mark": "A.fl",
-        "page": 121
-      },
+      "from": "A.fl",
+      "to": "A.eh",
       "kind": "instrument",
       "caption": "The flute takes the melody — same tune, now silvery and high.",
       "note": "Rimsky hands one melody from instrument to instrument; listen for the change of colour, not of tune.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Flute",
@@ -179,18 +145,11 @@
       ]
     },
     {
-      "id": "c05",
-      "start": 76.5,
-      "end": 98.6,
-      "score": {
-        "mark": "A.eh",
-        "page": 121
-      },
+      "from": "A.eh",
+      "to": "B",
       "kind": "theme",
       "caption": "Back to the cor anglais and bassoons. The phrase sighs and settles.",
       "note": "No strings at all so far in this slow section — only a handful of wind players.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Cor anglais",
@@ -211,18 +170,11 @@
       ]
     },
     {
-      "id": "c06",
-      "start": 98.6,
-      "end": 135.2,
-      "score": {
-        "mark": "B",
-        "page": 121
-      },
+      "from": "B",
+      "to": "C",
       "kind": "craft",
       "caption": "A soft, rocking pulse in muted strings. A solo clarinet sings ornamented phrases; harp glissandi sweep past.",
       "note": "Violins and violas play ‘con sordino’ (muted), which veils their tone. Two solo cellos and the basses only pluck.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Clarinet",
@@ -270,21 +222,15 @@
       ]
     },
     {
-      "id": "c07",
-      "start": 135.2,
-      "end": 150.2,
-      "score": {
-        "mark": "C",
-        "page": 126
-      },
+      "from": "C",
+      "to": "D",
       "kind": "theme",
       "caption": "Now the cellos sing the Mélodie arabe — warm and close, in a new key (A major).",
       "note": "Clarinet and harp ripple underneath in a different metre (6/8 against 2/4), like water under a song.",
       "replay": {
-        "from": 135.2,
-        "to": 150.2
+        "from": "C",
+        "to": "D"
       },
-      "interpretation": false,
       "instruments": [
         {
           "name": "Cellos",
@@ -330,18 +276,11 @@
       ]
     },
     {
-      "id": "c08",
-      "start": 150.2,
-      "end": 170.7,
-      "score": {
-        "mark": "D",
-        "page": 128
-      },
+      "from": "D",
+      "to": "E",
       "kind": "form",
       "caption": "The first violins join the cellos and everything swells — the love song blooms to a forte climax.",
       "note": "‘Cresc. poco a poco’ — growing little by little. Oboe and cor anglais add counter-melodies.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Violins",
@@ -388,18 +327,11 @@
       ]
     },
     {
-      "id": "c09",
-      "start": 170.7,
-      "end": 184.3,
-      "score": {
-        "mark": "E",
-        "page": 131
-      },
+      "from": "E",
+      "to": "F",
       "kind": "instrument",
       "caption": "Flute arabesques spiral over the harp; then a clarinet carries the tune with plucked cellos below.",
       "note": "The climax melts into decoration.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Flute",
@@ -437,18 +369,11 @@
       ]
     },
     {
-      "id": "c10",
-      "start": 184.3,
-      "end": 205.9,
-      "score": {
-        "mark": "F",
-        "page": 132
-      },
+      "from": "F",
+      "to": "G",
       "kind": "craft",
       "caption": "The violas alone start a rocking figure; a bassoon murmurs a low line above it.",
       "note": "A bare, intimate texture — two voices and very little else.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Violas",
@@ -478,18 +403,11 @@
       ]
     },
     {
-      "id": "c11",
-      "start": 205.9,
-      "end": 237.7,
-      "score": {
-        "mark": "G",
-        "page": 133
-      },
+      "from": "G",
+      "to": "H",
       "kind": "instrument",
       "caption": "High flutes hang in the air, harp chords tick softly, and the violas carry the melody.",
       "note": "Then oboe and bassoon take turns with the phrase.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Violas",
@@ -527,18 +445,11 @@
       ]
     },
     {
-      "id": "c12",
-      "start": 237.7,
-      "end": 264.2,
-      "score": {
-        "mark": "H",
-        "page": 134
-      },
+      "from": "H",
+      "to": "I",
       "kind": "theme",
       "caption": "Home key, and the love song returns — this time on the oboe, ‘p dolce’, over muted strings.",
       "note": "This returning melody is the refrain of the movement: each return wears a new instrument.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Oboe",
@@ -569,21 +480,16 @@
       ]
     },
     {
-      "id": "c13",
-      "start": 264.2,
-      "end": 294.3,
-      "score": {
-        "mark": "I",
-        "page": 135
-      },
+      "from": "I",
+      "to": "K",
       "kind": "theme",
       "caption": "A soft drumbeat begins. Bassoons and cellos play a dark, noble phrase — Antar himself, inside the love music.",
       "note": "A soft, steady drum pattern under held horns; the cor anglais answers.",
       "replay": {
-        "from": 264.2,
-        "to": 282.3
+        "from": "I",
+        "to": "K",
+        "toOffset": -12
       },
-      "interpretation": false,
       "instruments": [
         {
           "name": "Bassoons",
@@ -628,18 +534,11 @@
       ]
     },
     {
-      "id": "c14",
-      "start": 294.3,
-      "end": 309.2,
-      "score": {
-        "mark": "K",
-        "page": 137
-      },
+      "from": "K",
+      "to": "L",
       "kind": "theme",
       "caption": "Animato assai — faster. The cellos sing out, forte cantabile, over shimmering muted strings and harp.",
       "note": "The same love song — now urgent and full-voiced.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Cellos",
@@ -678,18 +577,11 @@
       ]
     },
     {
-      "id": "c15",
-      "start": 309.2,
-      "end": 326.2,
-      "score": {
-        "mark": "L",
-        "page": 139
-      },
+      "from": "L",
+      "to": "M",
       "kind": "craft",
       "caption": "Poco accelerando. The strings sing together while the woodwinds chatter lightly in the background.",
       "note": "Two layers at once — a long cantabile line and quick ‘leggieramente’ wind patter.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Strings",
@@ -731,18 +623,11 @@
       ]
     },
     {
-      "id": "c16",
-      "start": 326.2,
-      "end": 345.5,
-      "score": {
-        "mark": "M",
-        "page": 141
-      },
+      "from": "M",
+      "to": "M.ff",
       "kind": "form",
       "caption": "‘Con passione.’ All the strings in octaves, winds pulsing, the timpani rolling — the great climax of love.",
       "note": "A long crescendo to fortissimo.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Strings",
@@ -801,18 +686,11 @@
       ]
     },
     {
-      "id": "c17",
-      "start": 345.5,
-      "end": 350.4,
-      "score": {
-        "mark": "M.ff",
-        "page": 144
-      },
+      "from": "M.ff",
+      "to": "N",
       "kind": "tip",
       "caption": "Fortissimo — then the music pulls back (poco rit.).",
       "note": "Listen for the brakes: the peak is short.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Full orchestra",
@@ -825,18 +703,11 @@
       ]
     },
     {
-      "id": "c18",
-      "start": 350.4,
-      "end": 363.5,
-      "score": {
-        "mark": "N",
-        "page": 145
-      },
+      "from": "N",
+      "to": "N3",
       "kind": "story",
       "caption": "Tempo I. Calm returns: a clarinet arabesque, a last phrase in the cellos — then the low strings fall silent for good.",
       "note": "From here the cellos and basses stop for good: the music loses its floor and starts to float away.",
-      "replay": null,
-      "interpretation": true,
       "instruments": [
         {
           "name": "Clarinet",
@@ -870,21 +741,15 @@
             "harp"
           ]
         }
-      ]
+      ],
+      "interpretation": true
     },
     {
-      "id": "c19",
-      "start": 363.5,
-      "end": 380.1,
-      "score": {
-        "mark": "N3",
-        "page": 147
-      },
+      "from": "N3",
+      "to": "O",
       "kind": "theme",
       "caption": "The flute sings the love song one more time, pianissimo, over muted strings.",
       "note": "The same soft accompaniment as when the oboe brought the song back — a memory of it.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Flute",
@@ -907,18 +772,11 @@
       ]
     },
     {
-      "id": "c20",
-      "start": 380.1,
-      "end": 441.8,
-      "score": {
-        "mark": "O",
-        "page": 148
-      },
+      "from": "O",
+      "to": "P",
       "kind": "story",
       "caption": "The opening flutter returns in the flutes. A soft drum, a stroke of tam-tam, a harp glissando — the dream is fading.",
       "note": "The tam-tam (a large gong) marks the moment. Listen for how little is left in the orchestra.",
-      "replay": null,
-      "interpretation": true,
       "instruments": [
         {
           "name": "Flutes",
@@ -949,7 +807,8 @@
           "role": "accent",
           "prominence": 1,
           "seats": [
-            "timpani"
+            "timpani",
+            "percussion"
           ]
         },
         {
@@ -969,21 +828,15 @@
             "violins2"
           ]
         }
-      ]
+      ],
+      "interpretation": true
     },
     {
-      "id": "c21",
-      "start": 441.8,
-      "end": 495.2,
-      "score": {
-        "mark": "P",
-        "page": 150
-      },
+      "from": "P",
+      "to": "end",
       "kind": "form",
       "caption": "Long pauses. The oboe plays the last fragments of the love song ‘a piacere’ — freely — over harp chords. The end.",
       "note": "Listen to the silences between phrases — they are part of the ending.",
-      "replay": null,
-      "interpretation": false,
       "instruments": [
         {
           "name": "Oboe",
@@ -1030,45 +883,6 @@
       ]
     }
   ],
-  "replayPrompts": [
-    {
-      "label": "Mélodie arabe — cor anglais",
-      "from": 24.5,
-      "to": 63.3
-    },
-    {
-      "label": "Mélodie arabe — cellos",
-      "from": 135.2,
-      "to": 150.2
-    },
-    {
-      "label": "Antar’s theme — bassoons & cellos",
-      "from": 264.2,
-      "to": 282.3
-    }
-  ],
-  "sources": [
-    {
-      "label": "IMSLP: Symphony No.2, Op.9 — full score (1875 revision)",
-      "url": "https://imslp.org/wiki/Symphony_No.2,_Op.9_(Rimsky-Korsakov,_Nikolay)"
-    },
-    {
-      "label": "BSO programme note by Andrew Burn",
-      "url": "https://bsolive.com/wp-content/uploads/2022/01/Concert-Programme-26-January.pdf"
-    },
-    {
-      "label": "UBC thesis: Rimsky-Korsakov’s Antar Symphony (Krusek)",
-      "url": "https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0166957"
-    },
-    {
-      "label": "Hill Publishing analysis (Zhang & Wang, 2024)",
-      "url": "https://www.hillpublisher.com/UpFile/202407/20240705163446.pdf"
-    },
-    {
-      "label": "Wikipedia: Antar (Rimsky-Korsakov)",
-      "url": "https://en.wikipedia.org/wiki/Antar_(Rimsky-Korsakov)"
-    }
-  ],
   "story": {
     "intro": {
       "title": "The story so far",
@@ -1084,79 +898,37 @@
         "title": "Palmyra",
         "from": "start",
         "to": "A",
-        "text": "The fairy’s world: airy, weightless, magical. Nothing in the bass — we are not quite on the ground.",
-        "id": "ch1",
-        "start": 0.0,
-        "end": 24.5,
-        "score": {
-          "mark": "start",
-          "page": 119
-        }
+        "text": "The fairy’s world: airy, weightless, magical. Nothing in the bass — we are not quite on the ground."
       },
       {
         "title": "The love song",
         "from": "A",
         "to": "C",
-        "text": "Love arrives as a single, languid melody — the Mélodie arabe. Remember its shape: it is the heart of the movement.",
-        "id": "ch2",
-        "start": 24.5,
-        "end": 135.2,
-        "score": {
-          "mark": "A",
-          "page": 120
-        }
+        "text": "Love arrives as a single, languid melody — the Mélodie arabe. Remember its shape: it is the heart of the movement."
       },
       {
         "title": "Love deepens",
         "from": "C",
         "to": "I",
-        "text": "The song passes from voice to voice — cellos, violins, flute, oboe — growing warmer each time: the same love in a new light.",
-        "id": "ch3",
-        "start": 135.2,
-        "end": 264.2,
-        "score": {
-          "mark": "C",
-          "page": 126
-        }
+        "text": "The song passes from voice to voice — cellos, violins, flute, oboe — growing warmer each time: the same love in a new light."
       },
       {
         "title": "Antar’s shadow",
         "from": "I",
         "to": "K",
-        "text": "Under a soft drumbeat, a darker voice: Antar himself. The hero who asked to die if love faded is still there inside the happiness.",
-        "id": "ch4",
-        "start": 264.2,
-        "end": 294.3,
-        "score": {
-          "mark": "I",
-          "page": 135
-        }
+        "text": "Under a soft drumbeat, a darker voice: Antar himself. The hero who asked to die if love faded is still there inside the happiness."
       },
       {
         "title": "Passion",
         "from": "K",
         "to": "N",
-        "text": "The love song becomes urgent, then overwhelming — the whole orchestra at full strength.",
-        "id": "ch5",
-        "start": 294.3,
-        "end": 350.4,
-        "score": {
-          "mark": "K",
-          "page": 137
-        }
+        "text": "The love song becomes urgent, then overwhelming — the whole orchestra at full strength."
       },
       {
         "title": "The last kiss",
         "from": "N",
         "to": "end",
-        "text": "Calm returns as the music thins. Antar’s love begins to cool, and Gul-Nazar keeps her promise: one last kiss, and he dies in her arms.",
-        "id": "ch6",
-        "start": 350.4,
-        "end": 495.2,
-        "score": {
-          "mark": "N",
-          "page": 145
-        }
+        "text": "Calm returns as the music thins. Antar’s love begins to cool, and Gul-Nazar keeps her promise: one last kiss, and he dies in her arms."
       }
     ]
   }
