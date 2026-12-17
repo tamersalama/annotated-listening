@@ -1995,7 +1995,7 @@ window.PIECE = {
         {
           "id": "c01",
           "start": 0.0,
-          "end": 24.5,
+          "end": 42.2,
           "score": {
             "mark": "start",
             "page": 46
@@ -2005,7 +2005,7 @@ window.PIECE = {
           "note": "The same violin voice opens Movements I, II and IV — the storyteller introducing each tale.",
           "replay": {
             "from": 0.0,
-            "to": 24.5
+            "to": 42.2
           },
           "interpretation": false,
           "instruments": [
@@ -2030,8 +2030,8 @@ window.PIECE = {
         },
         {
           "id": "c02",
-          "start": 24.5,
-          "end": 54.5,
+          "start": 42.2,
+          "end": 72.2,
           "score": {
             "mark": "Andantino",
             "page": 47
@@ -2040,8 +2040,8 @@ window.PIECE = {
           "caption": "The Kalendar Prince: a solo bassoon, free and whimsical, almost speaking — over nothing but four solo double basses.",
           "note": "‘Capriccioso, quasi recitando’ in the score: whimsical, almost like a recitation.",
           "replay": {
-            "from": 24.5,
-            "to": 54.5
+            "from": 42.2,
+            "to": 72.2
           },
           "interpretation": false,
           "instruments": [
@@ -2065,7 +2065,7 @@ window.PIECE = {
         },
         {
           "id": "c03",
-          "start": 54.5,
+          "start": 72.2,
           "end": 87.6,
           "score": {
             "mark": "Andantino",
@@ -3815,8 +3815,8 @@ window.PIECE = {
       "replayPrompts": [
         {
           "label": "The Kalendar Prince — solo bassoon",
-          "from": 24.5,
-          "to": 54.5
+          "from": 42.2,
+          "to": 72.2
         },
         {
           "label": "The call — trombone, then muted trumpet",
@@ -3873,7 +3873,7 @@ window.PIECE = {
             "text": "Scheherazade’s violin opens the tale.",
             "id": "ch1",
             "start": 0.0,
-            "end": 24.5,
+            "end": 42.2,
             "score": {
               "mark": "start",
               "page": 46
@@ -3885,7 +3885,7 @@ window.PIECE = {
             "to": "D",
             "text": "A capricious tune, passed from voice to voice in new colours.",
             "id": "ch2",
-            "start": 24.5,
+            "start": 42.2,
             "end": 219.7,
             "score": {
               "mark": "Andantino",

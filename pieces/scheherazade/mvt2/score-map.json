@@ -73,7 +73,7 @@
   },
   "parts": {
     "46": [[0, "harp violins1"]],
-    "47": [[0, "harp violins1"], [0.12, "bassoons basses"]],
+    "47": [[0, "harp violins1"], [0.08, "bassoons basses"]],
     "48": [[0, "flutes oboes bassoons horns harp cellos basses"], [0.5, "flutes oboes clarinets bassoons horns harp cellos"]],
     "49": [[0, "flutes oboes clarinets bassoons horns harp cellos"]],
     "50": [[0, "oboes clarinets bassoons horns harp violins1 violins2 violas cellos basses"], [0.05, "clarinets bassoons horns violins1 violins2 violas cellos basses"]],
@@ -143,8 +143,9 @@
       "texture": "Solo violin (espressivo) — Scheherazade's theme — over single harp chords; ends in a short cadenza (p. 47)."
     },
     "Andantino": {
-      "t": 24.5,
+      "t": 42.2,
       "page": 47,
+      "pos": 0.08,
       "tempo": "Andantino, capriccioso, quasi recitando",
       "texture": "Solo bassoon, ad lib., dolce ed espressivo: the Kalendar Prince's theme, free like speech, over four solo double basses (muted) holding a soft chord; then the bassoon alone over the basses (p. 47)."
     },
