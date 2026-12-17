@@ -236,26 +236,46 @@
       "source": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)",
       "instruments": [
         {
-          "name": "Woodwinds",
+          "name": "Cellos",
           "role": "melody",
-          "prominence": 2,
+          "prominence": 3,
           "seats": [
-            "flutes",
-            "oboes",
-            "clarinets",
-            "bassoons"
+            "cellos"
           ]
         },
         {
-          "name": "Strings",
-          "role": "accompaniment",
+          "name": "Flutes, oboe, cor anglais",
+          "role": "colour",
           "prominence": 2,
+          "seats": [
+            "flutes",
+            "oboes"
+          ]
+        },
+        {
+          "name": "Plucked violins and violas",
+          "role": "accompaniment",
+          "prominence": 1,
           "seats": [
             "violins1",
             "violins2",
-            "violas",
-            "cellos",
-            "basses"
+            "violas"
+          ]
+        },
+        {
+          "name": "Clarinets",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
           ]
         },
         {
@@ -264,6 +284,14 @@
           "prominence": 1,
           "seats": [
             "horns"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
           ]
         }
       ]

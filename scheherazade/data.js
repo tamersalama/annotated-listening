@@ -4250,7 +4250,7 @@ window.PIECE = {
         {
           "id": "c05",
           "start": 114.3,
-          "end": 146.5,
+          "end": 150.5,
           "score": {
             "mark": "A",
             "page": 109
@@ -4262,26 +4262,46 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Woodwinds",
+              "name": "Cellos",
               "role": "melody",
-              "prominence": 2,
+              "prominence": 3,
               "seats": [
-                "flutes",
-                "oboes",
-                "clarinets",
-                "bassoons"
+                "cellos"
               ]
             },
             {
-              "name": "Strings",
-              "role": "accompaniment",
+              "name": "Flutes, oboe, cor anglais",
+              "role": "colour",
               "prominence": 2,
+              "seats": [
+                "flutes",
+                "oboes"
+              ]
+            },
+            {
+              "name": "Plucked violins and violas",
+              "role": "accompaniment",
+              "prominence": 1,
               "seats": [
                 "violins1",
                 "violins2",
-                "violas",
-                "cellos",
-                "basses"
+                "violas"
+              ]
+            },
+            {
+              "name": "Clarinets",
+              "role": "accompaniment",
+              "prominence": 1,
+              "seats": [
+                "clarinets"
+              ]
+            },
+            {
+              "name": "Bassoons",
+              "role": "accompaniment",
+              "prominence": 1,
+              "seats": [
+                "bassoons"
               ]
             },
             {
@@ -4291,13 +4311,21 @@ window.PIECE = {
               "seats": [
                 "horns"
               ]
+            },
+            {
+              "name": "Basses",
+              "role": "bass",
+              "prominence": 1,
+              "seats": [
+                "basses"
+              ]
             }
           ],
           "source": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)"
         },
         {
           "id": "c06",
-          "start": 146.5,
+          "start": 150.5,
           "end": 166.0,
           "score": {
             "mark": "A.fl",

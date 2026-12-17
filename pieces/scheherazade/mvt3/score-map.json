@@ -64,7 +64,7 @@
     "110": [[0, "flutes oboes clarinets bassoons horns violins2 violas cellos basses"],
       [0.5, "flutes clarinets bassoons horns violins2 violas cellos basses"]],
     "111": [[0, "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"],
-      [0.5, "flutes clarinets violins1 violins2 violas cellos basses"]],
+      [0.43, "flutes clarinets violins1 violins2 violas cellos basses"]],
     "112": [[0, "clarinets bassoons violins2 violas cellos"],
       [0.25, "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"],
       [0.75, "clarinets bassoons violins2 violas cellos"]],
@@ -158,8 +158,9 @@
       "texture": "Cellos (soli, dolce ed espressivo) take the melody; flutes, oboe and cor anglais answer; plucked violins and violas (pp); woodwinds share the tune, crescendo (p. 110)."
     },
     "A.fl": {
-      "t": 146.5,
+      "t": 150.5,
       "page": 111,
+      "pos": 0.33,
       "texture": "Solo flute, then a rippling flute run; clarinet and cor anglais; violas glissando, cellos dolce."
     },
     "B": {
