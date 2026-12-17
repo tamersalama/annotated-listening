@@ -34,6 +34,26 @@
       "name": "Calm sea",
       "color": "#7fb8e6",
       "description": "A gentle, sweet melody passed between solo woodwinds and horn over the cellos’ rocking — the quiet episodes between the sea’s surges."
+    },
+    {
+      "name": "The Kalendar Prince",
+      "color": "#8fbf7f",
+      "description": "A capricious tune, half dance and half speech, first on a solo bassoon over four solo double basses; the second movement passes it round the orchestra in new colours."
+    },
+    {
+      "name": "The call",
+      "color": "#c98bd6",
+      "description": "A fierce call on solo trombone, answered by a muted trumpet. It grows out of the Sultan’s theme and becomes a march."
+    },
+    {
+      "name": "The Prince",
+      "color": "#7fd1c7",
+      "description": "A warm, gently swaying melody in the strings (third movement). One reading hears the young Prince."
+    },
+    {
+      "name": "The Princess",
+      "color": "#f2a7c3",
+      "description": "A long rippling run on solo clarinet that answers the Prince’s melody. One reading hears the young Princess."
     }
   ],
   "sources": [
@@ -64,6 +84,24 @@
       "label": "Movement I",
       "movement": "I. Largo e maestoso — Lento — Allegro non troppo — Tranquillo",
       "title": "The Sea and Sinbad’s Ship"
+    },
+    {
+      "dir": "mvt2",
+      "label": "Movement II",
+      "movement": "II. Lento — Andantino — Allegro molto — Con moto",
+      "title": "The Kalendar Prince"
+    },
+    {
+      "dir": "mvt3",
+      "label": "Movement III",
+      "movement": "III. Andantino quasi allegretto — Pochissimo più mosso — Come prima",
+      "title": "The Young Prince and the Young Princess"
+    },
+    {
+      "dir": "mvt4",
+      "label": "Movement IV",
+      "movement": "IV. Allegro molto — Vivo — Allegro non troppo maestoso",
+      "title": "Festival at Baghdad. The Sea. The Ship Breaks against a Cliff Surmounted by a Bronze Horseman"
     }
   ]
 }

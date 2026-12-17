@@ -88,8 +88,7 @@ a { color: inherit; }
   grid-template-areas:
     "eyebrow btn"
     "title   btn"
-    "sub     sub"
-    "mvts    mvts";
+    "sub     sub";
   column-gap: 24px;
   margin-bottom: 24px;
 }
@@ -98,7 +97,6 @@ a { color: inherit; }
 .hero .eyebrow { grid-area: eyebrow; }
 .hero h1 { grid-area: title; max-width: 760px; }
 .hero p.sub { grid-area: sub; }
-.hero .mvt-nav { grid-area: mvts; }
 .hero .next-btn { grid-area: btn; align-self: end; margin-bottom: 18px; }
 .next-btn .lbl-short { display: none; }
 
@@ -129,11 +127,6 @@ h1 cite { font-style: italic; }
 }
 
 /* Movement switcher: plain text links, current one underlined in gold. */
-.mvt-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 14px; font-size: 14px; }
-.mvt-nav[hidden] { display: none; }
-.mvt-nav a { color: var(--text-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
-.mvt-nav a:hover { color: var(--text); }
-.mvt-nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--gold); }
 
 /* ---------- Surfaces ---------- */
 /* Only the video and the scrolling cue sheet are framed; everything else is a
@@ -634,14 +627,36 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
+.timeline-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 8px;
+}
+
 .timeline-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  margin-top: 8px;
   font-size: 12px;
   color: var(--text-3);
 }
+
+/* Movement switcher: right end of the legend row. Follows the video; a click seeks. */
+.mvt-nav { display: flex; align-items: baseline; gap: 14px; margin-left: auto; font-size: 13px; }
+.mvt-nav[hidden] { display: none; }
+.mvt-nav-label { font-size: 12px; color: var(--text-3); }
+.mvt-nav a {
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 2px 0;
+  border-bottom: 2px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+.mvt-nav a:hover { color: var(--text); }
+.mvt-nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--gold); }
 
 .legend-dot { display: inline-flex; align-items: center; gap: 8px; }
 

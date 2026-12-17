@@ -1,0 +1,186 @@
+{
+  "schema": "antar-score-map/v1",
+  "edition": "Eulenburg (IMSLP #682325), Movement III, printed pp. 107–151 (PDF page = printed − 1)",
+  "video": {
+    "videoId": "MpZ7jLpA5yg",
+    "movementStartSeconds": 1326.8,
+    "movementEndSeconds": 1965.0,
+    "method": "Page turns from the score video; marks by bar position, then checked by ear with tools/listen.py. Snapped to an audible event (±0.3 s): start, start.cl, A, B, C, D, E, F, G, I, K.ob, K.vln, L, M, N, O, P, P.coda, end. No clear audible boundary, so left at the bar-position estimate (±2 s): A.fl, H, K, M.rip."
+  },
+  "pageTurns": {
+    "107": 0.0,
+    "108": 16.8,
+    "109": 78.3,
+    "110": 107.2,
+    "111": 139.0,
+    "112": 166.0,
+    "113": 175.0,
+    "114": 186.7,
+    "115": 195.5,
+    "116": 207.0,
+    "117": 215.6,
+    "118": 226.8,
+    "119": 242.3,
+    "120": 250.2,
+    "121": 257.8,
+    "122": 263.8,
+    "123": 269.5,
+    "124": 275.3,
+    "125": 281.2,
+    "126": 286.9,
+    "127": 297.5,
+    "128": 306.3,
+    "129": 311.6,
+    "130": 317.2,
+    "131": 322.8,
+    "132": 328.3,
+    "133": 336.9,
+    "134": 351.6,
+    "135": 382.4,
+    "136": 442.4,
+    "137": 471.3,
+    "138": 490.7,
+    "139": 507.6,
+    "140": 510.3,
+    "141": 514.5,
+    "142": 518.6,
+    "143": 536.8,
+    "144": 551.0,
+    "145": 558.0,
+    "146": 565.3,
+    "147": 573.0,
+    "148": 580.1,
+    "149": 587.9,
+    "150": 606.4,
+    "151": 628.5,
+    "end": 638.2
+  },
+  "marks": {
+    "start": {
+      "t": 0.0,
+      "page": 107,
+      "tempo": "Andantino quasi allegretto",
+      "metre": "6/8",
+      "key": "G major",
+      "texture": "Violins (on the D string) sing a warm, gently swaying melody over soft divided cellos and violas; later on the G string, poco cresc. (p. 108)."
+    },
+    "start.cl": {
+      "t": 67.5,
+      "page": 108,
+      "texture": "Violins fade; a solo clarinet answers with a long, rippling run up and down, pp, over a held low chord; twice (p. 109)."
+    },
+    "A": {
+      "t": 84.3,
+      "page": 109,
+      "texture": "Cellos (soli, dolce ed espressivo) take the melody; flutes, oboe and cor anglais answer; plucked violins and violas (pp); woodwinds share the tune, crescendo (p. 110)."
+    },
+    "A.fl": {
+      "t": 146.5,
+      "page": 111,
+      "texture": "Solo flute, then a rippling flute run; clarinet and cor anglais; violas glissando, cellos dolce."
+    },
+    "B": {
+      "t": 166.0,
+      "page": 112,
+      "texture": "Horns hold a forte chord; violins rush up in a non-legato run, sf; low strings sf; repeated (pp. 113–115)."
+    },
+    "C": {
+      "t": 207.5,
+      "page": 116,
+      "texture": "Flutes and clarinets in loud swirling runs (a2, f); horns sf, dim.; strings divided and plucked."
+    },
+    "D": {
+      "t": 226.5,
+      "page": 117,
+      "tempo": "Pochissimo più mosso",
+      "key": "B-flat major",
+      "texture": "Snare drum alone, p; then a solo clarinet (ppp, grazioso) plays a light dance tune over snare drum and plucked violas and cellos (p. 118)."
+    },
+    "E": {
+      "t": 242.8,
+      "page": 119,
+      "texture": "Flutes take the dance (dolcissimo, poco più f) with triangle, tambourine and snare drum; muted strings pizzicato."
+    },
+    "F": {
+      "t": 259.8,
+      "page": 121,
+      "texture": "Harp chords; muted violins (arco, espressivo) sing the dance; flutes and clarinets in soft runs; triangle, tambourine, snare and cymbals (pp. 122–125)."
+    },
+    "G": {
+      "t": 300.5,
+      "page": 127,
+      "texture": "Woodwinds pp; solo trumpet ‘piano, ma marcato assai’ in repeated notes; horns; harp mf; plucked strings; full percussion."
+    },
+    "H": {
+      "t": 313.0,
+      "page": 129,
+      "texture": "Harp arpeggio f; violins and cellos ‘passionato’; woodwinds and timpani; the dance builds (pp. 130–132) to ff with brilliant pizzicato."
+    },
+    "I": {
+      "t": 339.2,
+      "page": 133,
+      "tempo": "Come prima",
+      "key": "G major",
+      "texture": "After a fortissimo chord: violins dolce e cantabile with the opening melody; flutes, clarinets and bassoons hold soft chords."
+    },
+    "K": {
+      "t": 367.5,
+      "page": 134,
+      "texture": "Muted horns; flute, oboe and cor anglais answer; violins in soft rippling runs (pp); cellos pizzicato."
+    },
+    "K.ob": {
+      "t": 385.0,
+      "page": 135,
+      "texture": "Solo oboe, dolce, a piacere (freely), with a small cadenza; horns and strings hold, following the oboe (colla parte)."
+    },
+    "K.vln": {
+      "t": 401.8,
+      "page": 135,
+      "tempo": "Recit. Lento",
+      "texture": "Orchestra silent except harp chords: solo violin, espressivo — Scheherazade's theme — then a cadenza (p)."
+    },
+    "L": {
+      "t": 442.4,
+      "page": 136,
+      "tempo": "Tempo I",
+      "texture": "Solo violin in rippling arpeggios while flute, oboe, cor anglais and bassoon sing the melody (dolce); then the violin plays it ‘cantabile con forza’."
+    },
+    "M": {
+      "t": 486.0,
+      "page": 137,
+      "tempo": "Allargando assai",
+      "texture": "Fortissimo: all violins (tutti) and full orchestra with the melody, broad; then a tempo with solo flute, clarinet and solo violin (p. 138)."
+    },
+    "M.rip": {
+      "t": 507.6,
+      "page": 139,
+      "texture": "Flutes and clarinets in long rippling runs, pp, with harp glissandi; strings hold (colla parte) (pp. 139–141)."
+    },
+    "N": {
+      "t": 518.6,
+      "page": 142,
+      "texture": "Soft bassoons and horn with a dolce melody over low strings; then violins (p)."
+    },
+    "O": {
+      "t": 547.0,
+      "page": 143,
+      "tempo": "Pochissimo più animato",
+      "texture": "After a pause: the dance again in woodwinds and strings, p, with horn triplets and plucked strings; building, cresc. poco a poco (pp. 144–145), forte (p. 146), then cantabile strings with harp (p. 147)."
+    },
+    "P": {
+      "t": 599.8,
+      "page": 149,
+      "texture": "Pianissimo: flutes, clarinets and strings with the melody; violas and cellos plucked; poco rit., rit. molto (p. 150)."
+    },
+    "P.coda": {
+      "t": 628.2,
+      "page": 150,
+      "tempo": "a tempo",
+      "texture": "Coda (scherzando): flute, clarinet and bassoon toss quick figures over pp triangle, tambourine, snare drum and cymbals; soft plucked chords end it (p. 151)."
+    },
+    "end": {
+      "t": 638.2,
+      "page": 151
+    }
+  }
+}

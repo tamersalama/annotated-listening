@@ -30,7 +30,6 @@
         <div class="eyebrow">Annotated listening · A listening guide</div>
         <h1 id="piece-heading">{{heading}}</h1>
         <p class="sub" id="piece-sub">{{sub}}</p>
-        <nav class="mvt-nav" id="mvt-nav" aria-label="Movements" hidden></nav>
       </div>
       <button class="btn next-btn" type="button" data-next-piece aria-label="Which piece next?"><span class="lbl-long">Which piece next?</span><span class="lbl-short">Next piece?</span></button>
     </header>
@@ -121,7 +120,10 @@
             <div class="timeline-cues" id="timeline-cues"></div>
           </div>
           <div class="timeline-labels" id="timeline-labels" aria-hidden="true"></div>
-          <div class="timeline-legend" id="timeline-legend" aria-label="Cue types"></div>
+          <div class="timeline-foot">
+            <div class="timeline-legend" id="timeline-legend" aria-label="Cue types"></div>
+            <nav class="mvt-nav" id="mvt-nav" aria-label="Movements" hidden></nav>
+          </div>
       </div>
 
       <div class="layout">

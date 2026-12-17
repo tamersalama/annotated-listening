@@ -1,17 +1,16 @@
 (function () {
   "use strict";
 
-  // window.PIECE comes from <slug>/data.js (tools/build.py). ?mvt=N picks a movement (1-based).
+  // window.PIECE comes from <slug>/data.js (tools/build.py). ?mvt=N picks the first movement
+  // shown (1-based). Movements that share one video switch in place as the video plays.
   const PIECE = window.PIECE;
-  const MVT_INDEX = (function () {
+  let MVT_INDEX = (function () {
     let n = 1;
     try { n = parseInt(new URLSearchParams(location.search).get("mvt"), 10) || 1; } catch (e) {}
     return Math.min(Math.max(n, 1), PIECE.movements.length) - 1;
   })();
-  const DATA = PIECE.movements[MVT_INDEX];
-  const REF = DATA.reference;
-  const OFFSET = REF.movementStartSeconds;       // YouTube time where this movement begins (from score-map.json)
-  const DURATION = REF.movementDurationSeconds;
+  // Per-movement state; loadMovement() replaces all of it.
+  let DATA, REF, OFFSET, DURATION, cues, STORY, chapters;
 
   const KIND = {
     story:      { label: "Story",        color: "var(--story)" },
@@ -23,12 +22,20 @@
     context:    { label: "Background",   color: "var(--context)" }
   };
 
-  const cues = DATA.cues.map((c) => {
-    const k = KIND[c.kind] || KIND.story;
-    return Object.assign({}, c, { color: k.color, kindLabel: k.label });
-  });
-  const STORY = DATA.story || { intro: null, chapters: [] };
-  const chapters = STORY.chapters;
+  function loadMovement(i) {
+    MVT_INDEX = i;
+    DATA = PIECE.movements[i];
+    REF = DATA.reference;
+    OFFSET = REF.movementStartSeconds;       // video time where this movement begins (from score-map.json)
+    DURATION = REF.movementDurationSeconds;
+    cues = DATA.cues.map((c) => {
+      const k = KIND[c.kind] || KIND.story;
+      return Object.assign({}, c, { color: k.color, kindLabel: k.label });
+    });
+    STORY = DATA.story || { intro: null, chapters: [] };
+    chapters = STORY.chapters;
+  }
+  loadMovement(MVT_INDEX);
   const scoreRef = (s) => s ? (/^[A-Z]$/.test(s.mark) ? "Score: letter " + s.mark + " · p. " + s.page : "Score: p. " + s.page) : "";
 
   const ICON_REPLAY = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
@@ -94,7 +101,7 @@
     const setText = (id, v) => { const el = $(id); if (el && v) el.textContent = v; };
     if (pg.heading) $("piece-heading").innerHTML = pg.heading;
     setText("piece-sub", pg.sub);
-    setText("frame-title", pg.frameTitle);
+    if (!yt.titleShown) setText("frame-title", pg.frameTitle);
     setText("msg-sub", pg.loadingNote);
     setText("start-note", pg.startNote);
     const frame = $("yt-frame");
@@ -105,24 +112,60 @@
 
     const nav = $("mvt-nav");
     if (!nav || PIECE.movements.length < 2) return;
-    nav.innerHTML = PIECE.movements.map((m, i) => {
-      let q = "";
-      try { const sp = new URLSearchParams(location.search); sp.set("mvt", String(i + 1)); q = "?" + sp.toString(); } catch (e) { q = "?mvt=" + (i + 1); }
-      const label = (m.page && m.page.label) || ("Movement " + (i + 1));
-      return `<a href="${q}"${i === MVT_INDEX ? ' aria-current="page"' : ""} title="${esc(m.movementTitle)}">${esc(label)}</a>`;
+    nav.innerHTML = '<span class="mvt-nav-label">Movement</span>' + PIECE.movements.map((m, i) => {
+      const label = ((m.page && m.page.label) || String(i + 1)).replace(/^Movement\s+/i, "");
+      const title = (m.page && m.page.label ? m.page.label : "Movement " + (i + 1)) + (m.movementTitle ? ": " + m.movementTitle : "");
+      return `<a href="${esc(mvtHref(i))}" data-mvt="${i}"${i === MVT_INDEX ? ' aria-current="page"' : ""} title="${esc(title)}">${esc(label)}</a>`;
     }).join("");
     nav.hidden = false;
+  }
+
+  function mvtHref(i) {
+    try { const sp = new URLSearchParams(location.search); sp.set("mvt", String(i + 1)); return "?" + sp.toString(); }
+    catch (e) { return "?mvt=" + (i + 1); }
+  }
+
+  // Same video: swap the page's content in place (and seek, unless the video took us there).
+  // Another video: load that movement's page.
+  function switchMovement(i, opts) {
+    opts = opts || {};
+    if (i === MVT_INDEX || i < 0 || i >= PIECE.movements.length) return;
+    if (PIECE.movements[i].reference.videoId !== REF.videoId) { location.href = mvtHref(i); return; }
+    loadMovement(i);
+    try { history.replaceState(null, "", mvtHref(i)); } catch (e) {}
+    activeChapterId = undefined;
+    state.activeId = undefined;
+    state.replayEndAt = null;
+    renderMovement();
+    renderStory();
+    renderCast();
+    renderReplayPrompts();
+    renderTimeline();
+    renderCueList();
+    renderSources();
+    sizeBand();
+    setYouTubeLink();
+    if (opts.seek) seekTo(0, { autoplay: opts.autoplay !== false });
+    else renderAt(opts.at || 0);
+  }
+
+  // The movement (sharing the current video) that contains this video time, or -1.
+  function movementAtVideoTime(abs) {
+    for (let i = 0; i < PIECE.movements.length; i++) {
+      const r = PIECE.movements[i].reference;
+      if (r.videoId === REF.videoId && abs >= r.movementStartSeconds && abs < r.movementStartSeconds + r.movementDurationSeconds) return i;
+    }
+    return -1;
   }
 
   // ---------- Story ----------
   function renderStory() {
     const intro = STORY.intro;
+    $("story-card").hidden = !intro;
     if (intro) {
       els.storyTitle.textContent = intro.title;
       els.storyIntro.innerHTML = intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
       els.storyCredit.textContent = intro.credit || "";
-    } else {
-      $("story-card").hidden = true;
     }
     els.chapterList.innerHTML = chapters.map((ch, i) =>
       `<li class="chapter-item" data-id="${ch.id}" tabindex="0" role="button" aria-label="Jump to chapter ${i + 1}: ${esc(ch.title)}">
@@ -137,15 +180,6 @@
       const width = ((ch.end - ch.start) / DURATION) * 100;
       return `<button class="tl-chapter" type="button" data-id="${ch.id}" style="left:${left}%;width:${width}%" title="${esc(ch.title)} · ${fmt(ch.start)}">${mark(i + 1)}<span class="tl-title">${esc(ch.title)}</span></button>`;
     }).join("");
-    const jump = (e) => {
-      const el = e.target.closest("[data-id]");
-      if (!el) return;
-      const ch = chapters.find((c) => c.id === el.dataset.id);
-      if (ch) seekTo(ch.start, true);
-    };
-    els.chapterList.addEventListener("click", jump);
-    els.chapterList.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(e); } });
-    els.timelineChapters.addEventListener("click", jump);
   }
 
   let activeChapterId = null;
@@ -175,11 +209,6 @@
       `<button class="replay-btn" type="button" data-from="${r.from}" data-to="${r.to}">
          ${ICON_REPLAY}<span class="r-label">${esc(r.label)}</span><span class="r-time">${fmt(r.from)}–${fmt(r.to)}</span>
        </button>`).join("");
-    els.replayPrompts.addEventListener("click", (e) => {
-      const btn = e.target.closest(".replay-btn");
-      if (!btn) return;
-      replayRange(Number(btn.dataset.from), Number(btn.dataset.to));
-    });
   }
 
   function renderTimeline() {
@@ -524,7 +553,8 @@
     loaded: false,
     mutedKnown: false,
     didInitialSeek: false,
-    lastPoll: 0
+    lastPoll: 0,
+    seekGuardUntil: 0
   };
 
   function ytPost(payload) {
@@ -544,6 +574,7 @@
 
   function ytSeek(absoluteSeconds) {
     yt.currentTime = absoluteSeconds;
+    yt.seekGuardUntil = performance.now() + 1500;   // ignore stale times the player reports just after a seek
     ytSend("seekTo", [absoluteSeconds, true]);
   }
 
@@ -678,13 +709,26 @@
           state.replayEndAt = null;
           updateModeUI();
         } else if (state.demoTime >= DURATION) {
-          state.demoTime = DURATION;
-          state.demoPlaying = false;
-          updateModeUI();
+          if (MVT_INDEX + 1 < PIECE.movements.length &&
+              PIECE.movements[MVT_INDEX + 1].reference.videoId === REF.videoId) {
+            switchMovement(MVT_INDEX + 1);
+            state.demoTime = 0;
+          } else {
+            state.demoTime = DURATION;
+            state.demoPlaying = false;
+            updateModeUI();
+          }
         }
       }
       renderAt(state.demoTime);
     } else if (state.mode === "youtube") {
+      if (state.playerReady && ts > yt.seekGuardUntil) {
+        const abs = yt.currentTime;
+        if (abs < OFFSET || abs >= OFFSET + DURATION) {
+          const j = movementAtVideoTime(abs);
+          if (j >= 0) switchMovement(j, { at: abs - PIECE.movements[j].reference.movementStartSeconds });
+        }
+      }
       const t = getYouTubeRelTime();
       if (t !== null) {
         if (state.replayEndAt != null && t >= state.replayEndAt) {
@@ -702,6 +746,30 @@
   }
 
   // ---------- Controls ----------
+  const jumpChapter = (e) => {
+    const el = e.target.closest("[data-id]");
+    if (!el) return;
+    const ch = chapters.find((c) => c.id === el.dataset.id);
+    if (ch) seekTo(ch.start, true);
+  };
+  els.chapterList.addEventListener("click", jumpChapter);
+  els.chapterList.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jumpChapter(e); } });
+  els.timelineChapters.addEventListener("click", jumpChapter);
+
+  els.replayPrompts.addEventListener("click", (e) => {
+    const btn = e.target.closest(".replay-btn");
+    if (!btn) return;
+    replayRange(Number(btn.dataset.from), Number(btn.dataset.to));
+  });
+
+  const mvtNav = $("mvt-nav");
+  if (mvtNav) mvtNav.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-mvt]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;   // let modified clicks open a new tab
+    e.preventDefault();
+    switchMovement(Number(a.dataset.mvt), { seek: true });
+  });
+
   els.timeline.addEventListener("click", function (e) {
     const seg = e.target.closest(".seg");
     if (seg) {
@@ -828,10 +896,11 @@
   } else {
     window.addEventListener("resize", sizeBand);
   }
-  const ytLink = $("yt-link");
-  if (ytLink) {
-    ytLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(REF.videoId) + "&t=" + OFFSET + "s";
+  function setYouTubeLink() {
+    const ytLink = $("yt-link");
+    if (ytLink) ytLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(REF.videoId) + "&t=" + Math.floor(OFFSET) + "s";
   }
+  setYouTubeLink();
 
   if (location.protocol === "file:") {
     // YouTube's embed refuses file:// (missing http referrer / error 153), so local previews use the demo clock.
