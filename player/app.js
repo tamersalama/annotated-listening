@@ -662,7 +662,7 @@
   }
 
   window.addEventListener("message", function (event) {
-    if (!event.origin || event.origin.indexOf("youtube.com") === -1) return;
+    if (event.origin !== YT_ORIGIN || !yt.frame || event.source !== yt.frame.contentWindow) return;
     let data;
     try {
       data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
@@ -680,6 +680,7 @@
         const ft = $("frame-title");
         if (ft) ft.textContent = vd.author ? vd.title + " · " + vd.author : vd.title;
       }
+      if (typeof data.info.volume === "number") yt.volume = data.info.volume;
       let soundChanged = false;
       if (typeof data.info.muted === "boolean") {
         yt.mutedKnown = true;
@@ -691,6 +692,13 @@
         soundChanged = true;
       }
       if (soundChanged) updateUnmuteBtn();
+      if (window.recordPlayback && typeof data.info.currentTime === "number") {
+        const now = performance.now();
+        const audible = state.mode === "youtube" && yt.playerState === 1 &&
+          !state.ytMuted && yt.volume !== 0 && now > yt.seekGuardUntil && !RECORDING;
+        window.recordPlayback(audible ? movementAtVideoTime(yt.currentTime) : -1,
+          yt.currentTime, now);
+      }
       if (!state.playerReady) onPlayerReady();
     } else if (data.event === "onReady") {
       if (!state.playerReady) onPlayerReady();

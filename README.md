@@ -59,3 +59,20 @@ If the embed is unavailable for any reason, the page falls back to the demo cloc
 - Cue kinds: `story`, `theme`, `tip`, `instrument`, `form`, `craft`, `context` (background; needs a `source` from `work.json`, shown as "Background" with a source link). Seats (same for every piece): `flutes`, `oboes`, `clarinets`, `bassoons`, `horns`, `trumpets`, `trombones`, `timpani`, `percussion`, `harp`, `violins1`, `violins2`, `violas`, `cellos`, `basses`, or `all`. Doublings share a seat (piccolo → flutes, tuba → trombones, …).
 - **Story layer:** `cues.json` → `story` holds the intro card and chapters (each `from`/`to` score marks). Story cues carry `interpretation: true`.
 - **Score details** (rehearsal letter / page) are hidden by default; the "Score details" button shows them (remembered per browser).
+
+## Playback analytics
+
+GoatCounter events are prefixed with the piece slug. `play-start` and
+`movement-N-start` require two seconds of advancing, unmuted YouTube playback.
+Demo and recording modes are excluded. N is the 1-based position in the guide
+(so Antar IV is movement 1). `play-60s`, `play-180s`, `play-300s` and
+`play-480s` count media time including repeats and background playback.
+The older `time-*` events measured tab visibility only.
+
+`movement-N-complete` requires playback in the final three seconds and coverage
+of at least 90% of distinct seconds. `movement-N-to-M` counts each direction
+once per page load, including manual changes. `cross-piece` means another guide
+played earlier in the same tab session. These events cannot establish that a
+listener heard the audio or identify returning visitors across sessions.
+
+Run `node --test tests/playback.test.js` for analytics and form parameter checks.

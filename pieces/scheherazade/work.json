@@ -15,8 +15,8 @@
     "description": "Rimsky-Korsakov’s Scheherazade, timed to the music: the story, the themes and who is playing, over a real performance cued to the full score.",
     "url": "https://tamersalama.github.io/annotated-listening/scheherazade/",
     "ogTitle": "Rimsky-Korsakov — Scheherazade · Annotated listening",
-    "ogImage": "",
-    "ogImageAlt": "",
+    "ogImage": "https://tamersalama.github.io/annotated-listening/scheherazade/og.png",
+    "ogImageAlt": "Rimsky-Korsakov’s Scheherazade — Annotated Listening. A golden sailing ship rides blue waves under a crescent moon.",
     "footer": "Cues timed to the Eulenburg full score (<a href=\"https://imslp.org/wiki/Scheherazade,_Op.35_(Rimsky-Korsakov,_Nikolay)\" target=\"_blank\" rel=\"noopener noreferrer\">IMSLP682325</a>), ±2&nbsp;s. Score video by <a href=\"https://www.youtube.com/@AltoClef\" target=\"_blank\" rel=\"noopener noreferrer\">AltoClef</a>; performance by the New York Philharmonic under Alan Gilbert. Corrections welcome."
   },
   "themes": [

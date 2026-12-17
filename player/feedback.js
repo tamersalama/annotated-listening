@@ -2,7 +2,7 @@
 (function () {
   var FORM_ID = "6DdlJO";
   var PIECE = (window.PIECE && window.PIECE.slug) || "unknown";
-  var NUDGE_AFTER_MS = 120000; // 2 min of listening time on the page
+  var NUDGE_AFTER_SECONDS = 120; // 2 min of listening time on the page
 
   function cleanRef(v) {
     return String(v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
@@ -33,12 +33,14 @@
 
   function open(source) {
     track("form-open-" + (source || "button"));
+    // Support the published field name until Tally is republished with "piece".
+    var fields = { ref: ref, piece: PIECE, "piece=antar": PIECE };
     var opts = {
-      hiddenFields: { ref: ref, piece: PIECE },
+      hiddenFields: fields,
       onSubmit: function () { markSeen(); track("form-submit"); }
     };
     if (window.Tally && window.Tally.openPopup) window.Tally.openPopup(FORM_ID, opts);
-    else window.open("https://tally.so/r/" + FORM_ID + "?ref=" + encodeURIComponent(ref) + "&piece=" + PIECE, "_blank", "noopener");
+    else window.open("https://tally.so/r/" + FORM_ID + "?" + new URLSearchParams(fields), "_blank", "noopener");
   }
 
   function nudge() {
@@ -58,19 +60,56 @@
     if (e.target.closest("#yt-link")) track("youtube-out");
     if (e.target.closest("#chapter-list, #timeline-chapters")) track("chapter-jump");
     if (e.target.closest("#next-nudge-close")) { document.getElementById("next-nudge").hidden = true; return; }
-    // After someone uses a replay, they're engaged — show the nudge a few seconds later.
-    if (e.target.closest(".replay-btn, .cue-replay")) { track("replay"); setTimeout(nudge, 8000); }
+    // A replay click alone does not establish playback.
+    if (e.target.closest(".replay-btn, .cue-replay")) track("replay");
   });
 
-  // Count only time while the tab is visible.
-  var visibleMs = 0, last = Date.now(), milestones = {};
-  setInterval(function () {
-    var now = Date.now();
-    if (document.visibilityState === "visible") visibleMs += now - last;
-    last = now;
+  // Media seconds, including repeats. Completion uses distinct seconds so looping
+  // one passage or jumping to the end cannot stand in for a full movement.
+  var previous, lastMovement, total = 0, movements = [], transitions = new Set();
+  function startMovement(index) {
+    if (lastMovement == null) {
+      track("play-start");
+      try {
+        var key = "annotated-listening-last-piece";
+        var from = sessionStorage.getItem(key);
+        if (from && from !== PIECE) track("cross-piece");
+        sessionStorage.setItem(key, PIECE);
+      } catch (e) {}
+    }
+    if (lastMovement != null && lastMovement !== index) {
+      var change = "movement-" + (lastMovement + 1) + "-to-" + (index + 1);
+      if (!transitions.has(change)) { transitions.add(change); track(change); }
+    }
+    lastMovement = index;
+  }
+  window.recordPlayback = function (index, time, now) {
+    var prev = previous;
+    previous = index < 0 ? null : { index: index, time: time, now: now };
+    if (!prev || prev.index !== index) return;
+    var delta = time - prev.time, elapsed = (now - prev.now) / 1000;
+    // Reject seeks and stale reports. Allow up to double-speed playback.
+    if (delta <= 0 || elapsed > 3 || delta > 2 * elapsed + 0.35) return;
+    var refData = window.PIECE.movements[index].reference;
+    var at = time - refData.movementStartSeconds;
+    var duration = refData.movementDurationSeconds;
+    var m = movements[index] || (movements[index] = { heard: new Set(), seconds: 0 });
+    for (var s = Math.floor(at - delta) + 1; s <= at; s++) m.heard.add(s);
+    m.seconds += delta;
+    var before = total;
+    total += delta;
+    var prefix = "movement-" + (index + 1);
+    if (m.seconds >= 2 && lastMovement !== index) {
+      startMovement(index);
+      if (!m.started) { m.started = true; track(prefix + "-start"); }
+    }
+    if (!m.complete && at >= duration - 3 && m.heard.size >= duration * 0.9) {
+      m.complete = true;
+      track(prefix + "-complete");
+    }
     [60, 180, 300, 480].forEach(function (sec) {
-      if (visibleMs >= sec * 1000 && !milestones[sec]) { milestones[sec] = true; track("time-" + sec + "s"); }
+      if (total >= sec && before < sec) track("play-" + sec + "s");
     });
-    if (visibleMs >= NUDGE_AFTER_MS) nudge();
-  }, 5000);
+    if (total >= NUDGE_AFTER_SECONDS && before < NUDGE_AFTER_SECONDS) nudge();
+  };
 })();
