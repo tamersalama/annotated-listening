@@ -2339,7 +2339,7 @@
       "title": "The story",
       "paragraphs": [
         "The last tale crowds three scenes into one movement: a festival at Baghdad, the sea, and a ship broken on a rock beneath a bronze horseman.",
-        "It opens with a final argument between the Sultan’s stern motive and Scheherazade’s violin. The festival dance brings back tunes from the earlier movements; for the storm, the brass blaze the motive that opened the suite. After the wreck, the Sultan’s motive comes back softened, and her violin has the last word."
+        "It opens with a final argument between the Sultan’s stern motive and Scheherazade’s violin. The festival dance brings back tunes from the earlier movements; for the storm, the motive that opened the suite blazes out. After the wreck, the Sultan’s motive comes back softened, and her violin has the last word."
       ],
       "credit": "After the programme Rimsky-Korsakov printed in the score, Wikipedia, and programme notes by Paul Serotsky (MusicWeb), Wm. E. Runyan and Steven Ledbetter (BSO)."
     },
@@ -2354,7 +2354,7 @@
         "title": "Festival at Baghdad",
         "from": "Vivo",
         "to": "F",
-        "text": "A whirling dance builds to full orchestra."
+        "text": "A whirling dance builds and builds."
       },
       {
         "title": "Memories",
@@ -2366,19 +2366,19 @@
         "title": "The crowd",
         "from": "P",
         "to": "Maestoso",
-        "text": "Trumpets, tambourines and a final rush."
+        "text": "The festival at its loudest, and a final rush."
       },
       {
         "title": "The sea",
         "from": "Maestoso",
         "to": "Y",
-        "text": "Brass and surging strings: the storm."
+        "text": "The storm: the stern motive blazes over surging waves."
       },
       {
         "title": "The ship breaks",
         "from": "Y",
         "to": "tranquillo",
-        "text": "A crash, a shudder, the tam-tam."
+        "text": "A crash, a shudder, and the ship is gone."
       },
       {
         "title": "Peace",

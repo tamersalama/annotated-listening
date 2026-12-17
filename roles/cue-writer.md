@@ -93,6 +93,9 @@ A connection can carry from one cue to the next: a passage that sounds like Bach
    source of the programme) for the first movement you write; later movements can say what
    happens next. `story.chapters`: 4–7 chapters that cover the movement end to end, each
    `{ "title", "from", "to", "text" }` with one or two sentences.
+   The story (intro and chapters) is about what happens, not who plays: name no instruments
+   or sections there. Cues and notes already say who is playing. The one exception is an
+   instrument the composer tied to the story (Scheherazade's solo violin).
 
 5. **Replay prompts.** 2–4 entries, `{ "label", "from", "to" }`: the passages to replay
    (usually each theme's clearest statement).

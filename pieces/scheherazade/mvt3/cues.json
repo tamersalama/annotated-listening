@@ -1475,7 +1475,7 @@
       "title": "The story",
       "paragraphs": [
         "The third tale is a love story: a young prince and a young princess. Rimsky-Korsakov gives no plot — only the title.",
-        "One reading hears the Prince in the swaying string melody and the Princess in a rippling clarinet, with a dance in the middle as she is carried in procession. Scheherazade’s violin returns before the end."
+        "One reading hears the Prince in a swaying melody and the Princess in a rippling answer, with a dance in the middle as she is carried in procession. Scheherazade’s violin returns before the end."
       ],
       "credit": "After the programme Rimsky-Korsakov printed in the score, and programme notes by Paul Serotsky (MusicWeb) and Wm. E. Runyan."
     },
@@ -1484,37 +1484,37 @@
         "title": "Prince and Princess",
         "from": "start",
         "to": "B",
-        "text": "A swaying melody in the strings; a rippling clarinet answers."
+        "text": "A swaying melody, and a rippling answer."
       },
       {
         "title": "A flourish",
         "from": "B",
         "to": "D",
-        "text": "Horns and rushing violins, swirling woodwinds."
+        "text": "A sudden flourish: rushing and swirling."
       },
       {
         "title": "The dance",
         "from": "D",
         "to": "I",
-        "text": "Snare drum and clarinet start a light dance; the whole orchestra joins."
+        "text": "A light dance begins quietly, then fills out."
       },
       {
         "title": "Come prima",
         "from": "I",
         "to": "K.vln",
-        "text": "The melody returns; an oboe tries out the storyteller’s role."
+        "text": "The melody returns, and a new voice tries out the storyteller’s role."
       },
       {
         "title": "The storyteller",
         "from": "K.vln",
         "to": "M",
-        "text": "Scheherazade’s violin, alone with the harp."
+        "text": "Scheherazade’s violin, almost alone."
       },
       {
         "title": "Together",
         "from": "M",
         "to": "O",
-        "text": "A broad fortissimo, then rippling woodwinds and harp."
+        "text": "A broad, full climax, then a rippling calm."
       },
       {
         "title": "Dance and farewell",

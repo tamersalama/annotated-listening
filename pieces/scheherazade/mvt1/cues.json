@@ -1592,7 +1592,7 @@
         "title": "The Sultan and the storyteller",
         "from": "start",
         "to": "Allegro",
-        "text": "Two voices set the scene: the stern Sultan in the full orchestra, and Scheherazade on a lone violin."
+        "text": "Two voices set the scene: the stern Sultan, and Scheherazade on a lone violin."
       },
       {
         "title": "Open sea",
@@ -1604,7 +1604,7 @@
         "title": "Calm water",
         "from": "B",
         "to": "D",
-        "text": "The wind drops. Soloists pass a gentle melody around over a rocking cello, and the storyteller’s violin returns."
+        "text": "The wind drops. A gentle melody passes from voice to voice over a rocking swell, and the storyteller’s violin returns."
       },
       {
         "title": "The storm",
@@ -1616,7 +1616,7 @@
         "title": "Calm again",
         "from": "F",
         "to": "H",
-        "text": "The gentle melody returns in new colours — cello, clarinet, oboe, flute — and Scheherazade’s violin weaves through it."
+        "text": "The gentle melody returns in new colours, and Scheherazade’s violin weaves through it."
       },
       {
         "title": "Last surge",
@@ -1628,7 +1628,7 @@
         "title": "Out of sight",
         "from": "L",
         "to": "end",
-        "text": "Everything grows still. Soft solos, a whisper of drums, and a last held chord."
+        "text": "Everything grows still, down to a last held chord."
       }
     ]
   }
