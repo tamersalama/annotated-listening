@@ -1,0 +1,69 @@
+{
+  "slug": "scheherazade",
+  "composer": "Nikolai Rimsky-Korsakov",
+  "composerShort": "Rimsky-Korsakov",
+  "work": "Scheherazade — Symphonic Suite, Op. 35",
+  "shortTitle": "Scheherazade",
+  "video": {
+    "videoId": "MpZ7jLpA5yg",
+    "label": "New York Philharmonic · Alan Gilbert · score video",
+    "performers": "New York Philharmonic · Alan Gilbert",
+    "credit": "Score video by <a href=\"https://www.youtube.com/@AltoClef\" target=\"_blank\" rel=\"noopener noreferrer\">AltoClef</a>"
+  },
+  "page": {
+    "title": "Scheherazade — Annotated Listening",
+    "description": "Rimsky-Korsakov’s Scheherazade, timed to the music: the story, the themes and who is playing, over a real performance cued to the full score.",
+    "url": "https://tamersalama.github.io/annotated-listening/scheherazade/",
+    "ogTitle": "Rimsky-Korsakov — Scheherazade · Annotated listening",
+    "ogImage": "",
+    "ogImageAlt": "",
+    "footer": "Cues timed to the Eulenburg full score (<a href=\"https://imslp.org/wiki/Scheherazade,_Op.35_(Rimsky-Korsakov,_Nikolay)\" target=\"_blank\" rel=\"noopener noreferrer\">IMSLP682325</a>), ±2&nbsp;s. Score video by <a href=\"https://www.youtube.com/@AltoClef\" target=\"_blank\" rel=\"noopener noreferrer\">AltoClef</a>; performance by the New York Philharmonic under Alan Gilbert. Corrections welcome."
+  },
+  "themes": [
+    {
+      "name": "The Sultan",
+      "color": "#e07a5f",
+      "description": "Sultan Shahriar. A heavy, stern phrase played in unison by the low orchestra, falling step by even step. In the first movement it also becomes the swell of the sea."
+    },
+    {
+      "name": "Scheherazade",
+      "color": "#e6b450",
+      "description": "The storyteller. A winding, ornamented solo violin melody over harp chords, free in time like speech, often ending in a cadenza."
+    },
+    {
+      "name": "Calm sea",
+      "color": "#7fb8e6",
+      "description": "A gentle, sweet melody passed between solo woodwinds and horn over the cellos’ rocking — the quiet episodes between the sea’s surges."
+    }
+  ],
+  "sources": [
+    {
+      "label": "IMSLP: Scheherazade, Op. 35 — full score",
+      "url": "https://imslp.org/wiki/Scheherazade,_Op.35_(Rimsky-Korsakov,_Nikolay)"
+    },
+    {
+      "label": "Wikipedia: Scheherazade (Rimsky-Korsakov)",
+      "url": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)"
+    },
+    {
+      "label": "Boston Symphony programme note by Steven Ledbetter",
+      "url": "https://www.bso.org/works/rimsky-korsakov-scheherazade"
+    },
+    {
+      "label": "Runyan programme note",
+      "url": "https://www.runyanprogramnotes.com/program_note/scheherazade-op-35/"
+    },
+    {
+      "label": "MusicWeb International programme note by Paul Serotsky",
+      "url": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm"
+    }
+  ],
+  "movements": [
+    {
+      "dir": "mvt1",
+      "label": "Movement I",
+      "movement": "I. Largo e maestoso — Lento — Allegro non troppo — Tranquillo",
+      "title": "The Sea and Sinbad’s Ship"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ pieces/<slug>/score/               IMSLP PDF (provided by the owner, not committ
 
 tools/fetch_video.sh               download the reference video (480p) into .work/
 tools/page_turns.py                scene + silence detection → frames and draft times
+tools/listen.py                    audio around each mark → snap marks to what you hear
 tools/build.py                     validate + compile → <slug>/data.js, <slug>/index.html
 
 player/                            shared page: template.html, app.js, styles.css, feedback.js
@@ -48,12 +49,13 @@ Add the piece to the landing page (`index.html`) when the owner says it is ready
 tools/fetch_video.sh <slug> <videoId>                     # → .work/<slug>/video.mkv
 python3 tools/page_turns.py .work/<slug>/video.mkv --from 0:00 --to 45:00
 pdftoppm -r 50 -png score/<file>.pdf .work/<slug>/pages/p # page images for matching
+uv run --with librosa python3 tools/listen.py .work/<slug>/video.mkv --marks pieces/<slug>/<mvt>/score-map.json
 python3 tools/build.py [<slug>] [--check]
 python3 -m unittest discover -s tests
 python3 -m http.server 8000                               # then /<slug>/  (?mvt=2 for movement 2)
 ```
 
-Needs ffmpeg, poppler (`pdftoppm`), Python 3.9+, and yt-dlp or uv.
+Needs ffmpeg, poppler (`pdftoppm`), Python 3.9+, and uv (or yt-dlp and librosa installed).
 
 ## Rules
 

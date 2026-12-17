@@ -49,8 +49,14 @@ A connection can carry from one cue to the next: a passage that sounds like Bach
 
 3. **Cues.** Walk through the marks in order and write cues that cover the whole movement
    from `start` to `end` with no gaps or overlaps (each cue's `from` is the previous cue's `to`).
-   - Aim for one cue every 15–30 s (Antar: 21 cues in 8 min). Split long sections at sub-marks
-     or with offsets; don't make cues shorter than ~5 s.
+   - Aim for one cue every 15–30 s (Antar: 21 cues in 8 min); don't make cues shorter than ~5 s.
+   - **A cue that starts with something you can hear (an entry, a solo, a crescendo, a new
+     chord) must start at a mark.** If the score map has no mark there, add one to
+     `score-map.json` (`<letter>.<short>`, with page and texture), place it from the score and
+     check it with `tools/listen.py`, as in `roles/score-mapper.md` step 7. Never guess a
+     `fromOffset` for a musical event: offsets are not checked by ear and are often seconds off.
+   - Offsets are only for splitting a passage that keeps going (e.g. a `context` cue in the
+     second half of a long tutti). Before using one, check the score: nothing new may start there.
    - `kind`: `story` (programme/narrative), `theme` (a theme appears or returns),
      `instrument` (a sound or solo worth noticing), `form` (structure: return, climax,
      transition, a broken convention), `craft` (how an effect is made), `tip` (a listening

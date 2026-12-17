@@ -6,7 +6,7 @@ here matters more than anywhere else.
 
 **You are given:** a slug and a movement folder (e.g. `scheherazade mvt2`).
 **You need:** `pieces/<slug>/work.json`, the PDF in `pieces/<slug>/score/`,
-ffmpeg and pdftoppm. Look at `pieces/antar/mvt4/score-map.json` for the finished format.
+ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/score-map.json` for the finished format.
 
 ## Steps
 
@@ -50,9 +50,28 @@ ffmpeg and pdftoppm. Look at `pieces/antar/mvt4/score-map.json` for the finished
    Note where sections stop for good (e.g. "Cellos and basses tacet al fine"), and add a
    `tacet` rule for the movement in `work.json` if so.
 
-7. **Check.** `python3 tools/build.py <slug>` validates the score map even before cues exist
-   (marks in order, each mark's page agrees with the page turns). Then spot-check about
-   five marks against the video and fix any that are more than ~2 s off.
+7. **Listen to each mark.** Bar-position times can be several seconds off (a held chord,
+   a cadenza or a ritardando is not evenly spread over the page). Check every mark against the
+   audio:
+   ```bash
+   uv run --with librosa python3 tools/listen.py .work/<slug>/video.mkv --marks pieces/<slug>/<mvt>/score-map.json
+   ```
+   For each mark it prints the three strongest changes in a window around it and a strip of
+   loudness, low and high register and attack. Pick the candidate that matches the mark's
+   texture: "forte, tutti" = a big rise; "sudden pianissimo" = a big drop; a low brass call =
+   low register up; a solo violin or flute = high register up after a breath. Add `--pitch`
+   to follow a solo line, and `--from/--to` for any stretch you want to hear in detail.
+   Snap the mark to that time. If nothing audible matches (the music flows straight
+   through), keep the bar-position time. In `video.method`, list which marks were snapped
+   and which were left as estimates. A candidate is only a suggestion: the loudest change
+   near a mark is often the event before it (e.g. a swelling chord just before a solo).
+   Also add a mark for any event worth its own cue that has no rehearsal letter: a solo
+   entry, a cadenza, a crescendo starting, a new chord after a pause. Read every bar of the
+   page between two marks for these, including short answers between pauses: cue-writers
+   may only start a cue on an event at a mark.
+
+8. **Check.** `python3 tools/build.py <slug>` validates the score map even before cues exist
+   (marks in order, each mark's page agrees with the page turns).
 
 ## Output
 
@@ -64,7 +83,7 @@ ffmpeg and pdftoppm. Look at `pieces/antar/mvt4/score-map.json` for the finished
     "videoId": "<id>",
     "movementStartSeconds": 0.0,
     "movementEndSeconds": 0.0,
-    "method": "Page turns detected in the score video (ffmpeg scene detection). Letter times are interpolated by bar position inside the page, so expect ±2 s."
+    "method": "Page turns from the score video; marks by bar position, then checked by ear (tools/listen.py). Snapped: <marks>. Estimates only (±2 s): <marks>."
   },
   "pageTurns": { "<page>": 0.0, "end": 0.0 },
   "marks": {
@@ -76,4 +95,4 @@ ffmpeg and pdftoppm. Look at `pieces/antar/mvt4/score-map.json` for the finished
 ```
 
 Finish by reporting: the page range, the number of marks, any page turns you inferred
-rather than detected, and any marks you are unsure of.
+rather than detected, and which marks were snapped by ear and which are still estimates.
