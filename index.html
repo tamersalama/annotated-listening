@@ -22,17 +22,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
   <style>
-    :root { --bg:#0b0d14; --card:#11141c; --hair:rgba(238,240,245,.08); --hair-strong:rgba(238,240,245,.16); --text:#eef0f5; --text-2:#a3a9b8; --text-3:#7a8296; --gold:#f2b544; }
+    :root { --bg:#0c0d16; --card:#131520; --hair:rgba(238,240,245,.08); --hair-strong:rgba(238,240,245,.16); --text:#f4f3f8; --text-2:#bcc1d2; --text-3:#969eb3; --accent:#80e8c8; }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 "Instrument Sans",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
     main { max-width:720px; margin:0 auto; padding:64px 16px; }
-    .eyebrow { color:var(--text-3); font-size:13px; }
+    .eyebrow { color:var(--accent); font-size:13px; }
     h1 { font-family:"Newsreader",Georgia,serif; font-weight:400; font-size:clamp(32px,6vw,48px); line-height:1.08; letter-spacing:-0.02em; margin:8px 0 16px; }
     p { color:var(--text-2); margin:0; }
     .piece { display:block; margin-top:32px; padding:20px 24px; background:var(--card); border:1px solid var(--hair); border-radius:16px; color:inherit; text-decoration:none; transition:border-color 150ms cubic-bezier(0.22,1,0.36,1); }
     .piece + .piece { margin-top:16px; }
     a.piece:hover { border-color:var(--hair-strong); }
-    a.piece:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    a.piece:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .piece h2 { margin:0 0 4px; font-family:"Newsreader",Georgia,serif; font-size:22px; font-weight:500; }
     .piece p { font-size:14px; }
     .soon { opacity:.55; }

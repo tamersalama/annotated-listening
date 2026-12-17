@@ -1932,7 +1932,7 @@ window.PIECE = {
       },
       "page": {
         "label": "Movement I",
-        "heading": "Rimsky-Korsakov — <cite>Scheherazade</cite>, Movement I",
+        "heading": "<span class=\"composer\">Rimsky-Korsakov<span class=\"separator\"> — </span></span><cite>Scheherazade</cite>, <span class=\"movement-label\">Movement I</span>",
         "sub": "“The Sea and Sinbad’s Ship.” A listener’s guide, timed to the music.",
         "frameTitle": "Rimsky-Korsakov — Scheherazade, Movement I · New York Philharmonic · Alan Gilbert",
         "iframeTitle": "Rimsky-Korsakov — Scheherazade, Movement I (New York Philharmonic / Alan Gilbert)",
@@ -3961,7 +3961,7 @@ window.PIECE = {
       },
       "page": {
         "label": "Movement II",
-        "heading": "Rimsky-Korsakov — <cite>Scheherazade</cite>, Movement II",
+        "heading": "<span class=\"composer\">Rimsky-Korsakov<span class=\"separator\"> — </span></span><cite>Scheherazade</cite>, <span class=\"movement-label\">Movement II</span>",
         "sub": "“The Kalendar Prince.” A listener’s guide, timed to the music.",
         "frameTitle": "Rimsky-Korsakov — Scheherazade, Movement II · New York Philharmonic · Alan Gilbert",
         "iframeTitle": "Rimsky-Korsakov — Scheherazade, Movement II (New York Philharmonic / Alan Gilbert)",
@@ -5839,7 +5839,7 @@ window.PIECE = {
       },
       "page": {
         "label": "Movement III",
-        "heading": "Rimsky-Korsakov — <cite>Scheherazade</cite>, Movement III",
+        "heading": "<span class=\"composer\">Rimsky-Korsakov<span class=\"separator\"> — </span></span><cite>Scheherazade</cite>, <span class=\"movement-label\">Movement III</span>",
         "sub": "“The Young Prince and the Young Princess.” A listener’s guide, timed to the music.",
         "frameTitle": "Rimsky-Korsakov — Scheherazade, Movement III · New York Philharmonic · Alan Gilbert",
         "iframeTitle": "Rimsky-Korsakov — Scheherazade, Movement III (New York Philharmonic / Alan Gilbert)",
@@ -8655,7 +8655,7 @@ window.PIECE = {
       },
       "page": {
         "label": "Movement IV",
-        "heading": "Rimsky-Korsakov — <cite>Scheherazade</cite>, Movement IV",
+        "heading": "<span class=\"composer\">Rimsky-Korsakov<span class=\"separator\"> — </span></span><cite>Scheherazade</cite>, <span class=\"movement-label\">Movement IV</span>",
         "sub": "“Festival at Baghdad. The Sea. The Ship Breaks against a Cliff Surmounted by a Bronze Horseman.” A listener’s guide, timed to the music.",
         "frameTitle": "Rimsky-Korsakov — Scheherazade, Movement IV · New York Philharmonic · Alan Gilbert",
         "iframeTitle": "Rimsky-Korsakov — Scheherazade, Movement IV (New York Philharmonic / Alan Gilbert)",

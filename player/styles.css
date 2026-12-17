@@ -1,33 +1,29 @@
-/* Antar · Movement IV — annotated listening
-   Theme: Night score. Ink-neutral page, an ink-blue broadcast band for the captions,
-   amber for the primary action and the melody, one colour per cue type.
-   Signature: boxed rehearsal marks for chapters. */
+/* Annotated Listening · Mint and Iris
+   Cue colours are independent of the orchestra's melody and supporting parts. */
 
 :root {
-  --deep: #07080d;
-  --bg: #0b0d14;
-  --card: #11141c;
+  --deep: #080912;
+  --bg: #0c0d16;
+  --card: #131520;
   --raised: #1a1e28;
   --hair: rgba(238, 240, 245, 0.08);
   --hair-strong: rgba(238, 240, 245, 0.14);
 
-  --text: #eef0f5;
-  --text-2: #a3a9b8;
-  --text-3: #7a8296;
+  --text: #f4f3f8;
+  --text-2: #bcc1d2;
+  --text-3: #969eb3;
 
-  /* amber: primary action, the melody seat, the playhead */
-  --gold: #f2b544;
-  --gold-hover: #f6c25f;
-  --on-gold: #1a1203;
+  --accent: #80e8c8;
+  --accent-hover: #a8f6de;
+  --on-accent: #301539;
 
-  /* caption band over the video */
-  --band: rgba(24, 62, 128, 0.92);
-  --band-text: #ffffff;
-  --band-sub: rgba(225, 235, 255, 0.8);
+  --band: var(--accent);
+  --band-text: var(--on-accent);
+  --band-sub: color-mix(in srgb, var(--band-text) 92%, var(--band));
 
-  /* orchestra map */
-  --seat-active: #223a63;
-  --seat-active-dot: #4a6da8;
+  --seat-lead: var(--accent);
+  --seat-active: #60577e;
+  --support-label: #b9afd4;
 
   /* one colour per cue type */
   --story: #f2b544;
@@ -60,7 +56,7 @@ body { min-height: 100vh; }
 
 a { color: inherit; }
 
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .icon {
   width: 16px;
@@ -80,8 +76,7 @@ a { color: inherit; }
 }
 
 /* ---------- Header ---------- */
-/* The "Which piece next?" button sits to the right of the title at every width,
-   so on phones it doesn't take a row of its own above the video. */
+/* On wide screens the next-piece button sits alongside the heading. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -102,7 +97,7 @@ a { color: inherit; }
 
 .eyebrow {
   font-size: 13px;
-  color: var(--text-3);
+  color: var(--accent);
   margin-bottom: 8px;
 }
 
@@ -117,8 +112,9 @@ h1 {
 
 /* the work's title, italic by convention, not for emphasis */
 h1 cite { font-style: italic; }
+h1 .movement-label { white-space: nowrap; }
 
-.hero p.sub {
+.sub {
   margin: 0;
   max-width: 640px;
   color: var(--text-2);
@@ -126,7 +122,7 @@ h1 cite { font-style: italic; }
   line-height: 24px;
 }
 
-/* Movement switcher: plain text links, current one underlined in gold. */
+/* Movement switcher: plain text links, current one underlined in mint. */
 
 /* ---------- Surfaces ---------- */
 /* Only the video and the scrolling cue sheet are framed; everything else is a
@@ -161,7 +157,7 @@ h2 {
   padding: 12px;
   background: var(--card);
   border: 1px solid var(--hair);
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .layout {
@@ -208,13 +204,13 @@ h2 {
 .btn[hidden] { display: none; }
 
 .btn.primary {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--on-gold);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.btn.primary:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 /* ---------- Player ---------- */
 /* The frame: a slim strip, the video, and the caption band docked beneath it.
@@ -294,13 +290,13 @@ h2 {
   height: 24px;
   border-radius: 50%;
   border: 2px solid var(--hair-strong);
-  border-top-color: var(--gold);
+  border-top-color: var(--accent);
   animation: spin 1s linear infinite;
 }
 
 .stage-message.demo { justify-content: flex-start; padding-top: clamp(16px, 5%, 32px); }
 .stage-message.demo .spinner { display: none; }
-.stage-message.demo .msg-title { color: var(--gold); font-size: 13px; font-weight: 500; }
+.stage-message.demo .msg-title { color: var(--accent); font-size: 13px; font-weight: 500; }
 .stage-message.demo .msg-sub { max-width: 460px; font-size: 12px; line-height: 16px; color: var(--text-3); }
 
 .demo-mode .yt-holder { display: none; }
@@ -315,10 +311,10 @@ h2 {
   gap: 8px;
   height: 28px;
   padding: 0 10px;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--accent);
   border-radius: 8px;
-  background: var(--gold);
-  color: var(--on-gold);
+  background: var(--accent);
+  color: var(--on-accent);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   font: inherit;
   font-size: 12px;
@@ -327,51 +323,80 @@ h2 {
   transition: background-color 150ms var(--ease), transform 150ms var(--ease);
 }
 
-.unmute-btn:hover { background: var(--gold-hover); }
+.unmute-btn:hover { background: var(--accent-hover); }
 .unmute-btn:active { transform: scale(0.98); }
 .unmute-btn[hidden] { display: none; }
 
 /* Mobile fallback: a label, not a button, so taps reach YouTube's own play button */
-.unmute-btn.hint { pointer-events: none; background: transparent; border-color: transparent; color: var(--gold); box-shadow: none; font-weight: 500; padding: 0; }
+.unmute-btn.hint { pointer-events: none; background: transparent; border-color: transparent; color: var(--accent); box-shadow: none; font-weight: 500; padding: 0; }
 .unmute-btn.hint .icon { display: none; }
 
 /* ---------- Caption band, docked under the video ---------- */
 .overlay { position: relative; margin-top: 6px; }  /* holds the off-screen probe that sizes the band */
 
 .overlay-inner {
-  --kind-color: var(--gold);
+  --kind-color: var(--story);
+  --mark-size: 17px;
+  --mark-gap: 7px;
+  display: grid;
+  grid-template:
+    "chapter pill" auto
+    "story   story" auto
+    "body    body" 1fr / minmax(0, 1fr) auto;
+  column-gap: 12px;
   background: var(--band);
   color: var(--band-text);
-  border-radius: 8px;
-  padding: 10px 14px 12px;
+  position: relative;
+  padding: 15px 20px 16px;
+  text-align: center;
+  /* Cut a small quarter circle from each corner of the label. */
+  mask: radial-gradient(circle at 0 0, transparent 6px, black 7px) 0 0 / 51% 51% no-repeat,
+        radial-gradient(circle at 100% 0, transparent 6px, black 7px) 100% 0 / 51% 51% no-repeat,
+        radial-gradient(circle at 0 100%, transparent 6px, black 7px) 0 100% / 51% 51% no-repeat,
+        radial-gradient(circle at 100% 100%, transparent 6px, black 7px) 100% 100% / 51% 51% no-repeat;
 }
 
-.ov-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  margin-bottom: 4px;
-  font-size: 12px;
-  line-height: 16px;
+.overlay-inner::before,
+.overlay-inner::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
 }
 
-/* cue type and position share one pill, pushed to the right */
+.overlay-inner::before {
+  inset: 5px;
+  border: 3px double currentColor;
+}
+
+.overlay-inner::after {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 14px;
+  background: var(--band) url("label-ornament.svg") center / contain no-repeat;
+}
+
+.ov-body { grid-area: body; align-self: center; }
+
+/* The badge stays top right. Long chapter titles can wrap in the first column. */
 .ov-pill {
-  flex: none;
-  margin-left: auto;
+  grid-area: pill;
+  place-self: start end;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
   height: 20px;
   padding: 0 8px;
-  border-radius: 4px;
-  background: var(--kind-color);
-  color: #0b0d14;
+  border-radius: 3px;
+  background: var(--band-text);
+  color: #f5eefa;
   white-space: nowrap;
 }
 
-.ov-tag { font-weight: 600; }
+.ov-tag { font-weight: 600; color: var(--kind-color); letter-spacing: 0.03em; }
 
 .legend-dot::before,
 .cue-dot {
@@ -384,52 +409,49 @@ h2 {
 }
 
 .ov-chapter {
-  flex: 0 1 auto;
-  min-width: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--serif);          /* same voice as the story line below it */
-  font-size: clamp(13px, 1.25vw, 15px);
-  color: var(--band-sub);
-  white-space: nowrap;
-  overflow: hidden;
+  grid-area: chapter;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mark-gap);
+  text-align: left;
+  font: 500 17px/20px var(--serif);
 }
 
-.ov-chapter:empty { display: none; }
-.ov-chapter .tl-title { overflow: hidden; text-overflow: ellipsis; }
+.ov-chapter:empty, .ov-story:empty { display: none; }
 
 .ov-counter {
   padding-left: 6px;
-  border-left: 1px solid rgba(11, 13, 20, 0.3);
+  border-left: 1px solid #ffffff42;
   font-weight: 500;
-  opacity: 0.8;
   font-variant-numeric: tabular-nums;
 }
 
-/* the chapter's story, in the serif: the narrator's voice, above the cue */
+/* Align the story with the title while letting the divider span the band. */
 .ov-story {
-  margin: 4px 0 6px;
+  grid-area: story;
+  margin: 3px 0 10px;
+  padding: 0 0 9px calc(var(--mark-size) + var(--mark-gap));
+  border-bottom: 1px solid color-mix(in srgb, var(--band-text) 27%, transparent);
+  text-align: left;
+  text-wrap: pretty;
   font-family: var(--serif);
   font-size: clamp(13px, 1.25vw, 15px);
   line-height: 1.4;
   color: var(--band-sub);
 }
 
-.ov-story:empty { display: none; }
-
 .ov-caption {
   margin: 0;
   font-size: clamp(15px, 1.8vw, 20px);
-  line-height: 1.35;
-  font-weight: 500;
+  line-height: 1.32;
+  font-weight: 600;
   color: var(--band-text);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .ov-note {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 20px;
   color: var(--band-sub);
   display: none;
@@ -455,14 +477,20 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.ov-chapter .mark { min-width: 18px; height: 18px; font-size: inherit; font-weight: 400; }
+.ov-chapter .mark {
+  min-width: var(--mark-size);
+  height: var(--mark-size);
+  margin-top: 1px;
+  padding: 1px 2px 0;
+  border-radius: 2px;
+}
 
 /* ---------- Orchestra ---------- */
 .stage-card {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
   min-width: 0;
 }
 
@@ -495,14 +523,14 @@ h2 {
 .seat .shape {
   fill: var(--raised);
   stroke: var(--bg);
-  stroke-width: 1.5;
+  stroke-width: 1.4;
   transition: fill 400ms var(--ease);
 }
 
 .seat text {
-  fill: var(--text-3);
+  fill: #9ca1b4;
   font-family: var(--sans);
-  font-size: 7.5px;
+  font-size: 7.8px;
   font-weight: 500;
   text-anchor: middle;
   pointer-events: none;
@@ -510,30 +538,65 @@ h2 {
 }
 
 .seat.sect-brass text,
-.seat.sect-perc text { font-size: 6.5px; }
+.seat.sect-perc text { font-size: 7.2px; }
 
-/* playing: the seat warms, as if a light came up over it */
+/* Lead sections are also active, so their colours take precedence. */
 .seat.active .shape { fill: var(--seat-active); }
-.seat.active text { fill: var(--text); }
-
-/* carrying the melody: full stage light */
-.seat.lead .shape { fill: url(#seat-lit); }
-.seat.lead text { fill: var(--on-gold); font-weight: 600; }
+.seat.active text { fill: #eeeaf8; font-weight: 600; }
+.seat.lead .shape { fill: var(--seat-lead); }
+.seat.lead text { fill: var(--on-accent); font-weight: 700; }
 
 .conductor path { fill: var(--deep); stroke: var(--hair-strong); stroke-width: 1; }
 .conductor text { fill: var(--text-3); font-family: var(--sans); font-size: 6.5px; text-anchor: middle; }
 
-/* who is playing, as one line under the map */
+/* Keep each label with its instruments as the orchestration changes. */
 .stage-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 20px;
   margin: 0;
-  min-height: 20px;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--text-2);
+  padding: 0 3px;
+  min-height: 21px;
+  font-size: 15px;
+  line-height: 1.4;
   text-align: center;
+  text-wrap: balance;
 }
 
-.stage-role b { color: var(--text); font-weight: 500; }
+.role-group { max-width: 100%; }
+.role-name { display: inline-block; max-width: 100%; }
+.role-plus { color: var(--text-3); }
+
+.stage-role b {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 3px;
+  font-size: 0.92em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--support-label);
+}
+
+.stage-role b::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--seat-active);
+  box-shadow: 0 0 0 1px #ffffff30;
+}
+
+.stage-role .melody { color: var(--seat-lead); }
+.stage-role .melody::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  background: var(--seat-lead);
+  transform: rotate(45deg);
+}
 
 /* ---------- Transport: chapters, timeline, controls ---------- */
 .transport-card { padding: 8px 0 16px; border-bottom: 1px solid var(--hair); }
@@ -565,7 +628,7 @@ h2 {
 .tl-chapter .tl-title { overflow: hidden; text-overflow: ellipsis; }
 .tl-chapter:hover { color: var(--text); background: rgba(238, 240, 245, 0.03); }
 .tl-chapter.active { color: var(--text); background: rgba(238, 240, 245, 0.05); }
-.tl-chapter.active .mark { color: var(--gold); }
+.tl-chapter.active .mark { color: var(--accent); }
 
 .timeline {
   position: relative;
@@ -585,7 +648,7 @@ h2 {
   bottom: 0;
   width: 0%;
   background: rgba(238, 240, 245, 0.06);
-  box-shadow: inset -2px 0 0 var(--gold);
+  box-shadow: inset -2px 0 0 #fffbef;
   pointer-events: none;
 }
 
@@ -607,7 +670,7 @@ h2 {
   padding: 0;
   margin: 0;
   background: var(--kind-color);
-  opacity: 0.45;
+  opacity: 0.62;
   transform: scaleY(0.5);
   transform-origin: bottom;
   pointer-events: auto;
@@ -656,9 +719,9 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 .mvt-nav a:hover { color: var(--text); }
-.mvt-nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--gold); }
+.mvt-nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
 
-.legend-dot { display: inline-flex; align-items: center; gap: 8px; }
+.legend-dot { color: var(--text-2); display: inline-flex; align-items: center; gap: 8px; }
 
 .player-bar {
   display: flex;
@@ -703,7 +766,7 @@ h2 {
 }
 
 .toggle:hover { color: var(--text-2); }
-.toggle[aria-pressed="true"] { background: var(--raised); color: var(--text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.toggle[aria-pressed="true"] { background: var(--raised); color: var(--accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
 
 .ref-note {
   flex: 1 1 100%;
@@ -729,7 +792,7 @@ h2 {
 .story-card summary::after { content: "Hide"; position: absolute; top: 0; right: 0; font-size: 13px; color: var(--text-3); }
 .story-card:not([open]) summary::after { content: "Show"; }
 .story-card summary:hover::after { color: var(--text-2); }
-.story-eyebrow { font-size: 13px; color: var(--gold); }
+.story-eyebrow { font-size: 13px; color: var(--accent); }
 .story-card h2 { font-size: 24px; }
 .story-intro { max-width: 68ch; }
 .story-intro p { margin: 12px 0 0; color: var(--text); font-size: 16px; line-height: 26px; }
@@ -761,7 +824,7 @@ h2 {
 .chapter-item .mark { margin-top: 1px; color: var(--text-3); }
 .chapter-item:hover { background: rgba(238, 240, 245, 0.03); }
 .chapter-item.active { background: var(--raised); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
-.chapter-item.active .mark { color: var(--gold); }
+.chapter-item.active .mark { color: var(--accent); }
 .chapter-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
 .chapter-head h3 { margin: 0; font-size: 15px; font-weight: 500; }
 .chapter-time, .chapter-score { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
@@ -807,7 +870,7 @@ h2 {
 
 .replay-btn .icon { color: var(--text-3); }
 .replay-btn:hover { background: var(--raised); }
-.replay-btn:hover .icon { color: var(--gold); }
+.replay-btn:hover .icon { color: var(--accent); }
 .replay-btn .r-label { flex: 1; min-width: 0; }
 .replay-btn .r-time { color: var(--text-3); font-size: 13px; font-variant-numeric: tabular-nums; }
 
@@ -848,7 +911,7 @@ h2 {
 .cue-list::-webkit-scrollbar-thumb { background: rgba(238, 240, 245, 0.14); border-radius: 8px; }
 
 .cue-item {
-  --kind-color: var(--gold);
+  --kind-color: var(--story);
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 8px;
@@ -860,12 +923,9 @@ h2 {
 }
 
 .cue-item:hover { background: rgba(238, 240, 245, 0.03); }
-.cue-item:focus-visible { box-shadow: inset 0 0 0 2px var(--gold); }
+.cue-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-.cue-item.active {
-  background: var(--raised);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
+.cue-item.active { background: var(--raised); }
 
 .cue-time {
   font-size: 13px;
@@ -888,6 +948,7 @@ h2 {
 }
 
 .cue-kind { color: var(--text-2); }
+.cue-item.active .cue-kind { color: var(--kind-color); }
 
 .cue-dur {
   margin-left: auto;
@@ -965,7 +1026,7 @@ body.show-score .chapter-score.score-only { display: inline; }
 .foot a:hover { color: var(--text); }
 .foot .src { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .made-by { flex: 1 1 100%; }
-.made-by a[data-next-piece] { color: var(--gold); text-decoration-color: rgba(242, 181, 68, 0.4); }
+.made-by a[data-next-piece] { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 
 /* ---------- "Which piece next?" nudge ---------- */
 .next-nudge {
@@ -1021,47 +1082,79 @@ body.show-score .chapter-score.score-only { display: inline; }
 }
 
 @media (max-width: 640px) {
-  .page { padding: 16px 16px 40px; }
-  /* Header: tighter rhythm, short button label, no meta line (the timeline
-     already shows chapters and cues). */
-  .hero { margin-bottom: 12px; column-gap: 12px; }
-  .hero .eyebrow { margin-bottom: 4px; }
-  .hero h1 { font-size: 28px; margin-bottom: 8px; }
-  .hero .next-btn { align-self: start; margin: 0; height: 28px; padding: 0 10px; font-size: 12px; }
+  .page { padding: 6px 16px 40px; }
+  /* Only the composer shares a line with the button. Give the work and
+     movement the full width and let longer titles wrap naturally. */
+  .hero { display: block; position: relative; margin-bottom: 6px; }
+  .hero .eyebrow, .hero .separator { display: none; }
+  .hero h1 { font-size: clamp(21px, 6.4vw, 28px); margin: 0; }
+  .hero .composer {
+    display: block;
+    padding-right: 100px;
+    margin-bottom: 3px;
+    font: 500 13px/28px var(--sans);
+    letter-spacing: normal;
+    color: var(--accent);
+  }
+  .hero .next-btn { position: absolute; top: 0; right: 0; margin: 0; height: 28px; padding: 0 10px; font-size: 12px; }
   .next-btn .lbl-long { display: none; }
   .next-btn .lbl-short { display: inline; }
-  .hero p.sub { font-size: 14px; line-height: 20px; }
+  .sub { margin-bottom: 10px; font-size: 14px; line-height: 20px; }
 
-  .stage-card { gap: 4px; }
+  .stage-card { gap: 5px; }
+  /* Let the supporting instruments use the space left on the melody line. */
+  .stage-role { display: block; text-wrap: pretty; font-size: 13px; line-height: 1.3; }
+  .role-group + .role-group { margin-left: 8px; }
+  .stage-role b { gap: 5px; margin-right: 0; }
   .cast-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .story-card, .section-card { padding: 20px 0 24px; }
 
   /* Frame and band, compact. The note is off by default here
      (the Notes toggle turns it on). */
-  .player-card { padding: 4px; border-radius: 10px; }
+  .player-card { padding: 4px; border-radius: 10px; margin-bottom: 6px; }
   .frame-strip { display: none; }
 
-  /* "Tap to unmute" rides on the band's top-right corner, over the cue pill */
-  .overlay { position: relative; }
-  .overlay .unmute-btn { position: absolute; top: 5px; right: 8px; z-index: 2; height: 20px; padding: 0 8px; gap: 6px; font-size: 11px; border-radius: 4px; }
+  /* Keep the sound prompt clear of the title, even with captions switched off. */
+  .overlay { display: flex; flex-direction: column; margin-top: 4px; gap: 4px; }
+  .overlay .unmute-btn { order: -1; align-self: flex-end; height: 24px; padding: 0 8px; gap: 6px; font-size: 11px; border-radius: 4px; }
   .overlay .unmute-btn .icon { width: 14px; height: 14px; }
-  .overlay .unmute-btn.hint { padding: 0 8px; background: var(--band); }
-  .hide-overlay .overlay { display: flex !important; justify-content: flex-end; }
+  .hide-overlay .overlay { display: flex !important; }
   .hide-overlay .overlay-inner { display: none; }
-  .hide-overlay .overlay .unmute-btn { position: static; }
-  .overlay { margin-top: 4px; }
-  .overlay-inner { padding: 6px 8px 8px; border-radius: 6px; }
-  .ov-top { margin-bottom: 2px; font-size: 11px; }
-  .ov-pill { height: 18px; padding: 0 6px; }
-  .ov-chapter { font-size: 12px; }
-  .ov-chapter .mark { min-width: 16px; height: 16px; }
-  .ov-story { margin: 2px 0 4px; font-size: 12px; line-height: 16px; }
+  .overlay-inner {
+    --mark-size: 15px;
+    --mark-gap: 5px;
+    column-gap: 6px;
+    padding: 14px 13px 12px;
+  }
+  .overlay-inner::before { inset: 4px; }
+  .overlay-inner::after { width: 46px; height: 11px; }
+  .ov-pill { gap: 4px; height: 18px; padding: 0 5px; font-size: 11px; }
+  .ov-tag { letter-spacing: normal; }
+  .ov-counter { padding-left: 4px; }
+  .ov-chapter { font-size: 14px; line-height: 17px; }
+  .ov-chapter .mark { font-size: 12px; }
+  .ov-story { margin: 2px 0 7px; padding-bottom: 7px; font-size: 13px; line-height: 17px; }
   .ov-note { margin-top: 2px; font-size: 12px; line-height: 16px; }
-  .ov-caption { font-size: 13px; line-height: 18px; }
+  .ov-caption { font-size: 14px; line-height: 18px; }
 
   .tl-chapter { padding: 0 4px; }
   .tl-chapter .tl-title { display: none; }
   .tl-chapter.active .tl-title { display: inline; }
+}
+
+/* Keep room for the map and names under the fixed-height caption band. */
+@media (max-width: 400px) {
+  .overlay-inner { padding: 12px 12px 11px; }
+  .ov-chapter { font-size: 13px; letter-spacing: -0.015em; }
+  .ov-story { margin: 2px 0 4px; padding-bottom: 4px; font-size: 12px; line-height: 15px; }
+  .ov-caption { font-size: 13.5px; line-height: 16px; }
+  .ov-note { line-height: 15px; }
+  .ov-pill { height: 17px; }
+  .stage-role { font-size: 12px; line-height: 16px; }
+}
+
+@media (max-width: 640px) and (max-height: 700px) and (orientation: portrait) {
+  .seat-map { max-width: max(290px, 44svh); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -20,7 +20,7 @@
   <title>Scheherazade — Annotated Listening</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
   <link rel="stylesheet" href="../player/styles.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
     <header class="hero">
       <div class="hero-text">
         <div class="eyebrow">Annotated listening · A listening guide</div>
-        <h1 id="piece-heading">Rimsky-Korsakov — <cite>Scheherazade</cite>, Movement I</h1>
+        <h1 id="piece-heading"><span class="composer">Rimsky-Korsakov<span class="separator"> — </span></span><cite>Scheherazade</cite>, <span class="movement-label">Movement I</span></h1>
         <p class="sub" id="piece-sub">“The Sea and Sinbad’s Ship.” A listener’s guide, timed to the music.</p>
       </div>
       <button class="btn next-btn" type="button" data-next-piece aria-label="Which piece next?"><span class="lbl-long">Which piece next?</span><span class="lbl-short">Next piece?</span></button>
@@ -55,14 +55,14 @@
 
           <div class="overlay show-notes" id="overlay" aria-live="polite">
             <div class="overlay-inner" id="ov-inner">
-              <div class="ov-top">
-                <span class="ov-chapter" id="ov-chapter"></span>
-                <span class="ov-pill"><span class="ov-tag" id="ov-tag">Theme</span><span class="ov-counter" id="ov-counter"></span></span>
-              </div>
+              <span class="ov-chapter" id="ov-chapter"></span>
               <p class="ov-story" id="ov-story"></p>
-              <p class="ov-caption" id="ov-caption"></p>
-              <p class="ov-note" id="ov-note"></p>
-              <p class="ov-score score-only" id="ov-score"></p>
+              <div class="ov-body">
+                <p class="ov-caption" id="ov-caption"></p>
+                <p class="ov-note" id="ov-note"></p>
+                <p class="ov-score score-only" id="ov-score"></p>
+              </div>
+              <span class="ov-pill"><span class="ov-tag" id="ov-tag">Theme</span><span class="ov-counter" id="ov-counter"></span></span>
             </div>
           </div>
         </div>
@@ -71,7 +71,6 @@
           <div class="seat-map-wrap">
             <svg id="seat-map" class="seat-map" viewBox="0 28 360 190" role="img" aria-label="Orchestra seating map">
             <defs>
-              <linearGradient id="seat-lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c868"/><stop offset="1" stop-color="#e2a12f"/></linearGradient>
               <radialGradient id="stage-floor" cx="50%" cy="100%" r="85%"><stop offset="0" stop-color="#9cc3ff" stop-opacity="0.06"/><stop offset="1" stop-color="#9cc3ff" stop-opacity="0"/></radialGradient>
             </defs>
             <path class="stage-floor" d="M 4 204 A 176 176 0 0 1 356 204 Z"/>

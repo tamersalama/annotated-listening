@@ -346,10 +346,14 @@
     const insts = (cue && cue.instruments) || [];
     const leads = insts.filter((i) => i.role === "melody").map((i) => i.name);
     const others = insts.filter((i) => i.role !== "melody").map((i) => i.name);
+    const group = (label, names, melody) => {
+      const instruments = names.map((name) => `<span class="role-name">${esc(name)}</span>`);
+      return `<span class="role-group"><b${melody ? ' class="melody"' : ""}>${label}</b> ${instruments.join(' <span class="role-plus">+</span> ')}</span>`;
+    };
     const parts = [];
-    if (leads.length) parts.push("<b>Melody:</b> " + esc(leads.join(" + ")));
-    if (others.length) parts.push("<b>With:</b> " + esc(others.join(" + ")));
-    return parts.join(" · ");
+    if (leads.length) parts.push(group("Melody", leads, true));
+    if (others.length) parts.push(group(leads.length ? "With" : "Playing", others, false));
+    return parts.join(" ");
   }
 
   function renderStageNow(cue) {
@@ -845,15 +849,18 @@
   els.notesBtn.setAttribute("aria-pressed", String(state.notesOn));
   els.overlay.classList.toggle("show-notes", state.notesOn);
 
-  // "Tap to unmute" sits in the frame strip on wider screens; on phones the strip
-  // is hidden and the button rides on the top-right of the caption band instead.
-  function placeUnmute() {
+  // On phones, keep the listening view together and put the full movement
+  // description by the timeline. Move the existing nodes on breakpoint changes.
+  function placePlayerDetails() {
     const host = PHONE.matches ? els.overlay : $("frame-strip");
     if (host && els.unmuteBtn.parentNode !== host) host.appendChild(els.unmuteBtn);
+    const sub = $("piece-sub");
+    if (PHONE.matches) els.timelineChapters.before(sub);
+    else $("piece-heading").after(sub);
   }
-  placeUnmute();
-  if (PHONE.addEventListener) PHONE.addEventListener("change", placeUnmute);
-  else if (PHONE.addListener) PHONE.addListener(placeUnmute);
+  placePlayerDetails();
+  if (PHONE.addEventListener) PHONE.addEventListener("change", placePlayerDetails);
+  else if (PHONE.addListener) PHONE.addListener(placePlayerDetails);
 
   els.notesBtn.addEventListener("click", function () {
     state.notesOn = !state.notesOn;

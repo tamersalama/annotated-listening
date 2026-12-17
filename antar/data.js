@@ -1167,7 +1167,7 @@ window.PIECE = {
       },
       "page": {
         "label": "Movement IV",
-        "heading": "Rimsky-Korsakov — <cite>Antar</cite>, Movement IV",
+        "heading": "<span class=\"composer\">Rimsky-Korsakov<span class=\"separator\"> — </span></span><cite>Antar</cite>, <span class=\"movement-label\">Movement IV</span>",
         "sub": "“The Joy of Love.” A listener’s guide, timed to the music.",
         "frameTitle": "Rimsky-Korsakov — Antar, Movement IV · Rotterdam Philharmonic · David Zinman",
         "iframeTitle": "Rimsky-Korsakov — Antar, Movement IV (Rotterdam Philharmonic / David Zinman)",

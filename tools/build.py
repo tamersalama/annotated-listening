@@ -258,8 +258,9 @@ def compile_movement(work, mvt, errors):
         "story": {"intro": story.get("intro"), "chapters": chapters},
         "page": {
             "label": label,
-            "heading": f"{html.escape(work['composerShort'])} — <cite>{html.escape(work['shortTitle'])}</cite>"
-                       + (f", {html.escape(label)}" if label else ""),
+            "heading": (f'<span class="composer">{html.escape(work["composerShort"])}'
+                        f'<span class="separator"> — </span></span><cite>{html.escape(work["shortTitle"])}</cite>'
+                        + (f', <span class="movement-label">{html.escape(label)}</span>' if label else "")),
             "sub": f"“{mvt['title']}.” A listener’s guide, timed to the music.",
             "frameTitle": name + (f" · {perf}" if perf else ""),
             "iframeTitle": name + (f" ({perf.replace(' · ', ' / ')})" if perf else ""),

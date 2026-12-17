@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 14" fill="#301539">
+  <path d="M30 1 33 7 30 13 27 7Z"/>
+  <g id="scroll">
+    <path d="M0 5.5C12 5.5 13 12 21 12S27 3 22 3C18 3 18 8 21 8" fill="none" stroke="#301539"/>
+    <path d="M3 7C10 7 12 10 16 12 9 12 10 8 3 7M10 3Q16 2 18 8Z"/>
+    <circle cx="21" cy="8" r="1.35"/>
+  </g>
+  <use href="#scroll" transform="translate(60) scale(-1 1)"/>
+</svg>
