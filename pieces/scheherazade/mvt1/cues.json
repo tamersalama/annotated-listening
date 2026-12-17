@@ -193,7 +193,6 @@
           "role": "colour",
           "prominence": 1,
           "seats": [
-            "violins2",
             "violas",
             "cellos",
             "basses"
@@ -246,6 +245,14 @@
           "seats": [
             "horns"
           ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ],
       "replay": {
@@ -289,6 +296,14 @@
             "oboes",
             "clarinets",
             "bassoons"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
           ]
         }
       ],
@@ -366,8 +381,31 @@
           "seats": [
             "flutes",
             "oboes",
-            "clarinets",
-            "bassoons"
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Trombones",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "trombones"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "timpani"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
           ]
         }
       ],
@@ -471,6 +509,22 @@
             "cellos",
             "basses"
           ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Trombones",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "trombones"
+          ]
         }
       ]
     },
@@ -505,6 +559,14 @@
           "seats": [
             "cellos"
           ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -536,6 +598,16 @@
           "prominence": 2,
           "seats": [
             "cellos"
+          ]
+        },
+        {
+          "name": "Woodwinds",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "oboes",
+            "clarinets",
+            "bassoons"
           ]
         }
       ],
@@ -584,11 +656,19 @@
           ]
         },
         {
-          "name": "Basses",
-          "role": "bass",
+          "name": "Flutes",
+          "role": "accompaniment",
           "prominence": 1,
           "seats": [
-            "basses"
+            "flutes"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
           ]
         }
       ],
@@ -633,6 +713,14 @@
             "violins2",
             "violas",
             "basses"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
           ]
         }
       ]
@@ -688,6 +776,14 @@
           "seats": [
             "bassoons"
           ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "timpani"
+          ]
         }
       ],
       "note": ""
@@ -736,6 +832,30 @@
             "cellos",
             "basses"
           ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Trombones",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "trombones"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "timpani"
+          ]
         }
       ],
       "note": ""
@@ -752,7 +872,19 @@
           "role": "melody",
           "prominence": 3,
           "seats": [
-            "all"
+            "flutes",
+            "oboes",
+            "clarinets",
+            "bassoons",
+            "horns",
+            "trumpets",
+            "trombones",
+            "timpani",
+            "violins1",
+            "violins2",
+            "violas",
+            "cellos",
+            "basses"
           ]
         }
       ],
@@ -771,7 +903,19 @@
           "role": "melody",
           "prominence": 3,
           "seats": [
-            "all"
+            "flutes",
+            "oboes",
+            "clarinets",
+            "bassoons",
+            "horns",
+            "trumpets",
+            "trombones",
+            "timpani",
+            "violins1",
+            "violins2",
+            "violas",
+            "cellos",
+            "basses"
           ]
         }
       ],
@@ -788,7 +932,19 @@
           "role": "melody",
           "prominence": 3,
           "seats": [
-            "all"
+            "flutes",
+            "oboes",
+            "clarinets",
+            "bassoons",
+            "horns",
+            "trumpets",
+            "trombones",
+            "timpani",
+            "violins1",
+            "violins2",
+            "violas",
+            "cellos",
+            "basses"
           ]
         }
       ],
@@ -832,6 +988,14 @@
           "seats": [
             "flutes"
           ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ],
       "note": ""
@@ -868,6 +1032,30 @@
             "violins1",
             "violins2"
           ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -903,12 +1091,28 @@
           ]
         },
         {
-          "name": "Violins",
+          "name": "Second violins",
           "role": "colour",
           "prominence": 1,
           "seats": [
-            "violins1",
             "violins2"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
           ]
         }
       ]
@@ -951,6 +1155,14 @@
           "seats": [
             "cellos",
             "basses"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
           ]
         }
       ],
@@ -1002,6 +1214,22 @@
           "seats": [
             "bassoons"
           ]
+        },
+        {
+          "name": "Trombones",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "trombones"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "timpani"
+          ]
         }
       ]
     },
@@ -1043,6 +1271,30 @@
             "horns",
             "trumpets"
           ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Trombones",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "trombones"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "timpani"
+          ]
         }
       ],
       "note": ""
@@ -1058,7 +1310,19 @@
           "role": "melody",
           "prominence": 3,
           "seats": [
-            "all"
+            "flutes",
+            "oboes",
+            "clarinets",
+            "bassoons",
+            "horns",
+            "trumpets",
+            "trombones",
+            "timpani",
+            "violins1",
+            "violins2",
+            "violas",
+            "cellos",
+            "basses"
           ]
         }
       ],
@@ -1095,11 +1359,10 @@
           ]
         },
         {
-          "name": "Eight solo violins",
+          "name": "Solo second violins",
           "role": "colour",
           "prominence": 1,
           "seats": [
-            "violins1",
             "violins2"
           ]
         },
@@ -1109,6 +1372,23 @@
           "prominence": 1,
           "seats": [
             "timpani"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
           ]
         }
       ],
@@ -1153,6 +1433,14 @@
             "violins1",
             "violins2"
           ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ],
       "note": ""
@@ -1195,6 +1483,46 @@
           "seats": [
             "basses"
           ]
+        },
+        {
+          "name": "Flutes",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "flutes"
+          ]
+        },
+        {
+          "name": "Oboes",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
+          ]
+        },
+        {
+          "name": "Cellos",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "cellos"
+          ]
         }
       ],
       "note": ""
@@ -1235,6 +1563,14 @@
             "violas",
             "cellos",
             "basses"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "timpani"
           ]
         }
       ],

@@ -70,8 +70,21 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
    page between two marks for these, including short answers between pauses: cue-writers
    may only start a cue on an event at a mark.
 
-8. **Check.** `python3 tools/build.py <slug>` validates the score map even before cues exist
-   (marks in order, each mark's page agrees with the page turns).
+8. **Log who plays on every page (`parts`).** Render the movement's pages at 100 dpi or more
+   (`pdftoppm -r 100`) and go down every staff of every page. For each page write which
+   seats have notes (not rests), and where that changes on the page:
+   `"154": [[0, "flutes oboes violins1"], [0.5, "flutes oboes horns violins1"]]` means the
+   first set from the top of page 154 and the second from halfway through its bars. Use the
+   seat names from `AGENTS.md` (doublings share a seat). A section holding one long note
+   still counts; a single short stroke at a page's edge may be left out. Every page in
+   `pageTurns` needs an entry. `build.py` uses this to check every cue's lit seats, so it
+   must be complete and honest: this is the one place the score's scoring is recorded.
+   The build spreads time evenly down a page, which is wrong around a cadenza, fermata or
+   big ritardando. Give the marks there a `"pos"` (0–1, where the mark sits on its page,
+   e.g. `0.75` for the last quarter); each one pins that point of the page to its time.
+
+9. **Check.** `python3 tools/build.py <slug>` validates the score map even before cues exist
+   (marks in order, each mark's page agrees with the page turns, `parts` covers every page).
 
 ## Output
 
@@ -86,9 +99,11 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
     "method": "Page turns from the score video; marks by bar position, then checked by ear (tools/listen.py). Snapped: <marks>. Estimates only (±2 s): <marks>."
   },
   "pageTurns": { "<page>": 0.0, "end": 0.0 },
+  "parts": { "<page>": [[0, "<seats playing from the top of the page>"], [0.5, "<from halfway>"]] },
   "marks": {
     "start": { "t": 0.0, "page": 0, "tempo": "", "metre": "", "key": "", "texture": "" },
     "A":     { "t": 0.0, "page": 0, "texture": "" },
+    "Recit": { "t": 0.0, "page": 0, "pos": 0.75, "texture": "" },
     "end":   { "t": 0.0, "page": 0 }
   }
 }

@@ -30,7 +30,7 @@
       "toOffset": 25,
       "kind": "theme",
       "interpretation": true,
-      "caption": "A warm, swaying melody in the violins, all on one string for a richer sound. MusicWeb hears the young Prince.",
+      "caption": "A warm, swaying melody in the violins, all on one string for a richer sound. Perhaps the young Prince.",
       "note": "‘Sul D’ in the score: played on the D string only.",
       "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
       "instruments": [
@@ -92,6 +92,14 @@
             "violas",
             "cellos"
           ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -100,7 +108,7 @@
       "to": "A",
       "kind": "theme",
       "interpretation": true,
-      "caption": "A solo clarinet answers with a long run, rippling up and down — the Princess, in MusicWeb’s reading.",
+      "caption": "A solo clarinet answers with a long run, rippling up and down — perhaps the Princess.",
       "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
       "instruments": [
         {
@@ -126,6 +134,23 @@
           "seats": [
             "cellos",
             "basses"
+          ]
+        },
+        {
+          "name": "Violins",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
           ]
         }
       ],
@@ -167,6 +192,38 @@
             "violins2",
             "violas"
           ]
+        },
+        {
+          "name": "Clarinets",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -199,6 +256,14 @@
             "violas",
             "cellos",
             "basses"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "horns"
           ]
         }
       ]
@@ -234,6 +299,23 @@
             "violas",
             "cellos"
           ]
+        },
+        {
+          "name": "Violins",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -268,6 +350,24 @@
           "seats": [
             "cellos",
             "basses"
+          ]
+        },
+        {
+          "name": "Woodwinds",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "oboes",
+            "clarinets",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
           ]
         }
       ]
@@ -306,6 +406,23 @@
             "clarinets",
             "bassoons"
           ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
+          ]
         }
       ]
     },
@@ -341,6 +458,23 @@
             "violins2",
             "violas"
           ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "cellos",
+            "basses"
+          ]
         }
       ]
     },
@@ -373,6 +507,23 @@
           "seats": [
             "violas",
             "cellos"
+          ]
+        },
+        {
+          "name": "Violins",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
           ]
         }
       ],
@@ -414,6 +565,24 @@
             "violas",
             "cellos"
           ]
+        },
+        {
+          "name": "Woodwinds",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "oboes",
+            "clarinets",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -423,7 +592,7 @@
       "toOffset": 20,
       "kind": "story",
       "interpretation": true,
-      "caption": "Muted violins take the dance over harp chords. MusicWeb imagines the Princess carried along on a palanquin.",
+      "caption": "Muted violins take the dance over harp chords — as if the Princess were carried along in a palanquin.",
       "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
       "instruments": [
         {
@@ -459,6 +628,39 @@
           "seats": [
             "percussion"
           ]
+        },
+        {
+          "name": "Oboes",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
+          ]
         }
       ]
     },
@@ -468,7 +670,7 @@
       "to": "G",
       "kind": "context",
       "caption": "This middle dance is said to be based on a theme from Tamara.",
-      "note": "Runyan hears it differently: a ‘spritely inversion’ — the love theme turned upside down.",
+      "note": "Another reading: the love theme turned upside down.",
       "source": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)",
       "instruments": [
         {
@@ -506,6 +708,22 @@
             "violins2",
             "violas",
             "cellos"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
           ]
         }
       ]
@@ -548,6 +766,42 @@
           "prominence": 2,
           "seats": [
             "percussion"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Trombones",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "trombones"
+          ]
+        },
+        {
+          "name": "Strings",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violins1",
+            "violins2",
+            "violas",
+            "cellos",
+            "basses"
           ]
         }
       ]
@@ -596,6 +850,30 @@
             "timpani",
             "percussion"
           ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -632,6 +910,14 @@
             "violas",
             "cellos"
           ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -666,6 +952,23 @@
             "violins1",
             "violins2"
           ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violas"
+          ]
         }
       ]
     },
@@ -673,7 +976,7 @@
       "from": "K.ob",
       "to": "K.vln",
       "kind": "instrument",
-      "caption": "A solo oboe plays freely, ‘a piacere’ — as Runyan puts it, the oboe ‘takes a crack at being the narrator’.",
+      "caption": "A solo oboe plays freely, ‘a piacere’ — as if the oboe wanted a turn at telling the story.",
       "source": "https://www.runyanprogramnotes.com/program_note/scheherazade-op-35/",
       "instruments": [
         {
@@ -691,6 +994,24 @@
           "seats": [
             "horns",
             "violas"
+          ]
+        },
+        {
+          "name": "Violins",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "cellos",
+            "basses"
           ]
         }
       ]
@@ -778,7 +1099,21 @@
           "role": "colour",
           "prominence": 2,
           "seats": [
-            "all"
+            "flutes",
+            "oboes",
+            "clarinets",
+            "bassoons",
+            "horns",
+            "trumpets",
+            "trombones",
+            "timpani",
+            "percussion",
+            "harp",
+            "violins1",
+            "violins2",
+            "violas",
+            "cellos",
+            "basses"
           ]
         }
       ]
@@ -814,6 +1149,38 @@
             "violins1",
             "violas",
             "cellos"
+          ]
+        },
+        {
+          "name": "Oboes",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Second violins",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "violins2"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
           ]
         }
       ]
@@ -895,6 +1262,30 @@
             "violas",
             "cellos"
           ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "timpani"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -936,6 +1327,22 @@
           "seats": [
             "harp"
           ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "timpani"
+          ]
         }
       ]
     },
@@ -971,6 +1378,30 @@
             "violas",
             "cellos"
           ]
+        },
+        {
+          "name": "Oboes",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "basses"
+          ]
         }
       ]
     },
@@ -979,7 +1410,7 @@
       "to": "end",
       "kind": "form",
       "caption": "…and a quick, playful coda: woodwinds flick over soft triangle, tambourine, snare and cymbals.",
-      "note": "MusicWeb: ‘woodwind swirl over string pizzicati and scintillating percussion’.",
+      "note": "Woodwinds swirl over plucked strings and glittering percussion.",
       "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
       "instruments": [
         {
@@ -1010,6 +1441,30 @@
             "violas",
             "cellos",
             "basses"
+          ]
+        },
+        {
+          "name": "Oboes",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "prominence": 1,
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "prominence": 1,
+          "seats": [
+            "timpani"
           ]
         }
       ]

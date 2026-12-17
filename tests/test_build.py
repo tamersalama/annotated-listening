@@ -113,6 +113,67 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(c[1]["source"], "https://ok.example")
         self.assertNotIn("source", c[0])
 
+    def score_with_parts(self, parts):
+        score = copy.deepcopy(SCORE)
+        score["parts"] = parts
+        return score
+
+    def test_seat_check_missing_section(self):
+        score = self.score_with_parts({"1": [[0, "flutes oboes"]], "2": [[0, "flutes"]]})
+        self.write(WORK, score, CUES)
+        with self.assertRaises(SystemExit) as cm:
+            build.build("mini", check=False)
+        self.assertIn("c01: score has oboes (100%) playing but not lit", str(cm.exception))
+        cues = copy.deepcopy(CUES)
+        for c in cues["cues"][:2]:
+            c["unlit"] = ["oboes"]
+        self.write(WORK, score, cues)
+        build.build("mini", check=False)  # 'unlit' accepts it
+
+    def test_seat_check_silent_section(self):
+        score = self.score_with_parts({"1": [[0, "flutes"]], "2": [[0, "oboes"]]})
+        self.write(WORK, score, CUES)
+        with self.assertRaises(SystemExit) as cm:
+            build.build("mini", check=False)
+        self.assertIn("c03: flutes lit but (almost) silent in the score", str(cm.exception))
+
+    def test_seat_check_all_with_resting(self):
+        score = self.score_with_parts({"1": [[0, "flutes"]], "2": [[0, "flutes"]]})
+        cues = copy.deepcopy(CUES)
+        cues["cues"][0]["instruments"] = [{"name": "Tutti", "role": "melody", "prominence": 3, "seats": ["all"]}]
+        self.write(WORK, score, cues)
+        with self.assertRaises(SystemExit) as cm:
+            build.build("mini", check=False)
+        self.assertIn("c01: seat 'all' but the score has oboes", str(cm.exception))
+
+    def test_seat_check_page_split(self):
+        # flutes stop halfway down page 1 (t=10): cue A->B must not light them
+        score = self.score_with_parts({"1": [[0, "flutes"], [0.5, "oboes"]], "2": [[0, "flutes"]]})
+        cues = copy.deepcopy(CUES)
+        cues["cues"][1]["instruments"] = [{"name": "Oboes", "role": "melody", "prominence": 3, "seats": ["oboes"]}]
+        self.write(WORK, score, cues)
+        build.build("mini", check=False)
+
+    def test_seat_check_mark_pos_anchors_time(self):
+        # flutes play the first 80% of page 1 but take only 10 s (A sits at 0.8 of the page);
+        # spread evenly, the flutes would run to t=16 and cue A->B would miss them
+        score = self.score_with_parts({"1": [[0, "flutes"], [0.8, "oboes"]], "2": [[0, "oboes"]]})
+        cues = copy.deepcopy(CUES)
+        for c in cues["cues"][1:]:
+            c["instruments"] = [{"name": "Oboes", "role": "melody", "prominence": 3, "seats": ["oboes"]}]
+        self.write(WORK, score, cues)
+        with self.assertRaises(SystemExit) as cm:
+            build.build("mini", check=False)
+        self.assertIn("c02: score has flutes (60%) playing but not lit", str(cm.exception))
+        score["marks"]["A"]["pos"] = 0.8
+        self.write(WORK, score, cues)
+        build.build("mini", check=False)
+        score["marks"]["A"]["pos"] = 1.5
+        self.write(WORK, score, cues)
+        with self.assertRaises(SystemExit) as cm:
+            build.build("mini", check=False)
+        self.assertIn("mark A: pos must be 0-1", str(cm.exception))
+
     def test_chapter_gap(self):
         cues = copy.deepcopy(CUES)
         cues["story"]["chapters"][0]["to"] = "A"

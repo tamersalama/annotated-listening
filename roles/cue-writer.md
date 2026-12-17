@@ -65,9 +65,22 @@ A connection can carry from one cue to the next: a passage that sounds like Bach
    - `note`: optional, one sentence of detail (a score marking, why it sounds that way).
    - `source`: required on `context` cues, optional elsewhere: the `url` of the entry in
      `work.json` `sources` that supports the cue. The page links to it.
+   - Never name a source in `caption` or `note` ("MusicWeb hears…", "as Runyan puts it"),
+     and don't quote a source's words: it breaks the listening. Say it in your own words and
+     put the url in `source`. A reading stays a reading: "perhaps", "as if", "may".
    - Explain a technical term the first time it appears ("double stopping: two notes at
      once"; "pizzicato: plucked").
-   - `instruments`: who is playing, from the mark's `texture` and the score. Each entry is
+   - `instruments`: who is playing for the whole cue. Start from the score map's `parts`
+     for the pages the cue spans, and look at the pages themselves for who leads: every
+     section with notes gets a seat, accompaniment and held chords included (prominence 1).
+     If the texture changes a lot inside the cue (a soft start that ends in a tutti), split
+     it at a mark. Use `all` only when every section plays. `build.py` checks each cue
+     against `parts` and fails if a section plays for half the cue or more but isn't lit,
+     if a lit section plays under 5% of the cue (cues of 6 s or more), or if `all` covers
+     resting sections. If a cadenza or fermata skews the timing inside a page, give the
+     nearby mark a `pos` in the score map (see `score-mapper.md` step 8). If the check is
+     still wrong for a reason you can name, list those
+     seats in `"unlit": [...]`; don't use it to skip work. Each entry is
      `{ "name", "role", "prominence", "seats" }`: `role` is `melody`, `accompaniment`, `bass`,
      `colour` or `accent`; `prominence` is 1–3; `seats` from the fixed list in `AGENTS.md`.
      Put the melody first. Don't name a section the score says is resting. `context` cues

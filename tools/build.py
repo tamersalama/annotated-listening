@@ -46,6 +46,86 @@ def mmss(sec):
     return f"{sec // 60}:{sec % 60:02d}"
 
 
+SEAT_ORDER = ["flutes", "oboes", "clarinets", "bassoons", "horns", "trumpets", "trombones",
+              "timpani", "percussion", "harp", "violins1", "violins2", "violas", "cellos", "basses"]
+PLAYING = 0.5    # a section playing for this share of a cue must be lit
+SILENT_MIN = 6.0  # a lit section playing under 5% of a cue this long is an error
+SILENT_SHARE = 0.05
+
+
+def parts_timeline(score, err):
+    """score-map "parts" -> [(t0, t1, seats)] in movement seconds.
+
+    parts: {"<page>": [[fraction, "seat seat ..."], ...]}: from that point down the
+    page (0 = top, 0.5 = halfway through the page's bars) those sections have notes.
+    Score position maps to time through anchors: every page turn, plus every mark that
+    says where it sits on its page ("pos", 0-1). Between anchors time is spread evenly,
+    so give "pos" to marks after a cadenza, fermata or big ritardando."""
+    turns = sorted((v, k) for k, v in score.get("pageTurns", {}).items() if k != "end")
+    end = score.get("pageTurns", {}).get("end")
+    anchors = [(int(k), t) for t, k in turns]
+    anchors.append((int(turns[-1][1]) + 1, end))
+    for name, m in score["marks"].items():
+        if "pos" in m:
+            if not 0 <= m["pos"] < 1:
+                err(f"mark {name}: pos must be 0-1")
+            anchors.append((m["page"] + m["pos"], m["t"]))
+    anchors.sort()
+    for (p0, t0), (p1, t1) in zip(anchors, anchors[1:]):
+        if t1 < t0:
+            err(f"parts: mark positions out of order near page {p0:g} ({t0}s > {t1}s)")
+
+    def time_at(pos):
+        for (p0, t0), (p1, t1) in zip(anchors, anchors[1:]):
+            if p0 <= pos <= p1:
+                return t0 if p1 == p0 else t0 + (pos - p0) / (p1 - p0) * (t1 - t0)
+        return end
+
+    parts = score["parts"]
+    out = []
+    for _, page in turns:
+        segs = parts.get(page)
+        if segs is None:
+            err(f"parts: no entry for page {page}")
+            continue
+        for j, (frac, seats) in enumerate(segs):
+            names = set(seats.split())
+            for s in names - SEATS:
+                err(f"parts: page {page}: unknown seat {s!r}")
+            nxt = segs[j + 1][0] if j + 1 < len(segs) else 1.0
+            if not 0 <= frac < nxt <= 1:
+                err(f"parts: page {page}: fractions must rise from 0 to below 1")
+            out.append((time_at(int(page) + frac), time_at(int(page) + nxt), names))
+    return out
+
+
+def check_seats(timeline, cid, c, start, end, err):
+    """Compare a cue's lit seats with what the score says is playing."""
+    if end <= start:
+        return
+    share = dict.fromkeys(SEAT_ORDER, 0.0)
+    for t0, t1, seats in timeline:
+        overlap = min(end, t1) - max(start, t0)
+        if overlap > 0:
+            for s in seats & SEATS:
+                share[s] += overlap / (end - start)
+    lit = {s for ins in c.get("instruments", []) for s in ins.get("seats", [])}
+    unlit_ok = set(c.get("unlit", []))
+    if "all" in lit:
+        resting = [s for s in SEAT_ORDER if share[s] < 0.2]
+        if resting:
+            err(f"{cid}: seat 'all' but the score has {', '.join(resting)} resting; list the seats that play")
+        return
+    missing = [s for s in SEAT_ORDER if s not in lit and s not in unlit_ok and share[s] >= PLAYING]
+    if missing:
+        err(f"{cid}: score has {', '.join(f'{s} ({share[s]:.0%})' for s in missing)} playing but not lit; "
+            f"add them (prominence 1 if they accompany) or list them in 'unlit'")
+    if end - start >= SILENT_MIN:
+        silent = [s for s in SEAT_ORDER if s in lit and share[s] < SILENT_SHARE]
+        if silent:
+            err(f"{cid}: {', '.join(silent)} lit but (almost) silent in the score for this cue")
+
+
 def compile_movement(work, mvt, errors):
     folder = PIECES / work["slug"] / mvt["dir"]
     where = f"{work['slug']}/{mvt['dir']}"
@@ -83,6 +163,11 @@ def compile_movement(work, mvt, errors):
     src = load(folder / "cues.json")
 
     source_urls = {s["url"] for s in work.get("sources", [])}
+    if "parts" in score:
+        timeline = parts_timeline(score, err)
+    else:
+        timeline = None
+        print(f"  warning: {where}: score map has no 'parts'; seat check skipped")
 
     # --- cues ---
     cues = []
@@ -116,6 +201,11 @@ def compile_movement(work, mvt, errors):
                 for seats, from_t, from_mark in tacet:
                     if s in seats and start >= from_t:
                         err(f"{cid}: {s} named after they go tacet at {from_mark}")
+        for s in c.get("unlit", []):
+            if s not in SEATS:
+                err(f"{cid}: unlit: unknown seat {s!r}")
+        if timeline is not None:
+            check_seats(timeline, cid, c, start, end, err)
         cues.append({
             "id": cid,
             "start": start,
