@@ -220,7 +220,7 @@ window.PIECE = {
             "page": 4
           },
           "kind": "tip",
-          "caption": "Hear how she lingers: a cadenza, almost alone, before the strings hold a soft chord. Listen for this violin voice again — it frames the stories.",
+          "caption": "Hear how she lingers: a cadenza for the violin entirely alone, rising high before the voyage begins. Listen for this violin voice again — it frames the stories.",
           "note": "A cadenza is a solo passage that stretches time and shows off the player.",
           "replay": null,
           "interpretation": false,
@@ -231,24 +231,6 @@ window.PIECE = {
               "prominence": 3,
               "seats": [
                 "violins1"
-              ]
-            },
-            {
-              "name": "Harp",
-              "role": "colour",
-              "prominence": 1,
-              "seats": [
-                "harp"
-              ]
-            },
-            {
-              "name": "Strings",
-              "role": "colour",
-              "prominence": 1,
-              "seats": [
-                "violas",
-                "cellos",
-                "basses"
               ]
             }
           ]

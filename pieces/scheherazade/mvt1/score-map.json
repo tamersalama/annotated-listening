@@ -55,7 +55,7 @@
   },
   "parts": {
     "3": [[0, "clarinets bassoons horns trumpets trombones violins1 violins2 violas cellos basses"], [0.71, "clarinets bassoons violas cellos basses"], [0.85, "flutes clarinets"]],
-    "4": [[0, "flutes oboes clarinets bassoons horns"], [0.27, "harp violins1"]],
+    "4": [[0, "flutes oboes clarinets bassoons horns"], [0.27, "harp violins1"], [0.83, "violins1"]],
     "5": [[0, "flutes oboes clarinets bassoons horns timpani harp violins1 violas cellos basses"], [0.35, "clarinets bassoons violins1 violins2 cellos basses"], [0.9, "clarinets bassoons violins1 violins2 violas cellos basses"]],
     "6": [[0, "flutes oboes clarinets bassoons violins1 violins2 violas cellos basses"], [0.5, "oboes clarinets bassoons violins1 violins2 violas cellos basses"]],
     "7": [[0, "oboes clarinets bassoons violins1 violins2 violas cellos basses"], [0.65, "oboes clarinets bassoons horns violins1 violins2 violas cellos basses"]],
@@ -115,13 +115,15 @@
     "Lento": {
       "t": 44.0,
       "page": 4,
+      "pos": 0.27,
       "tempo": "Lento (Recit.)",
       "texture": "Solo violin, espressivo, free like a recitative, over single harp chords (colla parte)."
     },
     "Cadenza": {
       "t": 75.0,
       "page": 4,
-      "texture": "Unaccompanied violin cadenza, rising to a long high trill; strings hold a pp chord under its close."
+      "pos": 0.83,
+      "texture": "Unaccompanied violin cadenza, rising to a held high note (ten.); harp and the other strings rest under fermatas until the Allegro."
     },
     "Allegro": {
       "t": 88.7,
