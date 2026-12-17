@@ -1,0 +1,306 @@
+{
+  "schema": "antar-score-map/v1",
+  "edition": "Eulenburg (IMSLP #682325), Movement II, printed pp. 46–106 (PDF page = printed − 1)",
+  "video": {
+    "videoId": "MpZ7jLpA5yg",
+    "movementStartSeconds": 593.8,
+    "movementEndSeconds": 1322.0,
+    "method": "Page turns from the score video; marks by bar position, then checked by ear with tools/listen.py. Snapped to an audible event (±0.3 s): start, Andantino, A, B, C, C.tr, D, D.tpt, D.str, E, F, G, G.sch, H, H.t1, I, K, L, M, N, O, P, Q, Q.hn, Q.vln, end. No clear audible boundary, so left at the bar-position estimate (±2 s): P.trem, R, R.anim."
+  },
+  "pageTurns": {
+    "46": 0.0,
+    "47": 16.2,
+    "48": 86.6,
+    "49": 116.9,
+    "50": 132.2,
+    "51": 146.4,
+    "52": 165.3,
+    "53": 173.7,
+    "54": 182.8,
+    "55": 215.2,
+    "56": 234.5,
+    "57": 254.1,
+    "58": 271.4,
+    "59": 284.1,
+    "60": 289.0,
+    "61": 298.6,
+    "62": 324.6,
+    "63": 329.4,
+    "64": 333.1,
+    "65": 343.0,
+    "66": 347.7,
+    "67": 352.7,
+    "68": 357.7,
+    "69": 363.6,
+    "70": 369.2,
+    "71": 374.7,
+    "72": 380.2,
+    "73": 385.8,
+    "74": 391.3,
+    "75": 397.8,
+    "76": 404.2,
+    "77": 410.9,
+    "78": 416.4,
+    "79": 422.0,
+    "80": 428.4,
+    "81": 435.0,
+    "82": 440.5,
+    "83": 446.0,
+    "84": 460.7,
+    "85": 478.5,
+    "86": 497.9,
+    "87": 503.5,
+    "88": 512.4,
+    "89": 519.5,
+    "90": 525.7,
+    "91": 534.6,
+    "92": 544.9,
+    "93": 553.9,
+    "94": 562.7,
+    "95": 570.9,
+    "96": 581.7,
+    "97": 589.0,
+    "98": 596.7,
+    "99": 604.7,
+    "100": 620.6,
+    "101": 635.7,
+    "102": 667.1,
+    "103": 697.5,
+    "104": 708.9,
+    "105": 715.1,
+    "106": 721.1,
+    "end": 728.2
+  },
+  "parts": {
+    "46": [[0, "harp violins1"]],
+    "47": [[0, "harp violins1"], [0.12, "bassoons basses"]],
+    "48": [[0, "flutes oboes bassoons horns harp cellos basses"], [0.5, "flutes oboes clarinets bassoons horns harp cellos"]],
+    "49": [[0, "flutes oboes clarinets bassoons horns harp cellos"]],
+    "50": [[0, "oboes clarinets bassoons horns harp violins1 violins2 violas cellos basses"], [0.05, "clarinets bassoons horns violins1 violins2 violas cellos basses"]],
+    "51": [[0, "flutes clarinets bassoons horns violins1 violins2 violas cellos basses"]],
+    "52": [[0, "flutes oboes clarinets bassoons horns timpani violins1 violins2 violas cellos basses"]],
+    "53": [[0, "flutes oboes clarinets bassoons horns timpani violins1 violins2 violas cellos basses"]],
+    "54": [[0, "oboes clarinets bassoons horns violins2 violas cellos basses"], [0.5, "oboes clarinets bassoons horns harp violins1 violins2 cellos basses"]],
+    "55": [[0, "oboes bassoons horns harp violas cellos basses"], [0.23, "bassoons trombones violas cellos basses"], [0.5, "oboes bassoons horns trombones violins1 violins2 violas cellos basses"], [0.85, "oboes trumpets violins1 violins2 violas cellos basses"]],
+    "56": [[0, "flutes oboes bassoons trombones violins1 violins2 violas cellos basses"], [0.5, "oboes bassoons horns trumpets trombones violins1 violins2 violas cellos basses"]],
+    "57": [[0, "flutes oboes trombones violins1 violins2 violas cellos basses"], [0.1, "clarinets bassoons violins1 violins2"], [0.5, "clarinets bassoons trumpets trombones violins1 violins2"]],
+    "58": [[0, "clarinets bassoons trumpets trombones violins1 violins2"], [0.5, "oboes clarinets bassoons horns trumpets trombones violins1 violins2 violas cellos basses"], [0.9, "oboes clarinets bassoons horns trumpets trombones timpani violins1 violins2 violas cellos basses"]],
+    "59": [[0, "flutes oboes clarinets bassoons horns trumpets cellos basses"], [0.65, "flutes oboes clarinets bassoons horns trumpets trombones violins1 violins2 violas cellos basses"]],
+    "60": [[0, "clarinets violins1 violins2 violas cellos basses"]],
+    "61": [[0, "clarinets violins1 violins2 violas cellos basses"]],
+    "62": [[0, "trumpets violins2"], [0.8, "flutes oboes clarinets bassoons trumpets timpani percussion violins2 violas"]],
+    "63": [[0, "flutes oboes clarinets bassoons timpani percussion violins2 violas"], [0.7, "clarinets violins1 violins2 cellos basses"]],
+    "64": [[0, "flutes oboes clarinets percussion violins1 violins2"], [0.5, "flutes oboes trumpets percussion violins1 violins2 violas"]],
+    "65": [[0, "flutes oboes trumpets violins1 violins2"], [0.7, "clarinets bassoons violins1 violins2"]],
+    "66": [[0, "flutes oboes clarinets bassoons violins1 violins2"], [0.5, "flutes bassoons percussion violins1 violins2"], [0.8, "flutes bassoons percussion violins1 violins2 violas cellos"]],
+    "67": [[0, "flutes clarinets bassoons timpani percussion violins1 violins2 violas cellos"], [0.6, "flutes oboes horns percussion violins1 violins2 violas"]],
+    "68": [[0, "flutes oboes horns violins1 violins2 violas"], [0.36, "horns trumpets violins2 violas cellos basses"], [0.85, "clarinets bassoons horns trumpets violins2 violas cellos basses"]],
+    "69": [[0, "clarinets bassoons horns trumpets violins2 violas cellos basses"], [0.3, "flutes oboes clarinets bassoons horns trumpets violins2 violas cellos basses"], [0.85, "flutes oboes clarinets bassoons horns trumpets timpani violins1 violins2 violas cellos basses"]],
+    "70": [[0, "flutes oboes clarinets bassoons horns trumpets timpani violins1 violins2 violas cellos basses"], [0.45, "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"]],
+    "71": [[0, "oboes clarinets bassoons violins1 violins2 violas cellos"], [0.35, "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"]],
+    "72": [[0, "oboes clarinets bassoons violins1 violins2 violas cellos basses"], [0.55, "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"]],
+    "73": [[0, "flutes oboes clarinets bassoons horns trumpets timpani violins1 violins2 violas cellos basses"]],
+    "74": [[0, "flutes oboes clarinets bassoons horns trumpets timpani violins1 violins2 violas cellos basses"], [0.15, "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"]],
+    "75": [[0, "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"]],
+    "76": [[0, "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"], [0.5, "oboes clarinets bassoons horns trombones violins1 violins2 violas cellos basses"], [0.85, "oboes clarinets bassoons horns trumpets trombones violins1 violins2 violas cellos basses"]],
+    "77": [[0, "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"], [0.5, "oboes clarinets bassoons horns trombones violins1 violins2 violas cellos basses"]],
+    "78": [[0, "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"], [0.6, "flutes oboes clarinets bassoons horns trombones timpani violins1 violins2 violas cellos basses"]],
+    "79": [[0, "flutes oboes clarinets bassoons horns trumpets trombones timpani violins1 violins2 violas cellos basses"], [0.55, "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"]],
+    "80": [[0, "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"]],
+    "81": [[0, "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"]],
+    "82": [[0, "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"]],
+    "83": [[0, "flutes oboes clarinets bassoons violins1 violins2 violas cellos basses"], [0.3, "bassoons violins1 violins2 violas cellos basses"]],
+    "84": [[0, "flutes oboes clarinets bassoons violins1 violins2 violas cellos basses"], [0.5, "bassoons violins1 violins2 violas cellos basses"]],
+    "85": [[0, "flutes oboes clarinets bassoons violins1 violins2 violas cellos basses"], [0.5, "bassoons violins1 violins2 violas cellos basses"]],
+    "86": [[0, "flutes oboes violins1 violins2 violas cellos"]],
+    "87": [[0, "flutes clarinets bassoons violins1 violins2 violas cellos basses"], [0.5, "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"]],
+    "88": [[0, "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"]],
+    "89": [[0, "flutes oboes clarinets bassoons horns trumpets violins1 violins2 violas cellos basses"]],
+    "90": [[0, "flutes oboes clarinets bassoons violins1 violins2 violas cellos basses"]],
+    "91": [[0, "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"]],
+    "92": [[0, "oboes clarinets bassoons violins1 violins2 violas cellos basses"]],
+    "93": [[0, "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"]],
+    "94": [[0, "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"]],
+    "95": [[0, "oboes violins1 violins2 violas cellos"], [0.4, "oboes trombones violins1 violins2 violas cellos"], [0.8, "oboes horns violins1 violins2 violas cellos"]],
+    "96": [[0, "oboes violins1 violins2 violas cellos"], [0.45, "oboes trumpets trombones violins1 violins2 violas cellos"], [0.7, "flutes oboes clarinets bassoons horns trumpets trombones timpani violins1 violins2 violas cellos basses"]],
+    "97": [[0, "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"]],
+    "98": [[0, "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"]],
+    "99": [[0, "clarinets horns harp violins1 violins2"], [0.6, "oboes clarinets harp violins1 violins2"]],
+    "100": [[0, "oboes clarinets bassoons harp violins1 violins2"], [0.75, "flutes harp violins1 violins2"]],
+    "101": [[0, "flutes harp violins1 violins2"], [0.67, "horns violas cellos basses"]],
+    "102": [[0, "horns violins1 violas cellos basses"], [0.5, "horns violas cellos"]],
+    "103": [[0, "clarinets bassoons horns timpani violas cellos basses"], [0.5, "oboes clarinets bassoons horns timpani violins2 violas cellos basses"]],
+    "104": [[0, "oboes clarinets bassoons horns trumpets trombones timpani violins2 violas cellos basses"], [0.4, "oboes clarinets bassoons horns trumpets trombones timpani violins1 violins2 violas cellos basses"]],
+    "105": [[0, "flutes oboes clarinets bassoons horns trumpets trombones timpani violins1 violins2 violas cellos basses"]],
+    "106": [[0, "flutes oboes clarinets bassoons horns trumpets trombones timpani violins1 violins2 violas cellos basses"], [0.95, "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"]]
+  },
+  "marks": {
+    "start": {
+      "t": 0.0,
+      "page": 46,
+      "tempo": "Lento (Recit.)",
+      "key": "B minor",
+      "texture": "Solo violin (espressivo) — Scheherazade's theme — over single harp chords; ends in a short cadenza (p. 47)."
+    },
+    "Andantino": {
+      "t": 24.5,
+      "page": 47,
+      "tempo": "Andantino, capriccioso, quasi recitando",
+      "texture": "Solo bassoon, ad lib., dolce ed espressivo: the Kalendar Prince's theme, free like speech, over four solo double basses (muted) holding a soft chord; then the bassoon alone over the basses (p. 47)."
+    },
+    "A": {
+      "t": 87.6,
+      "page": 48,
+      "tempo": "a tempo",
+      "texture": "Solo oboe (dolce ed espressivo assai) takes the theme over harp chords and soft plucked low strings; horns hold; it ends freely (a piacere, rit. assai, p. 49)."
+    },
+    "B": {
+      "t": 132.2,
+      "page": 50,
+      "tempo": "A tempo giusto, poco più mosso",
+      "texture": "Tutti violins take the theme (grazioso); divided second violins, violas, cellos and basses pizzicato; clarinets, bassoons and horn hold soft chords; louder (poco più f) on p. 51, then a short accelerando and pause."
+    },
+    "C": {
+      "t": 165.3,
+      "page": 52,
+      "tempo": "Un poco più animato",
+      "texture": "Woodwinds and horns play the theme in loud, crisp staccato chords (f) over plucked strings and timpani, with sf accents, building (p. 53)."
+    },
+    "C.tr": {
+      "t": 182.8,
+      "page": 54,
+      "tempo": "Tranquillo",
+      "texture": "Solo oboe (dolce) over rocking cello triplets and plucked basses; then a solo horn; accelerando and crescendo."
+    },
+    "D": {
+      "t": 219.7,
+      "page": 55,
+      "tempo": "Allegro molto → Molto moderato (Recit.)",
+      "texture": "Sudden sf outburst (trombones, tuba, strings); then a solo trombone call, ad lib. con forza, over string tremolo dying away (morendo)."
+    },
+    "D.tpt": {
+      "t": 231.6,
+      "page": 55,
+      "texture": "Muted solo trumpet (con sord.) answers the call ad lib.; strings pizzicato p, morendo."
+    },
+    "D.str": {
+      "t": 237.7,
+      "page": 56,
+      "tempo": "Tempo giusto, Allegro molto",
+      "texture": "Violas, cellos and basses seize the call (risoluto, sf); then the trombone call and muted trumpet answer return (Molto moderato)."
+    },
+    "E": {
+      "t": 258.1,
+      "page": 57,
+      "tempo": "Tempo giusto, Allegro molto",
+      "texture": "After a pause, trombones (risoluto e marcato) turn the call into a march; trumpets join; violins off-beat chords; woodwinds, horns and brass build to forte (pp. 58–59)."
+    },
+    "F": {
+      "t": 289.2,
+      "page": 60,
+      "tempo": "Moderato assai (Recit.)",
+      "texture": "Sharp sf chord, then a solo clarinet cadenza ad lib. (slow start, accelerando, crescendo) over plucked strings repeating a chord; twice (p. 61)."
+    },
+    "G": {
+      "t": 325.3,
+      "page": 62,
+      "tempo": "A tempo giusto, Allegro molto",
+      "texture": "Solo trumpet call; strings sfp tremolo, crescendo; woodwinds f, molto cresc."
+    },
+    "G.sch": {
+      "t": 332.0,
+      "page": 63,
+      "tempo": "Vivace scherzando",
+      "metre": "3/8",
+      "texture": "Muted violins (con sord.) in a light, quick dance figure, pp, over plucked low strings; then piccolos, flute, triangle, cymbals and a solo trumpet join (pp. 64–67)."
+    },
+    "H": {
+      "t": 359.8,
+      "page": 68,
+      "tempo": "Poco stringendo",
+      "metre": "2/4",
+      "texture": "Violins in unison sf, then all strings p, cresc. poco a poco; woodwinds and brass gather the march (p. 69), to forte."
+    },
+    "H.t1": {
+      "t": 374.0,
+      "page": 70,
+      "tempo": "Tempo I",
+      "texture": "The march theme in woodwinds and horns over plucked strings and cymbals (pp. 71–73)."
+    },
+    "I": {
+      "t": 392.3,
+      "page": 74,
+      "texture": "Piano subito: woodwinds and horns soft, strings pizzicato, cymbals; crescendo to forte with triangle (pp. 75–77)."
+    },
+    "K": {
+      "t": 425.6,
+      "page": 79,
+      "texture": "Forte, then brass piano subito over plucked strings; builds again to full orchestra with triangle and cymbals (pp. 80–82)."
+    },
+    "L": {
+      "t": 446.2,
+      "page": 83,
+      "tempo": "Moderato assai (Recit.)",
+      "texture": "Sharp sf chord, then a solo bassoon cadenza ad lib. over ppp plucked strings; woodwinds answer f (Tempo); bassoon cadenza again (pp. 84–85)."
+    },
+    "M": {
+      "t": 498.2,
+      "page": 86,
+      "tempo": "Allegro molto ed animato",
+      "texture": "sf chord, then string tremolo pp; solo oboe, then solo flute, then solo clarinet and bassoon (p. 87); crescendo."
+    },
+    "N": {
+      "t": 512.5,
+      "page": 88,
+      "tempo": "Con moto",
+      "texture": "Full orchestra, forte: the Kalendar theme loud in the woodwinds over rushing string triplets; tremolo strings (p. 90); held chords (p. 91)."
+    },
+    "O": {
+      "t": 545.5,
+      "page": 92,
+      "texture": "Strings take the theme, p espressivo, woodwinds answer; violins ben tenuto (p. 93); spiccato strings and pauses (p. 95)."
+    },
+    "P": {
+      "t": 587.7,
+      "page": 96,
+      "texture": "Fortissimo: strings sul G in unison, full orchestra; string scales, triangle and cymbals (p. 97); long held chords (lunga, p. 98)."
+    },
+    "P.trem": {
+      "t": 606.3,
+      "page": 99,
+      "texture": "Muted violins tremolo, harp chords; a harp glissando ff (p. 100); dying away."
+    },
+    "Q": {
+      "t": 631.0,
+      "page": 100,
+      "tempo": "Poco meno mosso",
+      "texture": "Solo flute (dolce) with the theme over harp chords and pp strings."
+    },
+    "Q.hn": {
+      "t": 658.0,
+      "page": 101,
+      "texture": "Solo horn (dolce) takes the melody over soft tremolo strings."
+    },
+    "Q.vln": {
+      "t": 671.0,
+      "page": 102,
+      "texture": "Solo violin (senza sord., dolce ed espressivo) — Scheherazade's voice — then a solo cello (dolce)."
+    },
+    "R": {
+      "t": 694.8,
+      "page": 102,
+      "tempo": "Accelerando",
+      "texture": "Soft timpani roll, violas in triplets, clarinets and bassoon; cresc. poco a poco; violins join (p. 104), building."
+    },
+    "R.anim": {
+      "t": 720.0,
+      "page": 105,
+      "tempo": "Animato",
+      "texture": "Full orchestra, forte, strings rushing; a final sf chord with triangle and cymbals (p. 106)."
+    },
+    "end": {
+      "t": 728.2,
+      "page": 106
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // "Which piece next?" — Tally popup with ref/piece passthrough.
 (function () {
   var FORM_ID = "6DdlJO";
-  var PIECE = "antar";
+  var PIECE = (window.PIECE && window.PIECE.slug) || "unknown";
   var NUDGE_AFTER_MS = 120000; // 2 min of listening time on the page
 
   function cleanRef(v) {

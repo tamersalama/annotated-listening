@@ -1,0 +1,113 @@
+# Role: score-mapper
+
+Turn a score video and the full-score PDF into `pieces/<slug>/<mvt>/score-map.json`
+for one movement. Every later time in the piece comes from this file, so accuracy
+here matters more than anywhere else.
+
+**You are given:** a slug and a movement folder (e.g. `scheherazade mvt2`).
+**You need:** `pieces/<slug>/work.json`, the PDF in `pieces/<slug>/score/`,
+ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/score-map.json` for the finished format.
+
+## Steps
+
+1. **Get the video and the scenes** (skip what already exists in `.work/<slug>/`):
+   ```bash
+   tools/fetch_video.sh <slug> <videoId>
+   python3 tools/page_turns.py .work/<slug>/video.mkv            # whole video, or --from/--to
+   ```
+   `scenes.json` lists each scene change (`t`, seconds in the full video) with a frame image,
+   and each silence (gaps between movements).
+
+2. **Find the movement in the video.** Use silences and frames: the movement starts at the
+   frame showing its first page and first sound. Record `movementStartSeconds` and
+   `movementEndSeconds` (the last sound, before applause or silence).
+
+3. **Render the score pages** for this movement and note the PDF page range:
+   ```bash
+   pdftoppm -r 50 -png -f <first> -l <last> pieces/<slug>/score/<file>.pdf .work/<slug>/pages/p
+   ```
+   Use the page numbers **printed on the score**, not PDF page indexes, if they differ, and
+   say which you used in `edition`.
+
+4. **Match frames to pages.** Look at each scene frame and find its page. Build `pageTurns`:
+   `{ "<page>": seconds from movement start, …, "end": duration }`. Expect:
+   - false hits (title cards, camera cuts, the previous movement's last page): drop them;
+   - missed turns (two similar pages): a gap much longer than its neighbours usually hides
+     one. Extract a frame in the middle of the gap and check:
+     `ffmpeg -v error -ss <t> -i .work/<slug>/video.mkv -frames:v 1 -vf scale=640:-1 x.png`.
+   Every page in the range must appear once, in order.
+
+5. **Place the marks.** For each rehearsal letter (and any important event between letters:
+   a tempo change, a solo, a climax), find its page and its bar position on that page, and
+   interpolate: `t = turn(page) + (bars before it on the page / bars on the page) × page length`.
+   Round to 0.1 s. Name marks by the letter (`"C"`); name events between letters
+   `<letter>.<short>` (`"D.f"`, `"A.fl"`). Always include `"start"` (t = 0) and `"end"`.
+   List marks in time order.
+
+6. **Describe each mark from the score:** `page`, and when they change `tempo`, `metre`, `key`;
+   always `texture`: who has the melody, what accompanies, dynamics, anything notable
+   (solos, mutes, pizzicato, sections resting). Write it plainly; cue-writers rely on it.
+   Note where sections stop for good (e.g. "Cellos and basses tacet al fine"), and add a
+   `tacet` rule for the movement in `work.json` if so.
+
+7. **Listen to each mark.** Bar-position times can be several seconds off (a held chord,
+   a cadenza or a ritardando is not evenly spread over the page). Check every mark against the
+   audio:
+   ```bash
+   uv run --with librosa python3 tools/listen.py .work/<slug>/video.mkv --marks pieces/<slug>/<mvt>/score-map.json
+   ```
+   For each mark it prints the three strongest changes in a window around it and a strip of
+   loudness, low and high register and attack. Pick the candidate that matches the mark's
+   texture: "forte, tutti" = a big rise; "sudden pianissimo" = a big drop; a low brass call =
+   low register up; a solo violin or flute = high register up after a breath. Add `--pitch`
+   to follow a solo line, and `--from/--to` for any stretch you want to hear in detail.
+   Snap the mark to that time. If nothing audible matches (the music flows straight
+   through), keep the bar-position time. In `video.method`, list which marks were snapped
+   and which were left as estimates. A candidate is only a suggestion: the loudest change
+   near a mark is often the event before it (e.g. a swelling chord just before a solo).
+   Also add a mark for any event worth its own cue that has no rehearsal letter: a solo
+   entry, a cadenza, a crescendo starting, a new chord after a pause. Read every bar of the
+   page between two marks for these, including short answers between pauses: cue-writers
+   may only start a cue on an event at a mark.
+
+8. **Log who plays on every page (`parts`).** Render the movement's pages at 100 dpi or more
+   (`pdftoppm -r 100`) and go down every staff of every page. For each page write which
+   seats have notes (not rests), and where that changes on the page:
+   `"154": [[0, "flutes oboes violins1"], [0.5, "flutes oboes horns violins1"]]` means the
+   first set from the top of page 154 and the second from halfway through its bars. Use the
+   seat names from `AGENTS.md` (doublings share a seat). A section holding one long note
+   still counts; a single short stroke at a page's edge may be left out. Every page in
+   `pageTurns` needs an entry. `build.py` uses this to check every cue's lit seats, so it
+   must be complete and honest: this is the one place the score's scoring is recorded.
+   The build spreads time evenly down a page, which is wrong around a cadenza, fermata or
+   big ritardando. Give the marks there a `"pos"` (0–1, where the mark sits on its page,
+   e.g. `0.75` for the last quarter); each one pins that point of the page to its time.
+
+9. **Check.** `python3 tools/build.py <slug>` validates the score map even before cues exist
+   (marks in order, each mark's page agrees with the page turns, `parts` covers every page).
+
+## Output
+
+```json
+{
+  "schema": "antar-score-map/v1",
+  "edition": "<publisher, year, IMSLP number>, Movement <n>, pp. <a>–<b>",
+  "video": {
+    "videoId": "<id>",
+    "movementStartSeconds": 0.0,
+    "movementEndSeconds": 0.0,
+    "method": "Page turns from the score video; marks by bar position, then checked by ear (tools/listen.py). Snapped: <marks>. Estimates only (±2 s): <marks>."
+  },
+  "pageTurns": { "<page>": 0.0, "end": 0.0 },
+  "parts": { "<page>": [[0, "<seats playing from the top of the page>"], [0.5, "<from halfway>"]] },
+  "marks": {
+    "start": { "t": 0.0, "page": 0, "tempo": "", "metre": "", "key": "", "texture": "" },
+    "A":     { "t": 0.0, "page": 0, "texture": "" },
+    "Recit": { "t": 0.0, "page": 0, "pos": 0.75, "texture": "" },
+    "end":   { "t": 0.0, "page": 0 }
+  }
+}
+```
+
+Finish by reporting: the page range, the number of marks, any page turns you inferred
+rather than detected, and which marks were snapped by ear and which are still estimates.
