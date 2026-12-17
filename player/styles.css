@@ -76,29 +76,28 @@ a { color: inherit; }
 }
 
 /* ---------- Header ---------- */
-/* On wide screens the next-piece button sits alongside the heading. */
+/* The guide and next-piece button share the top row, leaving the title full width. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     "eyebrow btn"
-    "title   btn"
+    "title   title"
     "sub     sub";
   column-gap: 24px;
   margin-bottom: 24px;
 }
 
 .hero-text { display: contents; }
-.hero .eyebrow { grid-area: eyebrow; }
-.hero h1 { grid-area: title; max-width: 760px; }
+.hero .eyebrow { grid-area: eyebrow; align-self: center; }
+.hero h1 { grid-area: title; }
 .hero p.sub { grid-area: sub; }
-.hero .next-btn { grid-area: btn; align-self: end; margin-bottom: 18px; }
+.hero .next-btn { grid-area: btn; justify-self: end; }
 .next-btn .lbl-short { display: none; }
 
 .eyebrow {
   font-size: 13px;
   color: var(--accent);
-  margin-bottom: 8px;
 }
 
 h1 {
@@ -107,7 +106,7 @@ h1 {
   font-size: clamp(30px, 4vw, 44px);
   line-height: 1.08;
   letter-spacing: -0.02em;
-  margin: 0 0 12px;
+  margin: 8px 0 12px;
 }
 
 /* the work's title, italic by convention, not for emphasis */
