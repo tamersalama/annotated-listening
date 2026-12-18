@@ -48,7 +48,8 @@ A connection can carry from one cue to the next: a passage that sounds like Bach
    use those names exactly and add one only if this movement introduces a new one.
 
 3. **Cues.** Walk through the marks in order and write cues that cover the whole movement
-   from `start` to `end` with no gaps or overlaps (each cue's `from` is the previous cue's `to`).
+   from `start` to `end`. A cue has only a `from`: it runs until the next cue starts, and the
+   last cue runs to `end`, so cues never leave gaps or overlap.
    - Aim for one cue every 15–30 s (Antar: 21 cues in 8 min); don't make cues shorter than ~5 s.
    - **A cue that starts with something you can hear (an entry, a solo, a crescendo, a new
      chord) must start at a mark.** If the score map has no mark there, add one to
@@ -72,7 +73,7 @@ A connection can carry from one cue to the next: a passage that sounds like Bach
      once"; "pizzicato: plucked").
    - `instruments`: who is playing for the whole cue. Start from the score map's `parts`
      for the pages the cue spans, and look at the pages themselves for who leads: every
-     section with notes gets a seat, accompaniment and held chords included (prominence 1).
+     section with notes gets a seat, accompaniment and held chords included.
      If the texture changes a lot inside the cue (a soft start that ends in a tutti), split
      it at a mark. Use `all` only when every section plays. `build.py` checks each cue
      against `parts` and fails if a section plays for half the cue or more but isn't lit,
@@ -81,18 +82,20 @@ A connection can carry from one cue to the next: a passage that sounds like Bach
      badly, fix that mark's `t` in the score map (see `score-mapper.md` step 8). If the check is
      still wrong for a reason you can name, list those
      seats in `"unlit": [...]`; don't use it to skip work. Each entry is
-     `{ "name", "role", "prominence", "seats" }`: `role` is `melody`, `accompaniment`, `bass`,
-     `colour` or `accent`; `prominence` is 1–3; `seats` from the fixed list in `AGENTS.md`.
+     `{ "name", "role", "seats" }`: `role` is `melody`, `accompaniment`, `bass`, `colour`
+     or `accent` (the map highlights `melody` seats); `seats` from the fixed list in `AGENTS.md`.
      Put the melody first. Don't name a section the score says is resting. `context` cues
      list instruments too: the map keeps showing who is playing while the reader reads.
-   - `interpretation: true` on story cues that read meaning into the music.
+   - `interpretation: true` on story cues that read meaning into the music; the page marks
+     them "a reading".
    - `replay` (optional, on 2–4 cues): `{ "from": "<mark>", "to": "<mark>", "toOffset": 20 }`,
      a short passage worth hearing again.
 
 4. **Story.** `story.intro` (`title`, `paragraphs` as 2–3 short paragraphs, `credit` naming the
    source of the programme) for the first movement you write; later movements can say what
    happens next. `story.chapters`: 4–7 chapters that cover the movement end to end, each
-   `{ "title", "from", "to", "text" }` with one or two sentences.
+   `{ "title", "from", "text" }` with one or two sentences. A chapter runs until the next one
+   starts; the last runs to `end`.
    The story (intro and chapters) is about what happens, not who plays: name no instruments
    or sections there. Cues and notes already say who is playing. The one exception is an
    instrument the composer tied to the story (Scheherazade's solo violin).
@@ -109,18 +112,17 @@ A connection can carry from one cue to the next: a passage that sounds like Bach
 
 ```json
 {
-  "_doc": "Cues and story chapters tied to score marks. Build with: python3 tools/build.py <slug>",
   "replayPrompts": [ { "label": "", "from": "A", "to": "B" } ],
   "cues": [
-    { "from": "start", "to": "A", "kind": "story", "caption": "", "note": "",
-      "instruments": [ { "name": "Flutes", "role": "melody", "prominence": 3, "seats": ["flutes"] } ],
+    { "from": "start", "kind": "story", "caption": "", "note": "",
+      "instruments": [ { "name": "Flutes", "role": "melody", "seats": ["flutes"] } ],
       "interpretation": true },
-    { "from": "B", "to": "C", "kind": "context", "caption": "", "source": "https://…",
-      "instruments": [ { "name": "Strings", "role": "accompaniment", "prominence": 2, "seats": ["violins1", "violins2", "violas"] } ] }
+    { "from": "B", "kind": "context", "caption": "", "source": "https://…",
+      "instruments": [ { "name": "Strings", "role": "accompaniment", "seats": ["violins1", "violins2", "violas"] } ] }
   ],
   "story": {
     "intro": { "title": "", "paragraphs": [""], "credit": "" },
-    "chapters": [ { "title": "", "from": "start", "to": "A", "text": "" } ]
+    "chapters": [ { "title": "", "from": "start", "text": "" } ]
   }
 }
 ```

@@ -1,10 +1,7 @@
 {
-  "schema": "antar-score-map/v1",
   "edition": "Eulenburg (IMSLP #682325), Movement IV, printed pp. 152–259 (PDF page = printed − 1)",
   "video": {
-    "videoId": "MpZ7jLpA5yg",
     "movementStartSeconds": 1967.3,
-    "movementEndSeconds": 2726.8,
     "method": "Page turns from the score video (p. 152 turn not seen; it starts with the movement). Marks by bar position, then checked by ear with tools/listen.py. Snapped to an audible event (±0.3 s): start, Recit, frenetico, Recit2, Vivo, B, D, G, K, N, P, R, U, V, stretto, Maestoso, Y, Y.pont, Y.tamtam, tranquillo, Recit3, Tempo1, final, end. Inside the continuous dance there is no clear audible boundary, so left at the bar-position estimate (±2 s): A, C, E, F, H, I, L, M, O, Q, S, T, W, X, Z."
   },
   "pageTurns": {
@@ -115,8 +112,7 @@
     "256": 597.0,
     "257": 614.6,
     "258": 678.3,
-    "259": 713.0,
-    "end": 759.5
+    "259": 713.0
   },
   "parts": [
     ["p152", "oboes clarinets bassoons violins1 violins2 violas cellos basses"],
@@ -299,14 +295,14 @@
       "tempo": "Lento (Recit.)",
       "texture": "Solo violin cadenza, capriccioso, over a ppp low-string chord and a single harp chord."
     },
-    "p153.60": {"t": 27.3, "page": 153, "pos": 0.6},
+    "p153.60": {"t": 27.3, "page": 153},
     "frenetico": {
       "t": 40.7,
       "page": 154,
       "tempo": "Allegro molto e frenetico",
       "texture": "Tutti ff with trills, triangle, tambourine and cymbals; then strings drop to p and build again (pp. 154–156)."
     },
-    "p155.85": {"t": 49.75, "page": 155, "pos": 0.85},
+    "p155.85": {"t": 49.75, "page": 155},
     "Recit2": {
       "t": 55.2,
       "page": 156,
@@ -316,7 +312,6 @@
     "Vivo": {
       "t": 74.7,
       "page": 157,
-      "pos": 0.5,
       "tempo": "Vivo",
       "metre": "6/8",
       "texture": "Sforzando horns, harp and timpani; then plucked strings and a pattering viola rhythm set up the festival dance, flute first."
@@ -326,8 +321,8 @@
       "page": 158,
       "texture": "The dance tune passes to bassoons and horns with triangle; violins take it up arco, p."
     },
-    "p158.70": {"t": 88.04, "page": 158, "pos": 0.7},
-    "p159.50": {"t": 96.15, "page": 159, "pos": 0.5},
+    "p158.70": {"t": 88.04, "page": 158},
+    "p159.50": {"t": 96.15, "page": 159},
     "B": {
       "t": 101.2,
       "page": 160,
@@ -338,36 +333,36 @@
       "page": 162,
       "texture": "Horns and trumpets in repeated-note figures; snare-drum rolls and cymbals."
     },
-    "p162.20": {"t": 110.42, "page": 162, "pos": 0.2},
-    "p162.60": {"t": 112.26, "page": 162, "pos": 0.6},
-    "p164.85": {"t": 121.03, "page": 164, "pos": 0.85},
-    "p165.30": {"t": 123.61, "page": 165, "pos": 0.3},
+    "p162.20": {"t": 110.42, "page": 162},
+    "p162.60": {"t": 112.26, "page": 162},
+    "p164.85": {"t": 121.03, "page": 164},
+    "p165.30": {"t": 123.61, "page": 165},
     "D": {
       "t": 123.7,
       "page": 165,
       "texture": "Un poco pesante: strings arco f in heavy chords, bass drum and cymbals."
     },
-    "p165.85": {"t": 127.29, "page": 165, "pos": 0.85},
-    "p166.50": {"t": 131.4, "page": 166, "pos": 0.5},
+    "p165.85": {"t": 127.29, "page": 165},
+    "p166.50": {"t": 131.4, "page": 166},
     "E": {
       "t": 134.5,
       "page": 167,
       "texture": "Tutti sforzando; tambourine trill; violins in running semiquavers, flutes and oboes doubling."
     },
-    "p167.15": {"t": 135.33, "page": 167, "pos": 0.15},
-    "p167.85": {"t": 139.17, "page": 167, "pos": 0.85},
-    "p168.30": {"t": 141.38, "page": 168, "pos": 0.3},
-    "p168.55": {"t": 142.53, "page": 168, "pos": 0.55},
-    "p169.60": {"t": 147.42, "page": 169, "pos": 0.6},
+    "p167.15": {"t": 135.33, "page": 167},
+    "p167.85": {"t": 139.17, "page": 167},
+    "p168.30": {"t": 141.38, "page": 168},
+    "p168.55": {"t": 142.53, "page": 168},
+    "p169.60": {"t": 147.42, "page": 169},
     "F": {
       "t": 149.3,
       "page": 170,
       "key": "A major",
       "texture": "Sudden calm: flute and clarinet dolce over pizzicato strings pp, harp and tambourine; bassoons keep the running figure."
     },
-    "p170.40": {"t": 151.34, "page": 170, "pos": 0.4},
-    "p170.55": {"t": 152.11, "page": 170, "pos": 0.55},
-    "p172.70": {"t": 163.84, "page": 172, "pos": 0.7},
+    "p170.40": {"t": 151.34, "page": 170},
+    "p170.55": {"t": 152.11, "page": 170},
+    "p172.70": {"t": 163.84, "page": 172},
     "G": {
       "t": 164.2,
       "page": 172,
@@ -378,7 +373,7 @@
       "page": 175,
       "texture": "Oboes and bassoons in close chords, p; violins spiccato assai below; plucked chords in the lower strings."
     },
-    "p176.55": {"t": 187.19, "page": 176, "pos": 0.55},
+    "p176.55": {"t": 187.19, "page": 176},
     "I": {
       "t": 187.3,
       "page": 176,
@@ -389,36 +384,36 @@
       "page": 178,
       "texture": "Woodwinds in octaves with the running tune, f; trombones and violas join; violas and cellos pulse in repeated notes; triangle rolls."
     },
-    "p178.95": {"t": 199.14, "page": 178, "pos": 0.95},
-    "p179.50": {"t": 201.9, "page": 179, "pos": 0.5},
-    "p183.55": {"t": 221.59, "page": 183, "pos": 0.55},
+    "p178.95": {"t": 199.14, "page": 178},
+    "p179.50": {"t": 201.9, "page": 179},
+    "p183.55": {"t": 221.59, "page": 183},
     "L": {
       "t": 221.7,
       "page": 183,
       "texture": "Flutes and oboes again on top; horns and trombones hold chords, mf; bass-drum and cymbal accents."
     },
-    "p188.55": {"t": 245.97, "page": 188, "pos": 0.55},
+    "p188.55": {"t": 245.97, "page": 188},
     "M": {
       "t": 246.1,
       "page": 188,
       "texture": "Tutti sforzando; bassoons, cellos and basses con forza with the Kalendar Prince's fanfare figure, then violins con forza."
     },
-    "p189.50": {"t": 250.55, "page": 189, "pos": 0.5},
-    "p190.85": {"t": 256.27, "page": 190, "pos": 0.85},
-    "p191.50": {"t": 259.05, "page": 191, "pos": 0.5},
+    "p189.50": {"t": 250.55, "page": 189},
+    "p190.85": {"t": 256.27, "page": 190},
+    "p191.50": {"t": 259.05, "page": 191},
     "N": {
       "t": 265.7,
       "page": 193,
       "texture": "Quieter: flute and clarinet over timpani and tambourine; violins sul G, cellos sul ponticello; solo trumpet answers (pp. 192–194)."
     },
-    "p193.40": {"t": 269.58, "page": 193, "pos": 0.4},
-    "p194.50": {"t": 280.6, "page": 194, "pos": 0.5},
+    "p193.40": {"t": 269.58, "page": 193},
+    "p194.50": {"t": 280.6, "page": 194},
     "O": {
       "t": 288.3,
       "page": 195,
       "texture": "Two flutes (or flute and oboe), dolce, over horn chords pp, triangle and harp; violins morendo, then dolce."
     },
-    "p195.60": {"t": 288.8, "page": 195, "pos": 0.6},
+    "p195.60": {"t": 288.8, "page": 195},
     "P": {
       "t": 300.2,
       "page": 198,
@@ -429,54 +424,54 @@
       "page": 202,
       "texture": "Horns and trumpets in fast repeated notes (triple-tonguing), tambourine and cymbals; strings in short rising runs."
     },
-    "p202.45": {"t": 320.47, "page": 202, "pos": 0.45},
-    "p204.50": {"t": 330.75, "page": 204, "pos": 0.5},
+    "p202.45": {"t": 320.47, "page": 202},
+    "p204.50": {"t": 330.75, "page": 204},
     "R": {
       "t": 331.0,
       "page": 204,
       "texture": "A tutti sforzando chord and a break; then a whispering p restart: woodwinds and plucked strings, triangle."
     },
-    "p204.70": {"t": 331.45, "page": 204, "pos": 0.7},
-    "p205.15": {"t": 333.34, "page": 205, "pos": 0.15},
-    "p205.50": {"t": 335.3, "page": 205, "pos": 0.5},
-    "p205.80": {"t": 336.98, "page": 205, "pos": 0.8},
+    "p204.70": {"t": 331.45, "page": 204},
+    "p205.15": {"t": 333.34, "page": 205},
+    "p205.50": {"t": 335.3, "page": 205},
+    "p205.80": {"t": 336.98, "page": 205},
     "S": {
       "t": 343.5,
       "page": 207,
       "texture": "Tutti sf chord; a tambourine roll alone; violins run on, horns enter f."
     },
-    "p207.15": {"t": 344.06, "page": 207, "pos": 0.15},
-    "p207.85": {"t": 347.14, "page": 207, "pos": 0.85},
-    "p208.40": {"t": 349.24, "page": 208, "pos": 0.4},
-    "p210.80": {"t": 357.56, "page": 210, "pos": 0.8},
+    "p207.15": {"t": 344.06, "page": 207},
+    "p207.85": {"t": 347.14, "page": 207},
+    "p208.40": {"t": 349.24, "page": 208},
+    "p210.80": {"t": 357.56, "page": 210},
     "T": {
       "t": 358.2,
       "page": 210,
       "texture": "Wind and strings in a sforzando chord; then the dance calms: flute and clarinet dolce, solo trumpet figure p, harp."
     },
-    "p211.40": {"t": 359.94, "page": 211, "pos": 0.4},
+    "p211.40": {"t": 359.94, "page": 211},
     "U": {
       "t": 372.0,
       "page": 214,
       "key": "E major",
       "texture": "Woodwinds in fluttering chords p over violins in rapid repeated notes; harp chords."
     },
-    "p216.60": {"t": 384.0, "page": 216, "pos": 0.6},
+    "p216.60": {"t": 384.0, "page": 216},
     "V": {
       "t": 384.2,
       "page": 216,
       "texture": "Strings non legato, pizzicato basses; oboe, clarinet and bassoon in short chords; triangle, pp."
     },
-    "p218.80": {"t": 396.28, "page": 218, "pos": 0.8},
+    "p218.80": {"t": 396.28, "page": 218},
     "stretto": {
       "t": 404.7,
       "page": 221,
       "tempo": "Più stretto",
       "texture": "After a fermata, horns and strings start a dotted, driving rhythm p, then crescendo; tambourine accents."
     },
-    "p221.20": {"t": 405.22, "page": 221, "pos": 0.2},
-    "p223.35": {"t": 415.44, "page": 223, "pos": 0.35},
-    "p225.70": {"t": 425.48, "page": 225, "pos": 0.7},
+    "p221.20": {"t": 405.22, "page": 221},
+    "p223.35": {"t": 415.44, "page": 223},
+    "p225.70": {"t": 425.48, "page": 225},
     "W": {
       "t": 433.2,
       "page": 227,
@@ -500,7 +495,7 @@
       "page": 250,
       "texture": "A massive tutti ff chord: the ship strikes."
     },
-    "p251.33": {"t": 540.81, "page": 251, "pos": 0.33},
+    "p251.33": {"t": 540.81, "page": 251},
     "Y.pont": {
       "t": 541.0,
       "page": 251,
@@ -517,37 +512,35 @@
       "tempo": "Poco più tranquillo",
       "texture": "Calm after the wreck: harp harmonics, pp horns; violins (sul A, p dolce) begin a quiet melody, violas pizzicato; low strings hold."
     },
-    "p253.60": {"t": 565.46, "page": 253, "pos": 0.6},
-    "p253.85": {"t": 569.86, "page": 253, "pos": 0.85},
-    "p254.65": {"t": 583.1, "page": 254, "pos": 0.65},
+    "p253.60": {"t": 565.46, "page": 253},
+    "p253.85": {"t": 569.86, "page": 253},
+    "p254.65": {"t": 583.1, "page": 254},
     "Z": {
       "t": 588.9,
       "page": 255,
       "texture": "Six solo violins in soft chords pp; clarinets in rippling triplets; harp; pizzicato cellos; a low pedal."
     },
-    "p255.67": {"t": 594.29, "page": 255, "pos": 0.67},
-    "p256.30": {"t": 600.88, "page": 256, "pos": 0.3},
+    "p255.67": {"t": 594.29, "page": 255},
+    "p256.30": {"t": 600.88, "page": 256},
     "Recit3": {
       "t": 606.7,
       "page": 256,
-      "pos": 0.75,
       "tempo": "Lento (Recit.)",
       "texture": "The solo violin's last cadenza, dolce e capriccioso, high and soft, with only the harp beside it."
     },
     "Tempo1": {
       "t": 660.2,
       "page": 257,
-      "pos": 0.5,
       "tempo": "Alla breve, Tempo come I",
       "texture": "Cellos and basses pp with the stern motive, now gentle; violins and violas in soft triplets; solo violins on high harmonics; oboe and bassoon pp."
     },
-    "p258.60": {"t": 699.12, "page": 258, "pos": 0.6},
+    "p258.60": {"t": 699.12, "page": 258},
     "final": {
       "t": 713.0,
       "page": 259,
       "texture": "Last page: winds hold a dim. chord; the solo violin, a piacere, rises one final time to a high harmonic; plucked strings and a long pp E-major chord."
     },
-    "p259.60": {"t": 740.9, "page": 259, "pos": 0.6},
+    "p259.60": {"t": 740.9, "page": 259},
     "end": {
       "t": 759.5,
       "page": 259,

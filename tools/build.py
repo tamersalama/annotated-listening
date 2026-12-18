@@ -18,7 +18,6 @@ ROOT = Path(__file__).resolve().parent.parent
 PIECES = ROOT / "pieces"
 TEMPLATE = ROOT / "player" / "template.html"
 
-SCHEMA = "antar-annotation-mvp/v1"
 # One orchestra map for every piece. Doublings share a seat: piccolo -> flutes,
 # cor anglais -> oboes, bass clarinet -> clarinets, contrabassoon -> bassoons,
 # tuba -> trombones, solo violin -> violins1, snare/cymbals/tam-tam/etc. -> percussion.
@@ -116,7 +115,7 @@ def check_seats(timeline, cid, c, start, end, err):
     missing = [s for s in SEAT_ORDER if s not in lit and s not in unlit_ok and share[s] >= PLAYING]
     if missing:
         err(f"{cid}: score has {', '.join(f'{s} ({share[s]:.0%})' for s in missing)} playing but not lit; "
-            f"add them (prominence 1 if they accompany) or list them in 'unlit'")
+            f"add them (role accompaniment if they accompany) or list them in 'unlit'")
     if end - start >= SILENT_MIN:
         silent = [s for s in SEAT_ORDER if s in lit and share[s] < SILENT_SHARE]
         if silent:
@@ -144,15 +143,13 @@ def compile_movement(work, mvt, errors):
         return None
     prev = None
     for name, m in marks.items():
-        if "pos" in m and not 0 <= m["pos"] < 1:
-            err(f"mark {name}: pos must be 0-1")
         if prev is not None and m["t"] < marks[prev]["t"]:
             err(f"mark {name} ({m['t']}) is earlier than {prev} ({marks[prev]['t']}); list marks in time order")
         prev = name
     turns = sorted((v, k) for k, v in score.get("pageTurns", {}).items())
     for name, m in marks.items():
         on = [k for v, k in turns if v <= m["t"]]
-        if on and on[-1] not in (str(m.get("page")), "end") and name != "end":
+        if on and on[-1] != str(m.get("page")) and name != "end":
             print(f"  warning: {where}: mark {name} at {m['t']}s says page {m.get('page')}, page turns say {on[-1]}")
 
     tacet = [(set(r["seats"]), t(r["from"]), r["from"]) for r in mvt.get("tacet", [])]
@@ -168,17 +165,15 @@ def compile_movement(work, mvt, errors):
         timeline = None
         print(f"  warning: {where}: score map has no 'parts'; seat check skipped")
 
-    # --- cues ---
+    # --- cues: each runs from its own start to the next cue's start (the last to "end") ---
+    src_cues = src["cues"]
+    starts = [t(c["from"], c.get("fromOffset", 0)) for c in src_cues] + [t("end")]
     cues = []
-    for i, c in enumerate(src["cues"], 1):
+    for i, c in enumerate(src_cues, 1):
         cid = f"c{i:02d}"
-        start, end = t(c["from"], c.get("fromOffset", 0)), t(c["to"], c.get("toOffset", 0))
+        start, end = starts[i - 1], starts[i]
         if end <= start:
-            err(f"{cid}: end {end} <= start {start}")
-        if cues and start < cues[-1]["end"]:
-            err(f"{cid}: starts at {start}, before {cues[-1]['id']} ends ({cues[-1]['end']})")
-        elif cues and start > cues[-1]["end"]:
-            print(f"  warning: {where}: gap {cues[-1]['end']}–{start} before {cid}")
+            err(f"{cid}: starts at {start}, not before the next cue ({end}); list cues in time order")
         if c.get("kind") not in KINDS:
             err(f"{cid}: kind {c.get('kind')!r} not in {sorted(KINDS)}")
         if not c.get("caption"):
@@ -220,40 +215,35 @@ def compile_movement(work, mvt, errors):
         if c.get("source"):
             cues[-1]["source"] = c["source"]
 
-    # --- story ---
+    # --- story: chapters, like cues, run to the next one's start ---
     story = src.get("story", {})
-    chapters = [dict(ch, id=f"ch{i}", start=t(ch["from"]), end=t(ch["to"]),
-                     score={"mark": ch["from"], "page": marks.get(ch["from"], {}).get("page")})
-                for i, ch in enumerate(story.get("chapters", []), 1)]
-    for a, b in zip(chapters, chapters[1:]):
-        if a["end"] != b["start"]:
-            err(f"chapter gap/overlap: {a['title']!r} ends {a['end']}, {b['title']!r} starts {b['start']}")
+    src_ch = story.get("chapters", [])
+    ch_starts = [t(ch["from"]) for ch in src_ch] + [t("end")]
+    chapters = []
+    for i, ch in enumerate(src_ch, 1):
+        if ch_starts[i] <= ch_starts[i - 1]:
+            err(f"chapter {ch['title']!r} starts at {ch_starts[i - 1]}, not before the next one; list chapters in time order")
+        chapters.append({"id": f"ch{i}", "title": ch["title"], "text": ch["text"],
+                         "start": ch_starts[i - 1], "end": ch_starts[i],
+                         "score": {"mark": ch["from"], "page": marks.get(ch["from"], {}).get("page")}})
 
     start_s = score["video"]["movementStartSeconds"]
     label = mvt["label"]
     perf = work["video"].get("performers", "")
     name = f"{work['composerShort']} — {work['shortTitle']}" + (f", {label}" if label else "")
     return {
-        "schema": SCHEMA,
-        "work": work["work"],
-        "composer": work["composer"],
         "movement": mvt["movement"],
         "movementTitle": mvt["title"],
         "reference": {
             "videoId": mvt.get("videoId", work["video"]["videoId"]),
-            "label": work["video"]["label"],
             "movementStartSeconds": start_s,
-            "movementStartLabel": f"{int(start_s // 60)}:{start_s % 60:04.1f}",
             "movementDurationSeconds": marks["end"]["t"],
-            "note": "Timings derived from score page turns in the video and rehearsal letters (±2 s). " + score["edition"],
         },
-        "themes": work["themes"],
         "cues": cues,
         "replayPrompts": [
             {"label": r["label"], "from": t(r["from"], r.get("fromOffset", 0)), "to": t(r["to"], r.get("toOffset", 0))}
             for r in src.get("replayPrompts", [])
         ],
-        "sources": work["sources"],
         "story": {"intro": story.get("intro"), "chapters": chapters},
         "page": {
             "label": label,
@@ -315,7 +305,7 @@ def build(slug, check):
         print(f"{slug}: valid so far; nothing to publish until a movement has cues.json")
         return
 
-    data = {"slug": slug, "movements": movements}
+    data = {"slug": slug, "themes": work["themes"], "sources": work["sources"], "movements": movements}
     outputs = {
         ROOT / slug / "data.js": "/* Generated by tools/build.py from pieces/" + slug + "/ — do not edit. */\n"
                                  "window.PIECE = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n",

@@ -1,10 +1,7 @@
 {
-  "schema": "antar-score-map/v1",
   "edition": "Eulenburg (IMSLP #682325), Movement II, printed pp. 46–106 (PDF page = printed − 1)",
   "video": {
-    "videoId": "MpZ7jLpA5yg",
     "movementStartSeconds": 593.8,
-    "movementEndSeconds": 1322.0,
     "method": "Page turns from the score video; marks by bar position, then checked by ear with tools/listen.py. Snapped to an audible event (±0.3 s): start, Andantino, A, B, C, C.tr, D, D.tpt, D.str, E, F, G, G.sch, H, H.t1, I, K, L, M, N, O, P, Q, Q.hn, Q.vln, end. No clear audible boundary, so left at the bar-position estimate (±2 s): P.trem, R, R.anim."
   },
   "pageTurns": {
@@ -68,8 +65,7 @@
     "103": 697.5,
     "104": 708.9,
     "105": 715.1,
-    "106": 721.1,
-    "end": 728.2
+    "106": 721.1
   },
   "parts": [
     ["p46", "harp violins1"],
@@ -193,7 +189,6 @@
     "Andantino": {
       "t": 42.2,
       "page": 47,
-      "pos": 0.08,
       "tempo": "Andantino, capriccioso, quasi recitando",
       "texture": "Solo bassoon, ad lib., dolce ed espressivo: the Kalendar Prince's theme, free like speech, over four solo double basses (muted) holding a soft chord; then the bassoon alone over the basses (p. 47)."
     },
@@ -203,14 +198,14 @@
       "tempo": "a tempo",
       "texture": "Solo oboe (dolce ed espressivo assai) takes the theme over harp chords and soft plucked low strings; horns hold; it ends freely (a piacere, rit. assai, p. 49)."
     },
-    "p48.50": {"t": 101.75, "page": 48, "pos": 0.5},
+    "p48.50": {"t": 101.75, "page": 48},
     "B": {
       "t": 132.2,
       "page": 50,
       "tempo": "A tempo giusto, poco più mosso",
       "texture": "Tutti violins take the theme (grazioso); divided second violins, violas, cellos and basses pizzicato; clarinets, bassoons and horn hold soft chords; louder (poco più f) on p. 51, then a short accelerando and pause."
     },
-    "p50.05": {"t": 132.91, "page": 50, "pos": 0.05},
+    "p50.05": {"t": 132.91, "page": 50},
     "C": {
       "t": 165.3,
       "page": 52,
@@ -223,39 +218,39 @@
       "tempo": "Tranquillo",
       "texture": "Solo oboe (dolce) over rocking cello triplets and plucked basses; then a solo horn; accelerando and crescendo."
     },
-    "p54.50": {"t": 199.0, "page": 54, "pos": 0.5},
-    "p55.23": {"t": 219.64, "page": 55, "pos": 0.23},
+    "p54.50": {"t": 199.0, "page": 54},
+    "p55.23": {"t": 219.64, "page": 55},
     "D": {
       "t": 219.7,
       "page": 55,
       "tempo": "Allegro molto → Molto moderato (Recit.)",
       "texture": "Sudden sf outburst (trombones, tuba, strings); then a solo trombone call, ad lib. con forza, over string tremolo dying away (morendo)."
     },
-    "p55.50": {"t": 224.85, "page": 55, "pos": 0.5},
+    "p55.50": {"t": 224.85, "page": 55},
     "D.tpt": {
       "t": 231.6,
       "page": 55,
       "texture": "Muted solo trumpet (con sord.) answers the call ad lib.; strings pizzicato p, morendo."
     },
-    "p55.85": {"t": 231.61, "page": 55, "pos": 0.85},
+    "p55.85": {"t": 231.61, "page": 55},
     "D.str": {
       "t": 237.7,
       "page": 56,
       "tempo": "Tempo giusto, Allegro molto",
       "texture": "Violas, cellos and basses seize the call (risoluto, sf); then the trombone call and muted trumpet answer return (Molto moderato)."
     },
-    "p56.50": {"t": 244.3, "page": 56, "pos": 0.5},
-    "p57.10": {"t": 255.83, "page": 57, "pos": 0.1},
+    "p56.50": {"t": 244.3, "page": 56},
+    "p57.10": {"t": 255.83, "page": 57},
     "E": {
       "t": 258.1,
       "page": 57,
       "tempo": "Tempo giusto, Allegro molto",
       "texture": "After a pause, trombones (risoluto e marcato) turn the call into a march; trumpets join; violins off-beat chords; woodwinds, horns and brass build to forte (pp. 58–59)."
     },
-    "p57.50": {"t": 262.75, "page": 57, "pos": 0.5},
-    "p58.50": {"t": 277.75, "page": 58, "pos": 0.5},
-    "p58.90": {"t": 282.83, "page": 58, "pos": 0.9},
-    "p59.65": {"t": 287.29, "page": 59, "pos": 0.65},
+    "p57.50": {"t": 262.75, "page": 57},
+    "p58.50": {"t": 277.75, "page": 58},
+    "p58.90": {"t": 282.83, "page": 58},
+    "p59.65": {"t": 287.29, "page": 59},
     "F": {
       "t": 289.2,
       "page": 60,
@@ -268,8 +263,8 @@
       "tempo": "A tempo giusto, Allegro molto",
       "texture": "Solo trumpet call; strings sfp tremolo, crescendo; woodwinds f, molto cresc."
     },
-    "p62.80": {"t": 328.44, "page": 62, "pos": 0.8},
-    "p63.70": {"t": 331.99, "page": 63, "pos": 0.7},
+    "p62.80": {"t": 328.44, "page": 62},
+    "p63.70": {"t": 331.99, "page": 63},
     "G.sch": {
       "t": 332.0,
       "page": 63,
@@ -277,11 +272,11 @@
       "metre": "3/8",
       "texture": "Muted violins (con sord.) in a light, quick dance figure, pp, over plucked low strings; then piccolos, flute, triangle, cymbals and a solo trumpet join (pp. 64–67)."
     },
-    "p64.50": {"t": 338.05, "page": 64, "pos": 0.5},
-    "p65.70": {"t": 346.29, "page": 65, "pos": 0.7},
-    "p66.50": {"t": 350.2, "page": 66, "pos": 0.5},
-    "p66.80": {"t": 351.7, "page": 66, "pos": 0.8},
-    "p67.60": {"t": 355.7, "page": 67, "pos": 0.6},
+    "p64.50": {"t": 338.05, "page": 64},
+    "p65.70": {"t": 346.29, "page": 65},
+    "p66.50": {"t": 350.2, "page": 66},
+    "p66.80": {"t": 351.7, "page": 66},
+    "p67.60": {"t": 355.7, "page": 67},
     "H": {
       "t": 359.8,
       "page": 68,
@@ -289,30 +284,30 @@
       "metre": "2/4",
       "texture": "Violins in unison sf, then all strings p, cresc. poco a poco; woodwinds and brass gather the march (p. 69), to forte."
     },
-    "p68.36": {"t": 359.82, "page": 68, "pos": 0.36},
-    "p68.85": {"t": 362.71, "page": 68, "pos": 0.85},
-    "p69.30": {"t": 365.28, "page": 69, "pos": 0.3},
-    "p69.85": {"t": 368.36, "page": 69, "pos": 0.85},
-    "p70.45": {"t": 371.68, "page": 70, "pos": 0.45},
+    "p68.36": {"t": 359.82, "page": 68},
+    "p68.85": {"t": 362.71, "page": 68},
+    "p69.30": {"t": 365.28, "page": 69},
+    "p69.85": {"t": 368.36, "page": 69},
+    "p70.45": {"t": 371.68, "page": 70},
     "H.t1": {
       "t": 374.0,
       "page": 70,
       "tempo": "Tempo I",
       "texture": "The march theme in woodwinds and horns over plucked strings and cymbals (pp. 71–73)."
     },
-    "p71.35": {"t": 376.62, "page": 71, "pos": 0.35},
-    "p72.55": {"t": 383.28, "page": 72, "pos": 0.55},
-    "p74.15": {"t": 392.28, "page": 74, "pos": 0.15},
+    "p71.35": {"t": 376.62, "page": 71},
+    "p72.55": {"t": 383.28, "page": 72},
+    "p74.15": {"t": 392.28, "page": 74},
     "I": {
       "t": 392.3,
       "page": 74,
       "texture": "Piano subito: woodwinds and horns soft, strings pizzicato, cymbals; crescendo to forte with triangle (pp. 75–77)."
     },
-    "p76.50": {"t": 407.55, "page": 76, "pos": 0.5},
-    "p76.85": {"t": 409.89, "page": 76, "pos": 0.85},
-    "p77.50": {"t": 413.65, "page": 77, "pos": 0.5},
-    "p78.60": {"t": 419.76, "page": 78, "pos": 0.6},
-    "p79.55": {"t": 425.52, "page": 79, "pos": 0.55},
+    "p76.50": {"t": 407.55, "page": 76},
+    "p76.85": {"t": 409.89, "page": 76},
+    "p77.50": {"t": 413.65, "page": 77},
+    "p78.60": {"t": 419.76, "page": 78},
+    "p79.55": {"t": 425.52, "page": 79},
     "K": {
       "t": 425.6,
       "page": 79,
@@ -324,16 +319,16 @@
       "tempo": "Moderato assai (Recit.)",
       "texture": "Sharp sf chord, then a solo bassoon cadenza ad lib. over ppp plucked strings; woodwinds answer f (Tempo); bassoon cadenza again (pp. 84–85)."
     },
-    "p83.30": {"t": 450.41, "page": 83, "pos": 0.3},
-    "p84.50": {"t": 469.6, "page": 84, "pos": 0.5},
-    "p85.50": {"t": 488.2, "page": 85, "pos": 0.5},
+    "p83.30": {"t": 450.41, "page": 83},
+    "p84.50": {"t": 469.6, "page": 84},
+    "p85.50": {"t": 488.2, "page": 85},
     "M": {
       "t": 498.2,
       "page": 86,
       "tempo": "Allegro molto ed animato",
       "texture": "sf chord, then string tremolo pp; solo oboe, then solo flute, then solo clarinet and bassoon (p. 87); crescendo."
     },
-    "p87.50": {"t": 507.95, "page": 87, "pos": 0.5},
+    "p87.50": {"t": 507.95, "page": 87},
     "N": {
       "t": 512.5,
       "page": 88,
@@ -345,10 +340,10 @@
       "page": 92,
       "texture": "Strings take the theme, p espressivo, woodwinds answer; violins ben tenuto (p. 93); spiccato strings and pauses (p. 95)."
     },
-    "p95.40": {"t": 575.22, "page": 95, "pos": 0.4},
-    "p95.80": {"t": 579.54, "page": 95, "pos": 0.8},
-    "p96.45": {"t": 584.99, "page": 96, "pos": 0.45},
-    "p96.70": {"t": 586.81, "page": 96, "pos": 0.7},
+    "p95.40": {"t": 575.22, "page": 95},
+    "p95.80": {"t": 579.54, "page": 95},
+    "p96.45": {"t": 584.99, "page": 96},
+    "p96.70": {"t": 586.81, "page": 96},
     "P": {
       "t": 587.7,
       "page": 96,
@@ -359,15 +354,15 @@
       "page": 99,
       "texture": "Muted violins tremolo, harp chords; a harp glissando ff (p. 100); dying away."
     },
-    "p99.60": {"t": 614.24, "page": 99, "pos": 0.6},
+    "p99.60": {"t": 614.24, "page": 99},
     "Q": {
       "t": 631.0,
       "page": 100,
       "tempo": "Poco meno mosso",
       "texture": "Solo flute (dolce) with the theme over harp chords and pp strings."
     },
-    "p100.75": {"t": 631.93, "page": 100, "pos": 0.75},
-    "p101.67": {"t": 656.74, "page": 101, "pos": 0.67},
+    "p100.75": {"t": 631.93, "page": 100},
+    "p101.67": {"t": 656.74, "page": 101},
     "Q.hn": {
       "t": 658.0,
       "page": 101,
@@ -378,22 +373,22 @@
       "page": 102,
       "texture": "Solo violin (senza sord., dolce ed espressivo) — Scheherazade's voice — then a solo cello (dolce)."
     },
-    "p102.50": {"t": 682.3, "page": 102, "pos": 0.5},
+    "p102.50": {"t": 682.3, "page": 102},
     "R": {
       "t": 694.8,
       "page": 102,
       "tempo": "Accelerando",
       "texture": "Soft timpani roll, violas in triplets, clarinets and bassoon; cresc. poco a poco; violins join (p. 104), building."
     },
-    "p103.50": {"t": 703.2, "page": 103, "pos": 0.5},
-    "p104.40": {"t": 711.38, "page": 104, "pos": 0.4},
+    "p103.50": {"t": 703.2, "page": 103},
+    "p104.40": {"t": 711.38, "page": 104},
     "R.anim": {
       "t": 720.0,
       "page": 105,
       "tempo": "Animato",
       "texture": "Full orchestra, forte, strings rushing; a final sf chord with triangle and cymbals (p. 106)."
     },
-    "p106.95": {"t": 727.85, "page": 106, "pos": 0.95},
+    "p106.95": {"t": 727.85, "page": 106},
     "end": {"t": 728.2, "page": 106}
   }
 }

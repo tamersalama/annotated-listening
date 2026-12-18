@@ -396,6 +396,8 @@ h2 {
 }
 
 .ov-tag { font-weight: 600; color: var(--kind-color); letter-spacing: 0.03em; }
+.ov-reading { opacity: 0.8; }
+.ov-reading[hidden] { display: none; }
 
 .legend-dot::before,
 .cue-dot {
@@ -947,6 +949,7 @@ h2 {
 }
 
 .cue-kind { color: var(--text-2); }
+.cue-reading { margin-left: -4px; color: var(--text-3); }
 .cue-item.active .cue-kind { color: var(--kind-color); }
 
 .cue-dur {

@@ -7,7 +7,7 @@ A static, single-page concept for timed annotations over a YouTube performance:
 - **Cue sheet** sidebar synced to playback
 - **Timeline** with clickable kind-coloured cue markers
 - **Orchestra map** — the map lights the melody in mint and other playing sections in iris. The key beneath it names the instruments under **Melody** and **With**, or **Playing** when no melody is marked. The caption band shows the chapter, the chapter's story line, the cue caption and its note. The band keeps one height for the whole movement (the tallest any cue needs at the current width, re-measured on resize and when Notes or Score details is toggled), so cue changes never shift the page
-- **Per-cue instrumentation metadata** (`instruments` with `name`, `role`, `prominence`, `seats`)
+- **Per-cue instrumentation metadata** (`instruments` with `name`, `role`, `seats`)
 - **Replay snippets** (auto-pause at the end of the replay window)
 - **Autoplay** — starts muted (required by browser autoplay policies) and shows a **Tap to unmute** button; any click on the page tries to unmute too. The button follows the player's reported mute state. Where the browser refuses an unmute from outside the video (iOS Safari), the player reloads unmuted at the same spot and asks for one tap on YouTube's play button
 - **Demo clock fallback** so the concept works even without the video
@@ -53,11 +53,11 @@ If the embed is unavailable for any reason, the page falls back to the demo cloc
 ## Notes
 
 - **Antar reference video:** `RauemJWOicI` — Rotterdam Philharmonic / David Zinman score video; Movement IV starts at **22:15** (offset `1335s`) and runs ~495 s.
-- **Cues follow the score** (Belaieff 1875-revision full score, IMSLP48364, pp. 119–150). `pieces/antar/mvt4/score-map.json` holds page-turn times (from scene detection on the score video) and every rehearsal letter A–P with its time, tempo, key and texture. `cues.json` defines cues by score mark (`from`/`to` + optional offsets).
-- `build.py` fails on unknown seats, overlapping cues, gaps between story chapters, and sections named after a `tacet` rule in `work.json` (Antar: cellos and basses from N2).
-- Seat check: a score map's `parts` lists who plays on every page. `build.py` then fails when a cue leaves a section unlit that plays for half the cue or more, lights a section that plays under 5% of a cue, or uses `all` while sections rest. A cue can list deliberate exceptions in `unlit`. Time is spread evenly down each page unless a mark gives its `pos` on the page, which pins it (use it after cadenzas and fermatas). Score maps without `parts` (Antar so far) skip the check with a warning.
+- **Cues follow the score** (Belaieff 1875-revision full score, IMSLP48364, pp. 119–150). `pieces/antar/mvt4/score-map.json` holds page-turn times (from scene detection on the score video) and every rehearsal letter A–P with its time, tempo, key and texture. `cues.json` defines each cue by the score mark it starts at (`from` + optional `fromOffset`); a cue runs until the next one starts.
+- `build.py` fails on unknown seats, cues or chapters out of time order, and sections named after a `tacet` rule in `work.json` (Antar: cellos and basses from N2).
+- Seat check: a score map's `parts` lists who plays from each page turn (`p<page>`) and from each mark where the players change. `build.py` then fails when a cue leaves a section unlit that plays for half the cue or more, lights a section that plays under 5% of a cue, or uses `all` while sections rest. A cue can list deliberate exceptions in `unlit`. Score maps without `parts` (Antar so far) skip the check with a warning.
 - Cue kinds: `story`, `theme`, `tip`, `instrument`, `form`, `craft`, `context` (background; needs a `source` from `work.json`, shown as "Background" with a source link). Seats (same for every piece): `flutes`, `oboes`, `clarinets`, `bassoons`, `horns`, `trumpets`, `trombones`, `timpani`, `percussion`, `harp`, `violins1`, `violins2`, `violas`, `cellos`, `basses`, or `all`. Doublings share a seat (piccolo → flutes, tuba → trombones, …).
-- **Story layer:** `cues.json` → `story` holds the intro card and chapters (each `from`/`to` score marks). Story cues carry `interpretation: true`.
+- **Story layer:** `cues.json` → `story` holds the intro card and chapters (each starts at a score mark and runs to the next). Story cues that read meaning into the music carry `interpretation: true` and are marked "a reading" on the page.
 - **Score details** (rehearsal letter / page) are hidden by default; the "Score details" button shows them (remembered per browser).
 
 ## Playback analytics

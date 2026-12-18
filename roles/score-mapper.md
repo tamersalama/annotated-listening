@@ -19,8 +19,8 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
    and each silence (gaps between movements).
 
 2. **Find the movement in the video.** Use silences and frames: the movement starts at the
-   frame showing its first page and first sound. Record `movementStartSeconds` and
-   `movementEndSeconds` (the last sound, before applause or silence).
+   frame showing its first page and first sound. Record `movementStartSeconds`; the
+   movement ends at its `end` mark (the last sound, before applause or silence).
 
 3. **Render the score pages** for this movement and note the PDF page range:
    ```bash
@@ -77,8 +77,8 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
    `["p154.50", "flutes oboes horns violins1"]` from a mark halfway down it. Every page in
    `pageTurns` needs its own `"p<page>"` entry. Where the players change mid-page, name a
    mark: an existing one if it sits there (`["Andantino", "bassoons basses"]`), otherwise
-   add one called `p<page>.<pos>` with its `t`, `page` and `pos` (0–1, how far down the
-   page's bars), e.g. `"p154.50": {"t": 0.0, "page": 154, "pos": 0.5}`, and time it like
+   add one called `p<page>.<nn>`, where `nn` is how far down the page's bars it sits in
+   hundredths, e.g. `"p154.50": {"t": 0.0, "page": 154}` halfway down, and time it like
    any mark (by ear where you can). Use the seat names from `AGENTS.md` (doublings share
    a seat). A section holding one long note still counts; a single short stroke at a
    page's edge may be left out. `build.py` uses this to check every cue's lit seats, so it
@@ -92,15 +92,13 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
 
 ```json
 {
-  "schema": "antar-score-map/v1",
   "edition": "<publisher, year, IMSLP number>, Movement <n>, pp. <a>–<b>",
   "video": {
     "videoId": "<id>",
     "movementStartSeconds": 0.0,
-    "movementEndSeconds": 0.0,
     "method": "Page turns from the score video; marks by bar position, then checked by ear (tools/listen.py). Snapped: <marks>. Estimates only (±2 s): <marks>."
   },
-  "pageTurns": { "<page>": 0.0, "end": 0.0 },
+  "pageTurns": { "<page>": 0.0 },
   "parts": [
     ["p<page>", "<seats playing from the top of the page>"],
     ["p<page>.50", "<from the mark halfway down>"]
@@ -108,8 +106,8 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
   "marks": {
     "start": { "t": 0.0, "page": 0, "tempo": "", "metre": "", "key": "", "texture": "" },
     "A":     { "t": 0.0, "page": 0, "texture": "" },
-    "Recit": { "t": 0.0, "page": 0, "pos": 0.75, "texture": "" },
-    "p0.50": { "t": 0.0, "page": 0, "pos": 0.5 },
+    "Recit": { "t": 0.0, "page": 0, "texture": "" },
+    "p0.50": { "t": 0.0, "page": 0 },
     "end":   { "t": 0.0, "page": 0 }
   }
 }

@@ -64,8 +64,9 @@ Needs ffmpeg, poppler (`pdftoppm`), Python 3.9+, and uv (or yt-dlp and librosa i
   Doublings share a seat: piccolo → flutes, cor anglais → oboes, bass clarinet → clarinets,
   contrabassoon → bassoons, tuba → trombones, solo violin → violins1, any other
   percussion → percussion.
-- Every time comes from the score map. Cues name marks (`"from": "C"`), never raw seconds;
-  small `fromOffset`/`toOffset` (seconds) are allowed.
+- Every time comes from the score map. Cues and story chapters name the mark they start at
+  (`"from": "C"`), never raw seconds, and run until the next one starts; a small
+  `fromOffset` (seconds) is allowed. Replays name both ends (`from`/`to`, optional offsets).
 - Say only what the score or a cited source supports. Story readings get
   `"interpretation": true`. Background cues (`"kind": "context"`) must carry a `source`
   that is listed in `work.json` `sources`; `build.py` enforces it.

@@ -1,10 +1,7 @@
 {
-  "schema": "antar-score-map/v1",
   "edition": "Eulenburg (IMSLP #682325), Movement III, printed pp. 107–151 (PDF page = printed − 1)",
   "video": {
-    "videoId": "MpZ7jLpA5yg",
     "movementStartSeconds": 1326.8,
-    "movementEndSeconds": 1965.0,
     "method": "Page turns from the score video; marks by bar position, then checked by ear with tools/listen.py. Snapped to an audible event (±0.3 s): start, start.cl, A, B, C, D, E, F, G, I, K.ob, K.vln, L, M, N, O, P, P.coda, end. No clear audible boundary, so left at the bar-position estimate (±2 s): A.fl, H, K, M.rip."
   },
   "pageTurns": {
@@ -52,8 +49,7 @@
     "148": 580.1,
     "149": 587.9,
     "150": 606.4,
-    "151": 628.5,
-    "end": 638.2
+    "151": 628.5
   },
   "parts": [
     ["p107", "violins1 violins2 violas cellos basses"],
@@ -147,7 +143,7 @@
       "key": "G major",
       "texture": "Violins (on the D string) sing a warm, gently swaying melody over soft divided cellos and violas; later on the G string, poco cresc. (p. 108)."
     },
-    "p108.67": {"t": 58.01, "page": 108, "pos": 0.67},
+    "p108.67": {"t": 58.01, "page": 108},
     "start.cl": {
       "t": 67.5,
       "page": 108,
@@ -158,35 +154,34 @@
       "page": 109,
       "texture": "Cellos (soli, dolce ed espressivo) take the melody; flutes, oboe and cor anglais answer; plucked violins and violas (pp); woodwinds share the tune, crescendo (p. 110)."
     },
-    "p109.33": {"t": 87.84, "page": 109, "pos": 0.33},
-    "p110.50": {"t": 123.1, "page": 110, "pos": 0.5},
+    "p109.33": {"t": 87.84, "page": 109},
+    "p110.50": {"t": 123.1, "page": 110},
     "A.fl": {
       "t": 150.5,
       "page": 111,
-      "pos": 0.33,
       "texture": "Solo flute, then a rippling flute run; clarinet and cor anglais; violas glissando, cellos dolce."
     },
-    "p111.43": {"t": 152.81, "page": 111, "pos": 0.43},
+    "p111.43": {"t": 152.81, "page": 111},
     "B": {
       "t": 166.0,
       "page": 112,
       "texture": "Horns hold a forte chord; violins rush up in a non-legato run, sf; low strings sf; repeated (pp. 113–115)."
     },
-    "p112.25": {"t": 168.25, "page": 112, "pos": 0.25},
-    "p112.75": {"t": 172.75, "page": 112, "pos": 0.75},
-    "p113.30": {"t": 178.51, "page": 113, "pos": 0.3},
-    "p114.25": {"t": 188.9, "page": 114, "pos": 0.25},
-    "p114.75": {"t": 193.3, "page": 114, "pos": 0.75},
-    "p115.30": {"t": 198.95, "page": 115, "pos": 0.3},
+    "p112.25": {"t": 168.25, "page": 112},
+    "p112.75": {"t": 172.75, "page": 112},
+    "p113.30": {"t": 178.51, "page": 113},
+    "p114.25": {"t": 188.9, "page": 114},
+    "p114.75": {"t": 193.3, "page": 114},
+    "p115.30": {"t": 198.95, "page": 115},
     "C": {
       "t": 207.5,
       "page": 116,
       "texture": "Flutes and clarinets in loud swirling runs (a2, f); horns sf, dim.; strings divided and plucked."
     },
-    "p116.33": {"t": 209.84, "page": 116, "pos": 0.33},
-    "p116.67": {"t": 212.76, "page": 116, "pos": 0.67},
-    "p117.30": {"t": 218.96, "page": 117, "pos": 0.3},
-    "p117.80": {"t": 224.56, "page": 117, "pos": 0.8},
+    "p116.33": {"t": 209.84, "page": 116},
+    "p116.67": {"t": 212.76, "page": 116},
+    "p117.30": {"t": 218.96, "page": 117},
+    "p117.80": {"t": 224.56, "page": 117},
     "D": {
       "t": 226.5,
       "page": 117,
@@ -199,16 +194,16 @@
       "page": 119,
       "texture": "Flutes take the dance (dolcissimo, poco più f) with triangle, tambourine and snare drum; muted strings pizzicato."
     },
-    "p119.25": {"t": 244.28, "page": 119, "pos": 0.25},
-    "p121.33": {"t": 259.78, "page": 121, "pos": 0.33},
+    "p119.25": {"t": 244.28, "page": 119},
+    "p121.33": {"t": 259.78, "page": 121},
     "F": {
       "t": 259.8,
       "page": 121,
       "texture": "Harp chords; muted violins (arco, espressivo) sing the dance; flutes and clarinets in soft runs; triangle, tambourine, snare and cymbals (pp. 122–125)."
     },
-    "p122.67": {"t": 267.62, "page": 122, "pos": 0.67},
-    "p125.33": {"t": 283.08, "page": 125, "pos": 0.33},
-    "p126.40": {"t": 291.14, "page": 126, "pos": 0.4},
+    "p122.67": {"t": 267.62, "page": 122},
+    "p125.33": {"t": 283.08, "page": 125},
+    "p126.40": {"t": 291.14, "page": 126},
     "G": {
       "t": 300.5,
       "page": 127,
@@ -219,10 +214,10 @@
       "page": 129,
       "texture": "Harp arpeggio f; violins and cellos ‘passionato’; woodwinds and timpani; the dance builds (pp. 130–132) to ff with brilliant pizzicato."
     },
-    "p129.33": {"t": 313.45, "page": 129, "pos": 0.33},
-    "p132.25": {"t": 330.45, "page": 132, "pos": 0.25},
-    "p132.50": {"t": 332.6, "page": 132, "pos": 0.5},
-    "p132.60": {"t": 333.46, "page": 132, "pos": 0.6},
+    "p129.33": {"t": 313.45, "page": 129},
+    "p132.25": {"t": 330.45, "page": 132},
+    "p132.50": {"t": 332.6, "page": 132},
+    "p132.60": {"t": 333.46, "page": 132},
     "I": {
       "t": 339.2,
       "page": 133,
@@ -230,8 +225,8 @@
       "key": "G major",
       "texture": "After a fortissimo chord: violins dolce e cantabile with the opening melody; flutes, clarinets and bassoons hold soft chords."
     },
-    "p133.25": {"t": 340.57, "page": 133, "pos": 0.25},
-    "p134.50": {"t": 367.0, "page": 134, "pos": 0.5},
+    "p133.25": {"t": 340.57, "page": 133},
+    "p134.50": {"t": 367.0, "page": 134},
     "K": {
       "t": 367.5,
       "page": 134,
@@ -248,45 +243,45 @@
       "tempo": "Recit. Lento",
       "texture": "Orchestra silent except harp chords: solo violin, espressivo — Scheherazade's theme — then a cadenza (p)."
     },
-    "p135.40": {"t": 406.4, "page": 135, "pos": 0.4},
+    "p135.40": {"t": 406.4, "page": 135},
     "L": {
       "t": 442.4,
       "page": 136,
       "tempo": "Tempo I",
       "texture": "Solo violin in rippling arpeggios while flute, oboe, cor anglais and bassoon sing the melody (dolce); then the violin plays it ‘cantabile con forza’."
     },
-    "p136.67": {"t": 461.76, "page": 136, "pos": 0.67},
-    "p137.50": {"t": 481.0, "page": 137, "pos": 0.5},
-    "p137.75": {"t": 485.85, "page": 137, "pos": 0.75},
+    "p136.67": {"t": 461.76, "page": 136},
+    "p137.50": {"t": 481.0, "page": 137},
+    "p137.75": {"t": 485.85, "page": 137},
     "M": {
       "t": 486.0,
       "page": 137,
       "tempo": "Allargando assai",
       "texture": "Fortissimo: all violins (tutti) and full orchestra with the melody, broad; then a tempo with solo flute, clarinet and solo violin (p. 138)."
     },
-    "p138.67": {"t": 502.02, "page": 138, "pos": 0.67},
+    "p138.67": {"t": 502.02, "page": 138},
     "M.rip": {
       "t": 507.6,
       "page": 139,
       "texture": "Flutes and clarinets in long rippling runs, pp, with harp glissandi; strings hold (colla parte) (pp. 139–141)."
     },
-    "p140.50": {"t": 512.4, "page": 140, "pos": 0.5},
-    "p141.60": {"t": 516.96, "page": 141, "pos": 0.6},
+    "p140.50": {"t": 512.4, "page": 140},
+    "p141.60": {"t": 516.96, "page": 141},
     "N": {
       "t": 518.6,
       "page": 142,
       "texture": "Soft bassoons and horn with a dolce melody over low strings; then violins (p)."
     },
-    "p142.80": {"t": 533.16, "page": 142, "pos": 0.8},
-    "p143.50": {"t": 543.9, "page": 143, "pos": 0.5},
+    "p142.80": {"t": 533.16, "page": 142},
+    "p143.50": {"t": 543.9, "page": 143},
     "O": {
       "t": 547.0,
       "page": 143,
       "tempo": "Pochissimo più animato",
       "texture": "After a pause: the dance again in woodwinds and strings, p, with horn triplets and plucked strings; building, cresc. poco a poco (pp. 144–145), forte (p. 146), then cantabile strings with harp (p. 147)."
     },
-    "p147.50": {"t": 576.55, "page": 147, "pos": 0.5},
-    "p149.40": {"t": 595.3, "page": 149, "pos": 0.4},
+    "p147.50": {"t": 576.55, "page": 147},
+    "p149.40": {"t": 595.3, "page": 149},
     "P": {
       "t": 599.8,
       "page": 149,

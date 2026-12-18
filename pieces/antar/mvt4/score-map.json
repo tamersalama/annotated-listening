@@ -1,43 +1,172 @@
 {
-  "schema": "antar-score-map/v1",
   "edition": "Belaieff full score, 1875 revision (IMSLP48364), Movement IV, pp. 119–150",
   "video": {
-    "videoId": "RauemJWOicI",
     "movementStartSeconds": 1335.0,
-    "movementEndSeconds": 1830.2,
     "method": "Page turns detected in the score video (ffmpeg scene detection). Letter times are interpolated by bar position inside the page, so expect ±2 s."
   },
   "pageTurns": {
-    "119": 0.0, "120": 12.3, "121": 43.5, "122": 100.8, "123": 109.6, "124": 118.2,
-    "125": 126.5, "126": 135.2, "127": 141.4, "128": 148.0, "129": 154.5, "130": 161.1,
-    "131": 168.3, "132": 175.5, "133": 199.6, "134": 228.8, "135": 264.2, "136": 281.5,
-    "137": 290.0, "138": 296.5, "139": 309.2, "140": 315.5, "141": 321.9, "142": 328.3,
-    "143": 334.8, "144": 341.2, "145": 347.7, "146": 355.7, "147": 363.5, "148": 380.1,
-    "149": 400.7, "150": 426.5, "end": 495.2
+    "119": 0.0,
+    "120": 12.3,
+    "121": 43.5,
+    "122": 100.8,
+    "123": 109.6,
+    "124": 118.2,
+    "125": 126.5,
+    "126": 135.2,
+    "127": 141.4,
+    "128": 148.0,
+    "129": 154.5,
+    "130": 161.1,
+    "131": 168.3,
+    "132": 175.5,
+    "133": 199.6,
+    "134": 228.8,
+    "135": 264.2,
+    "136": 281.5,
+    "137": 290.0,
+    "138": 296.5,
+    "139": 309.2,
+    "140": 315.5,
+    "141": 321.9,
+    "142": 328.3,
+    "143": 334.8,
+    "144": 341.2,
+    "145": 347.7,
+    "146": 355.7,
+    "147": 363.5,
+    "148": 380.1,
+    "149": 400.7,
+    "150": 426.5
   },
   "marks": {
-    "start": { "t": 0.0,   "page": 119, "tempo": "Allegretto vivace", "metre": "6/8", "key": "D major", "texture": "Flutes flutter pp over a held horn note; harp; brief divided-violin chord. Cellos and basses rest." },
-    "A":     { "t": 24.5,  "page": 120, "tempo": "Andante amoroso", "metre": "2/4", "key": "D♭ major", "texture": "Mélodie arabe on cor anglais, bassoons sustain chords beneath." },
-    "A.fl":  { "t": 63.3,  "page": 121, "texture": "Flute I takes the melody; flute II adds a quiet line." },
-    "A.eh":  { "t": 76.5,  "page": 121, "texture": "Cor anglais and bassoons return with the melody." },
-    "B":     { "t": 98.6,  "page": 121, "metre": "6/8", "texture": "Muted violins and violas start a soft ostinato; solo clarinet sings ornamented phrases; flutes add light staccato flutter; harp glissandi; two solo cellos and basses pizzicato." },
-    "C":     { "t": 135.2, "page": 126, "metre": "2/4 (with 6/8 arpeggios)", "key": "A major", "texture": "Mélodie arabe in the cellos (mf espressivo); clarinet and harp ripple in arpeggios; flutes and horns hold chords; basses pedal." },
-    "D":     { "t": 150.2, "page": 128, "texture": "First violins join (sul A), oboe and cor anglais add counter-lines; cresc. poco a poco." },
-    "D.f":   { "t": 165.9, "page": 130, "texture": "Climax: forte, full winds and strings." },
-    "E":     { "t": 170.7, "page": 131, "texture": "Flute arabesques in sextuplets over harp; then clarinet II melody with pizzicato cellos and basses." },
-    "F":     { "t": 184.3, "page": 132, "metre": "6/8", "texture": "Violas alone (senza sord.) start a rocking ostinato; a solo bassoon line pp; cellos and basses re-enter arco pp." },
-    "G":     { "t": 205.9, "page": 133, "metre": "2/4 / 6/8", "texture": "High held flutes, harp repeated chords; violas carry the melody, then oboe and bassoon; violins put mutes on." },
-    "H":     { "t": 237.7, "page": 134, "key": "D♭ major", "texture": "Mélodie arabe on oboe, p dolce, over muted strings in triplets; flute I takes over." },
-    "I":     { "t": 264.2, "page": 135, "metre": "6/8", "texture": "Timpani ostinato pp; horns hold; bassoons a2 and cellos play a dark low phrase (Antar's theme); cor anglais answers." },
-    "K":     { "t": 294.3, "page": 137, "tempo": "Animato assai", "texture": "Cellos f cantabile with the Mélodie arabe over the muted-string ostinato and harp arpeggios." },
-    "L":     { "t": 309.2, "page": 139, "tempo": "Poco accelerando", "texture": "Strings p cantabile (violins, violas, cellos) carry the melody; flutes, clarinets and bassoons chatter leggieramente; harp chords; three solo violins." },
-    "M":     { "t": 326.2, "page": 141, "texture": "Tutti violins, violas and cellos 'con passione' in octaves; winds pulse; timpani roll; long crescendo." },
-    "M.ff":  { "t": 345.5, "page": 144, "tempo": "poco rit.", "texture": "Peak: ff winds, strings and timpani." },
-    "N":     { "t": 350.4, "page": 145, "tempo": "Tempo I", "texture": "Calm returns: clarinet arabesque, cellos line, harp arpeggios." },
-    "N2":    { "t": 360.9, "page": 146, "tempo": "Tempo I", "texture": "Flute arabesques return; violins and violas carry the melody. Cellos and basses tacet al fine." },
-    "N3":    { "t": 363.5, "page": 147, "texture": "Flute I sings the Mélodie arabe pp over muted-string triplets (violins, violas)." },
-    "O":     { "t": 380.1, "page": 148, "texture": "Flutes in soft repeated chords (the opening flutter); oboe; horns; timpani pp; tam-tam and harp glissandi; muted first violins at the end." },
-    "P":     { "t": 441.8, "page": 150, "texture": "Fermatas; oboe 'a piacere' with the last Mélodie fragments; harp chords (C♯ = D♭ major); horns; poco ritard. to the final chord." },
-    "end":   { "t": 495.2, "page": 150 }
+    "start": {
+      "t": 0.0,
+      "page": 119,
+      "tempo": "Allegretto vivace",
+      "metre": "6/8",
+      "key": "D major",
+      "texture": "Flutes flutter pp over a held horn note; harp; brief divided-violin chord. Cellos and basses rest."
+    },
+    "A": {
+      "t": 24.5,
+      "page": 120,
+      "tempo": "Andante amoroso",
+      "metre": "2/4",
+      "key": "D♭ major",
+      "texture": "Mélodie arabe on cor anglais, bassoons sustain chords beneath."
+    },
+    "A.fl": {
+      "t": 63.3,
+      "page": 121,
+      "texture": "Flute I takes the melody; flute II adds a quiet line."
+    },
+    "A.eh": {
+      "t": 76.5,
+      "page": 121,
+      "texture": "Cor anglais and bassoons return with the melody."
+    },
+    "B": {
+      "t": 98.6,
+      "page": 121,
+      "metre": "6/8",
+      "texture": "Muted violins and violas start a soft ostinato; solo clarinet sings ornamented phrases; flutes add light staccato flutter; harp glissandi; two solo cellos and basses pizzicato."
+    },
+    "C": {
+      "t": 135.2,
+      "page": 126,
+      "metre": "2/4 (with 6/8 arpeggios)",
+      "key": "A major",
+      "texture": "Mélodie arabe in the cellos (mf espressivo); clarinet and harp ripple in arpeggios; flutes and horns hold chords; basses pedal."
+    },
+    "D": {
+      "t": 150.2,
+      "page": 128,
+      "texture": "First violins join (sul A), oboe and cor anglais add counter-lines; cresc. poco a poco."
+    },
+    "D.f": {
+      "t": 165.9,
+      "page": 130,
+      "texture": "Climax: forte, full winds and strings."
+    },
+    "E": {
+      "t": 170.7,
+      "page": 131,
+      "texture": "Flute arabesques in sextuplets over harp; then clarinet II melody with pizzicato cellos and basses."
+    },
+    "F": {
+      "t": 184.3,
+      "page": 132,
+      "metre": "6/8",
+      "texture": "Violas alone (senza sord.) start a rocking ostinato; a solo bassoon line pp; cellos and basses re-enter arco pp."
+    },
+    "G": {
+      "t": 205.9,
+      "page": 133,
+      "metre": "2/4 / 6/8",
+      "texture": "High held flutes, harp repeated chords; violas carry the melody, then oboe and bassoon; violins put mutes on."
+    },
+    "H": {
+      "t": 237.7,
+      "page": 134,
+      "key": "D♭ major",
+      "texture": "Mélodie arabe on oboe, p dolce, over muted strings in triplets; flute I takes over."
+    },
+    "I": {
+      "t": 264.2,
+      "page": 135,
+      "metre": "6/8",
+      "texture": "Timpani ostinato pp; horns hold; bassoons a2 and cellos play a dark low phrase (Antar's theme); cor anglais answers."
+    },
+    "K": {
+      "t": 294.3,
+      "page": 137,
+      "tempo": "Animato assai",
+      "texture": "Cellos f cantabile with the Mélodie arabe over the muted-string ostinato and harp arpeggios."
+    },
+    "L": {
+      "t": 309.2,
+      "page": 139,
+      "tempo": "Poco accelerando",
+      "texture": "Strings p cantabile (violins, violas, cellos) carry the melody; flutes, clarinets and bassoons chatter leggieramente; harp chords; three solo violins."
+    },
+    "M": {
+      "t": 326.2,
+      "page": 141,
+      "texture": "Tutti violins, violas and cellos 'con passione' in octaves; winds pulse; timpani roll; long crescendo."
+    },
+    "M.ff": {
+      "t": 345.5,
+      "page": 144,
+      "tempo": "poco rit.",
+      "texture": "Peak: ff winds, strings and timpani."
+    },
+    "N": {
+      "t": 350.4,
+      "page": 145,
+      "tempo": "Tempo I",
+      "texture": "Calm returns: clarinet arabesque, cellos line, harp arpeggios."
+    },
+    "N2": {
+      "t": 360.9,
+      "page": 146,
+      "tempo": "Tempo I",
+      "texture": "Flute arabesques return; violins and violas carry the melody. Cellos and basses tacet al fine."
+    },
+    "N3": {
+      "t": 363.5,
+      "page": 147,
+      "texture": "Flute I sings the Mélodie arabe pp over muted-string triplets (violins, violas)."
+    },
+    "O": {
+      "t": 380.1,
+      "page": 148,
+      "texture": "Flutes in soft repeated chords (the opening flutter); oboe; horns; timpani pp; tam-tam and harp glissandi; muted first violins at the end."
+    },
+    "P": {
+      "t": 441.8,
+      "page": 150,
+      "texture": "Fermatas; oboe 'a piacere' with the last Mélodie fragments; harp chords (C♯ = D♭ major); horns; poco ritard. to the final chord."
+    },
+    "end": {"t": 495.2, "page": 150}
   }
 }

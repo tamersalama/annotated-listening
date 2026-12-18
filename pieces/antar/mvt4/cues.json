@@ -1,5 +1,4 @@
 {
-  "_doc": "Cues and story chapters tied to score marks. 'from'/'to' are mark ids in score-map.json; optional 'fromOffset'/'toOffset' in seconds. Build with: python3 tools/build.py antar",
   "replayPrompts": [
     {
       "label": "Mélodie arabe — cor anglais",
@@ -21,8 +20,6 @@
   "cues": [
     {
       "from": "start",
-      "to": "A",
-      "toOffset": -12.5,
       "kind": "story",
       "caption": "Three gifts were promised to Antar: vengeance, power… and love. This is the last one.",
       "note": "Rimsky first called this movement ‘The Joy of Love’.",
@@ -30,7 +27,6 @@
         {
           "name": "Flutes",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "flutes"
           ]
@@ -38,7 +34,6 @@
         {
           "name": "Horn",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "horns"
           ]
@@ -46,7 +41,6 @@
         {
           "name": "Harp",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "harp"
           ]
@@ -57,7 +51,6 @@
     {
       "from": "start",
       "fromOffset": 12,
-      "to": "A",
       "kind": "tip",
       "caption": "Airy, fluttering flutes over one long horn note — a fairy-tale shimmer before the love song begins.",
       "note": "Cellos and basses are silent here: the whole opening floats with no bass at all.",
@@ -65,7 +58,6 @@
         {
           "name": "Flutes",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "flutes"
           ]
@@ -73,7 +65,6 @@
         {
           "name": "Horn",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "horns"
           ]
@@ -81,7 +72,6 @@
         {
           "name": "Violins",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "violins1",
             "violins2"
@@ -91,7 +81,6 @@
     },
     {
       "from": "A",
-      "to": "A.fl",
       "kind": "theme",
       "caption": "Andante amoroso. The Mélodie arabe — the love song — on the cor anglais, with bassoons glowing underneath.",
       "note": "The cor anglais is a lower, darker cousin of the oboe; its reedy voice gives the melody its Eastern colour.",
@@ -104,7 +93,6 @@
         {
           "name": "Cor anglais",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "oboes"
           ]
@@ -112,7 +100,6 @@
         {
           "name": "Bassoons",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "bassoons"
           ]
@@ -121,7 +108,6 @@
     },
     {
       "from": "A.fl",
-      "to": "A.eh",
       "kind": "instrument",
       "caption": "The flute takes the melody — same tune, now silvery and high.",
       "note": "Rimsky hands one melody from instrument to instrument; listen for the change of colour, not of tune.",
@@ -129,7 +115,6 @@
         {
           "name": "Flute",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "flutes"
           ]
@@ -137,7 +122,6 @@
         {
           "name": "Horns",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "horns"
           ]
@@ -146,7 +130,6 @@
     },
     {
       "from": "A.eh",
-      "to": "B",
       "kind": "theme",
       "caption": "Back to the cor anglais and bassoons. The phrase sighs and settles.",
       "note": "No strings at all so far in this slow section — only a handful of wind players.",
@@ -154,7 +137,6 @@
         {
           "name": "Cor anglais",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "oboes"
           ]
@@ -162,7 +144,6 @@
         {
           "name": "Bassoons",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "bassoons"
           ]
@@ -171,7 +152,6 @@
     },
     {
       "from": "B",
-      "to": "C",
       "kind": "craft",
       "caption": "A soft, rocking pulse in muted strings. A solo clarinet sings ornamented phrases; harp glissandi sweep past.",
       "note": "Violins and violas play ‘con sordino’ (muted), which veils their tone. Two solo cellos and the basses only pluck.",
@@ -179,7 +159,6 @@
         {
           "name": "Clarinet",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "clarinets"
           ]
@@ -187,7 +166,6 @@
         {
           "name": "Muted strings",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "violins1",
             "violins2",
@@ -197,7 +175,6 @@
         {
           "name": "Flutes",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "flutes"
           ]
@@ -205,7 +182,6 @@
         {
           "name": "Harp",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "harp"
           ]
@@ -213,7 +189,6 @@
         {
           "name": "Cellos & basses (pizz.)",
           "role": "bass",
-          "prominence": 1,
           "seats": [
             "cellos",
             "basses"
@@ -223,7 +198,6 @@
     },
     {
       "from": "C",
-      "to": "D",
       "kind": "theme",
       "caption": "Now the cellos sing the Mélodie arabe — warm and close, in a new key (A major).",
       "note": "Clarinet and harp ripple underneath in a different metre (6/8 against 2/4), like water under a song.",
@@ -235,7 +209,6 @@
         {
           "name": "Cellos",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "cellos"
           ]
@@ -243,7 +216,6 @@
         {
           "name": "Clarinet",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "clarinets"
           ]
@@ -251,7 +223,6 @@
         {
           "name": "Harp",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "harp"
           ]
@@ -259,7 +230,6 @@
         {
           "name": "Flutes & horns",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "flutes",
             "horns"
@@ -268,7 +238,6 @@
         {
           "name": "Basses",
           "role": "bass",
-          "prominence": 1,
           "seats": [
             "basses"
           ]
@@ -277,7 +246,6 @@
     },
     {
       "from": "D",
-      "to": "E",
       "kind": "form",
       "caption": "The first violins join the cellos and everything swells — the love song blooms to a forte climax.",
       "note": "‘Cresc. poco a poco’ — growing little by little. Oboe and cor anglais add counter-melodies.",
@@ -285,7 +253,6 @@
         {
           "name": "Violins",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "violins1"
           ]
@@ -293,7 +260,6 @@
         {
           "name": "Cellos",
           "role": "melody",
-          "prominence": 2,
           "seats": [
             "cellos"
           ]
@@ -301,7 +267,6 @@
         {
           "name": "Oboe & cor anglais",
           "role": "colour",
-          "prominence": 2,
           "seats": [
             "oboes"
           ]
@@ -309,7 +274,6 @@
         {
           "name": "Harp",
           "role": "accompaniment",
-          "prominence": 1,
           "seats": [
             "harp"
           ]
@@ -317,7 +281,6 @@
         {
           "name": "Strings",
           "role": "accompaniment",
-          "prominence": 1,
           "seats": [
             "violins2",
             "violas",
@@ -328,7 +291,6 @@
     },
     {
       "from": "E",
-      "to": "F",
       "kind": "instrument",
       "caption": "Flute arabesques spiral over the harp; then a clarinet carries the tune with plucked cellos below.",
       "note": "The climax melts into decoration.",
@@ -336,7 +298,6 @@
         {
           "name": "Flute",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "flutes"
           ]
@@ -344,7 +305,6 @@
         {
           "name": "Clarinet",
           "role": "melody",
-          "prominence": 2,
           "seats": [
             "clarinets"
           ]
@@ -352,7 +312,6 @@
         {
           "name": "Harp",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "harp"
           ]
@@ -360,7 +319,6 @@
         {
           "name": "Cellos & basses (pizz.)",
           "role": "bass",
-          "prominence": 1,
           "seats": [
             "cellos",
             "basses"
@@ -370,7 +328,6 @@
     },
     {
       "from": "F",
-      "to": "G",
       "kind": "craft",
       "caption": "The violas alone start a rocking figure; a bassoon murmurs a low line above it.",
       "note": "A bare, intimate texture — two voices and very little else.",
@@ -378,7 +335,6 @@
         {
           "name": "Violas",
           "role": "accompaniment",
-          "prominence": 3,
           "seats": [
             "violas"
           ]
@@ -386,7 +342,6 @@
         {
           "name": "Bassoon",
           "role": "melody",
-          "prominence": 2,
           "seats": [
             "bassoons"
           ]
@@ -394,7 +349,6 @@
         {
           "name": "Cellos & basses",
           "role": "bass",
-          "prominence": 1,
           "seats": [
             "cellos",
             "basses"
@@ -404,7 +358,6 @@
     },
     {
       "from": "G",
-      "to": "H",
       "kind": "instrument",
       "caption": "High flutes hang in the air, harp chords tick softly, and the violas carry the melody.",
       "note": "Then oboe and bassoon take turns with the phrase.",
@@ -412,7 +365,6 @@
         {
           "name": "Violas",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "violas"
           ]
@@ -420,7 +372,6 @@
         {
           "name": "Flutes",
           "role": "colour",
-          "prominence": 2,
           "seats": [
             "flutes"
           ]
@@ -428,7 +379,6 @@
         {
           "name": "Harp",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "harp"
           ]
@@ -436,7 +386,6 @@
         {
           "name": "Oboe & bassoon",
           "role": "melody",
-          "prominence": 1,
           "seats": [
             "oboes",
             "bassoons"
@@ -446,7 +395,6 @@
     },
     {
       "from": "H",
-      "to": "I",
       "kind": "theme",
       "caption": "Home key, and the love song returns — this time on the oboe, ‘p dolce’, over muted strings.",
       "note": "This returning melody is the refrain of the movement: each return wears a new instrument.",
@@ -454,7 +402,6 @@
         {
           "name": "Oboe",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "oboes"
           ]
@@ -462,7 +409,6 @@
         {
           "name": "Muted strings",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "violins1",
             "violins2",
@@ -472,7 +418,6 @@
         {
           "name": "Flute",
           "role": "melody",
-          "prominence": 1,
           "seats": [
             "flutes"
           ]
@@ -481,7 +426,6 @@
     },
     {
       "from": "I",
-      "to": "K",
       "kind": "theme",
       "caption": "A soft drumbeat begins. Bassoons and cellos play a dark, noble phrase — Antar himself, inside the love music.",
       "note": "A soft, steady drum pattern under held horns; the cor anglais answers.",
@@ -494,7 +438,6 @@
         {
           "name": "Bassoons",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "bassoons"
           ]
@@ -502,7 +445,6 @@
         {
           "name": "Cellos",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "cellos"
           ]
@@ -510,7 +452,6 @@
         {
           "name": "Timpani",
           "role": "bass",
-          "prominence": 2,
           "seats": [
             "timpani"
           ]
@@ -518,7 +459,6 @@
         {
           "name": "Horns",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "horns"
           ]
@@ -526,7 +466,6 @@
         {
           "name": "Cor anglais",
           "role": "melody",
-          "prominence": 1,
           "seats": [
             "oboes"
           ]
@@ -535,7 +474,6 @@
     },
     {
       "from": "K",
-      "to": "L",
       "kind": "theme",
       "caption": "Animato assai — faster. The cellos sing out, forte cantabile, over shimmering muted strings and harp.",
       "note": "The same love song — now urgent and full-voiced.",
@@ -543,7 +481,6 @@
         {
           "name": "Cellos",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "cellos"
           ]
@@ -551,7 +488,6 @@
         {
           "name": "Muted strings",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "violins1",
             "violins2",
@@ -561,7 +497,6 @@
         {
           "name": "Harp",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "harp"
           ]
@@ -569,7 +504,6 @@
         {
           "name": "Basses",
           "role": "bass",
-          "prominence": 1,
           "seats": [
             "basses"
           ]
@@ -578,7 +512,6 @@
     },
     {
       "from": "L",
-      "to": "M",
       "kind": "craft",
       "caption": "Poco accelerando. The strings sing together while the woodwinds chatter lightly in the background.",
       "note": "Two layers at once — a long cantabile line and quick ‘leggieramente’ wind patter.",
@@ -586,7 +519,6 @@
         {
           "name": "Strings",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "violins1",
             "violins2",
@@ -597,7 +529,6 @@
         {
           "name": "Flutes, clarinets, bassoons",
           "role": "colour",
-          "prominence": 2,
           "seats": [
             "flutes",
             "clarinets",
@@ -607,7 +538,6 @@
         {
           "name": "Harp",
           "role": "accompaniment",
-          "prominence": 1,
           "seats": [
             "harp"
           ]
@@ -615,7 +545,6 @@
         {
           "name": "Basses",
           "role": "bass",
-          "prominence": 1,
           "seats": [
             "basses"
           ]
@@ -624,7 +553,6 @@
     },
     {
       "from": "M",
-      "to": "M.ff",
       "kind": "form",
       "caption": "‘Con passione.’ All the strings in octaves, winds pulsing, the timpani rolling — the great climax of love.",
       "note": "A long crescendo to fortissimo.",
@@ -632,7 +560,6 @@
         {
           "name": "Strings",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "violins1",
             "violins2",
@@ -643,7 +570,6 @@
         {
           "name": "Woodwinds",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "flutes",
             "oboes",
@@ -654,7 +580,6 @@
         {
           "name": "Horns",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "horns"
           ]
@@ -662,7 +587,6 @@
         {
           "name": "Timpani",
           "role": "accent",
-          "prominence": 2,
           "seats": [
             "timpani"
           ]
@@ -670,7 +594,6 @@
         {
           "name": "Harp",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "harp"
           ]
@@ -678,7 +601,6 @@
         {
           "name": "Basses",
           "role": "bass",
-          "prominence": 1,
           "seats": [
             "basses"
           ]
@@ -687,7 +609,6 @@
     },
     {
       "from": "M.ff",
-      "to": "N",
       "kind": "tip",
       "caption": "Fortissimo — then the music pulls back (poco rit.).",
       "note": "Listen for the brakes: the peak is short.",
@@ -695,7 +616,6 @@
         {
           "name": "Full orchestra",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "all"
           ]
@@ -704,7 +624,6 @@
     },
     {
       "from": "N",
-      "to": "N3",
       "kind": "story",
       "caption": "Tempo I. Calm returns: a clarinet arabesque, a last phrase in the cellos — then the low strings fall silent for good.",
       "note": "From here the cellos and basses stop for good: the music loses its floor and starts to float away.",
@@ -712,7 +631,6 @@
         {
           "name": "Clarinet",
           "role": "melody",
-          "prominence": 2,
           "seats": [
             "clarinets"
           ]
@@ -720,7 +638,6 @@
         {
           "name": "Cellos",
           "role": "melody",
-          "prominence": 2,
           "seats": [
             "cellos"
           ]
@@ -728,7 +645,6 @@
         {
           "name": "Flute",
           "role": "colour",
-          "prominence": 2,
           "seats": [
             "flutes"
           ]
@@ -736,7 +652,6 @@
         {
           "name": "Harp",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "harp"
           ]
@@ -746,7 +661,6 @@
     },
     {
       "from": "N3",
-      "to": "O",
       "kind": "theme",
       "caption": "The flute sings the love song one more time, pianissimo, over muted strings.",
       "note": "The same soft accompaniment as when the oboe brought the song back — a memory of it.",
@@ -754,7 +668,6 @@
         {
           "name": "Flute",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "flutes"
           ]
@@ -762,7 +675,6 @@
         {
           "name": "Violins & violas",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "violins1",
             "violins2",
@@ -773,7 +685,6 @@
     },
     {
       "from": "O",
-      "to": "P",
       "kind": "story",
       "caption": "The opening flutter returns in the flutes. A soft drum, a stroke of tam-tam, a harp glissando — the dream is fading.",
       "note": "The tam-tam (a large gong) marks the moment. Listen for how little is left in the orchestra.",
@@ -781,7 +692,6 @@
         {
           "name": "Flutes",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "flutes"
           ]
@@ -789,7 +699,6 @@
         {
           "name": "Oboe",
           "role": "melody",
-          "prominence": 1,
           "seats": [
             "oboes"
           ]
@@ -797,7 +706,6 @@
         {
           "name": "Horns",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "horns"
           ]
@@ -805,7 +713,6 @@
         {
           "name": "Timpani & tam-tam",
           "role": "accent",
-          "prominence": 1,
           "seats": [
             "timpani",
             "percussion"
@@ -814,7 +721,6 @@
         {
           "name": "Harp",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "harp"
           ]
@@ -822,7 +728,6 @@
         {
           "name": "Muted violins",
           "role": "melody",
-          "prominence": 1,
           "seats": [
             "violins1",
             "violins2"
@@ -833,7 +738,6 @@
     },
     {
       "from": "P",
-      "to": "end",
       "kind": "form",
       "caption": "Long pauses. The oboe plays the last fragments of the love song ‘a piacere’ — freely — over harp chords. The end.",
       "note": "Listen to the silences between phrases — they are part of the ending.",
@@ -841,7 +745,6 @@
         {
           "name": "Oboe",
           "role": "melody",
-          "prominence": 3,
           "seats": [
             "oboes"
           ]
@@ -849,7 +752,6 @@
         {
           "name": "Harp",
           "role": "accompaniment",
-          "prominence": 2,
           "seats": [
             "harp"
           ]
@@ -857,7 +759,6 @@
         {
           "name": "Flutes & clarinets",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "flutes",
             "clarinets"
@@ -866,7 +767,6 @@
         {
           "name": "Horns",
           "role": "colour",
-          "prominence": 1,
           "seats": [
             "horns"
           ]
@@ -874,7 +774,6 @@
         {
           "name": "Violins",
           "role": "accompaniment",
-          "prominence": 1,
           "seats": [
             "violins1",
             "violins2"
@@ -897,37 +796,31 @@
       {
         "title": "Palmyra",
         "from": "start",
-        "to": "A",
         "text": "The fairy’s world: airy, weightless, magical. Nothing in the bass — we are not quite on the ground."
       },
       {
         "title": "The love song",
         "from": "A",
-        "to": "C",
         "text": "Love arrives as a single, languid melody — the Mélodie arabe. Remember its shape: it is the heart of the movement."
       },
       {
         "title": "Love deepens",
         "from": "C",
-        "to": "I",
         "text": "The song passes from voice to voice, growing warmer each time: the same love in a new light."
       },
       {
         "title": "Antar’s shadow",
         "from": "I",
-        "to": "K",
         "text": "Under a soft, steady beat, a darker voice: Antar himself. The hero who asked to die if love faded is still there inside the happiness."
       },
       {
         "title": "Passion",
         "from": "K",
-        "to": "N",
         "text": "The love song becomes urgent, then overwhelming."
       },
       {
         "title": "The last kiss",
         "from": "N",
-        "to": "end",
         "text": "Calm returns as the music thins. Antar’s love begins to cool, and Gul-Nazar keeps her promise: one last kiss, and he dies in her arms."
       }
     ]

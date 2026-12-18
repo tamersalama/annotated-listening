@@ -24,20 +24,20 @@ WORK = {
 }
 SCORE = {
     "edition": "Ed.", "video": {"videoId": "vid", "movementStartSeconds": 10.0},
-    "pageTurns": {"1": 0.0, "2": 20.0, "end": 40.0},
+    "pageTurns": {"1": 0.0, "2": 20.0},
     "marks": {"start": {"t": 0.0, "page": 1}, "A": {"t": 10.0, "page": 1},
               "B": {"t": 20.0, "page": 2}, "end": {"t": 40.0, "page": 2}},
 }
-INS = [{"name": "Flutes", "role": "melody", "prominence": 3, "seats": ["flutes"]}]
+INS = [{"name": "Flutes", "role": "melody", "seats": ["flutes"]}]
 CUES = {
     "replayPrompts": [{"label": "r", "from": "A", "to": "B"}],
     "cues": [
-        {"from": "start", "to": "A", "kind": "story", "caption": "one", "instruments": INS},
-        {"from": "A", "to": "B", "kind": "theme", "caption": "two", "instruments": INS},
-        {"from": "B", "to": "end", "kind": "tip", "caption": "three", "instruments": INS},
+        {"from": "start", "kind": "story", "caption": "one", "instruments": INS, "interpretation": True},
+        {"from": "A", "kind": "theme", "caption": "two", "instruments": INS},
+        {"from": "B", "kind": "tip", "caption": "three", "instruments": INS},
     ],
-    "story": {"intro": None, "chapters": [{"title": "x", "from": "start", "to": "B", "text": "t"},
-                                         {"title": "y", "from": "B", "to": "end", "text": "t"}]},
+    "story": {"intro": None, "chapters": [{"title": "x", "from": "start", "text": "t"},
+                                         {"title": "y", "from": "B", "text": "t"}]},
 }
 
 
@@ -73,7 +73,10 @@ class BuildTests(unittest.TestCase):
     def test_builds_and_check_is_clean(self):
         build.build("mini", check=False)
         m = self.compiled()["movements"][0]
-        self.assertEqual([c["start"] for c in m["cues"]], [0.0, 10.0, 20.0])
+        self.assertEqual([(c["start"], c["end"]) for c in m["cues"]], [(0.0, 10.0), (10.0, 20.0), (20.0, 40.0)])
+        self.assertEqual([(ch["start"], ch["end"]) for ch in m["story"]["chapters"]], [(0.0, 20.0), (20.0, 40.0)])
+        self.assertEqual([c["interpretation"] for c in m["cues"]], [True, False, False])
+        self.assertEqual(self.compiled()["themes"][0]["name"], "T")
         self.assertEqual(m["reference"]["movementStartSeconds"], 10.0)
         self.assertEqual(m["cues"][1]["score"], {"mark": "A", "page": 1})
         page = (self.tmp / "mini" / "index.html").read_text()
@@ -85,14 +88,14 @@ class BuildTests(unittest.TestCase):
         cues["cues"][0]["instruments"][0]["seats"] = ["piccolo"]
         self.assert_fails(cues, "unknown seat 'piccolo'")
 
-    def test_overlap(self):
+    def test_cues_in_time_order(self):
         cues = copy.deepcopy(CUES)
         cues["cues"][1]["from"] = "start"
-        self.assert_fails(cues, "before c01 ends")
+        self.assert_fails(cues, "c01: starts at 0.0, not before the next cue")
 
     def test_tacet(self):
         cues = copy.deepcopy(CUES)
-        cues["cues"][2]["instruments"] = [{"name": "Basses", "role": "bass", "prominence": 1, "seats": ["basses"]}]
+        cues["cues"][2]["instruments"] = [{"name": "Basses", "role": "bass", "seats": ["basses"]}]
         self.assert_fails(cues, "basses named after they go tacet at B")
 
     def test_context_needs_listed_source(self):
@@ -140,7 +143,7 @@ class BuildTests(unittest.TestCase):
     def test_seat_check_all_with_resting(self):
         score = self.score_with_parts([["p1", "flutes"], ["p2", "flutes"]])
         cues = copy.deepcopy(CUES)
-        cues["cues"][0]["instruments"] = [{"name": "Tutti", "role": "melody", "prominence": 3, "seats": ["all"]}]
+        cues["cues"][0]["instruments"] = [{"name": "Tutti", "role": "melody", "seats": ["all"]}]
         self.write(WORK, score, cues)
         with self.assertRaises(SystemExit) as cm:
             build.build("mini", check=False)
@@ -150,14 +153,14 @@ class BuildTests(unittest.TestCase):
         # flutes stop at mark A (t=10, mid page 1): cue A->B must not light them
         score = self.score_with_parts([["p1", "flutes"], ["A", "oboes"], ["p2", "flutes"]])
         cues = copy.deepcopy(CUES)
-        cues["cues"][1]["instruments"] = [{"name": "Oboes", "role": "melody", "prominence": 3, "seats": ["oboes"]}]
+        cues["cues"][1]["instruments"] = [{"name": "Oboes", "role": "melody", "seats": ["oboes"]}]
         self.write(WORK, score, cues)
         build.build("mini", check=False)
 
     def test_parts_need_known_points_every_page_and_order(self):
         cues = copy.deepcopy(CUES)
         for c in cues["cues"][1:]:
-            c["instruments"] = [{"name": "Oboes", "role": "melody", "prominence": 3, "seats": ["oboes"]}]
+            c["instruments"] = [{"name": "Oboes", "role": "melody", "seats": ["oboes"]}]
         for parts, text in [
             ([["p1", "flutes"], ["Q", "oboes"], ["p2", "oboes"]], "'Q' is neither a mark nor a page turn"),
             ([["p1", "flutes"], ["A", "oboes"]], "no entry for page 2"),
@@ -168,18 +171,10 @@ class BuildTests(unittest.TestCase):
                 build.build("mini", check=False)
             self.assertIn(text, str(cm.exception))
 
-    def test_mark_pos_range(self):
-        score = copy.deepcopy(SCORE)
-        score["marks"]["A"]["pos"] = 1.5
-        self.write(WORK, score, CUES)
-        with self.assertRaises(SystemExit) as cm:
-            build.build("mini", check=False)
-        self.assertIn("mark A: pos must be 0-1", str(cm.exception))
-
-    def test_chapter_gap(self):
+    def test_chapters_in_time_order(self):
         cues = copy.deepcopy(CUES)
-        cues["story"]["chapters"][0]["to"] = "A"
-        self.assert_fails(cues, "chapter gap/overlap")
+        cues["story"]["chapters"][1]["from"] = "start"
+        self.assert_fails(cues, "chapter 'x' starts at 0.0, not before the next one")
 
     def test_movement_without_cues_is_skipped(self):
         (self.tmp / "pieces" / "mini" / "mvt1" / "cues.json").unlink()

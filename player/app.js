@@ -63,6 +63,7 @@
     overlay: $("overlay"),
     ovInner: $("ov-inner"),
     ovTag: $("ov-tag"),
+    ovReading: $("ov-reading"),
     ovCounter: $("ov-counter"),
     ovStory: $("ov-story"),
     ovCaption: $("ov-caption"),
@@ -106,7 +107,7 @@
     setText("start-note", pg.startNote);
     const frame = $("yt-frame");
     if (frame && pg.iframeTitle) frame.title = pg.iframeTitle;
-    const n = DATA.themes.length;
+    const n = PIECE.themes.length;
     setText("cast-sub", "Know these " + (NUMBER_WORDS[n] || n) + " voices and the " +
       (DATA.movement ? "movement" : "music") + " tells a story");
 
@@ -197,7 +198,7 @@
 
   // ---------- Static content rendered from JSON ----------
   function renderCast() {
-    els.castGrid.innerHTML = DATA.themes.map((t) =>
+    els.castGrid.innerHTML = PIECE.themes.map((t) =>
       `<div class="cast-item">
          <h3>${esc(t.name)}</h3>
          <p>${esc(t.description)}</p>
@@ -234,7 +235,7 @@
   }
 
   function sourceLabel(url) {
-    const s = (DATA.sources || []).find((x) => x.url === url);
+    const s = (PIECE.sources || []).find((x) => x.url === url);
     return s ? s.label : url;
   }
 
@@ -245,13 +246,14 @@
         ? `<button class="cue-replay has-replay" type="button" data-replay="${c.id}">${ICON_REPLAY}Replay ${fmt(c.replay.from)}–${fmt(c.replay.to)}</button>`
         : "";
       return `<li class="cue-item" data-id="${c.id}" tabindex="0" role="button"
-                  aria-label="${fmt(c.start)} ${esc(c.kindLabel)}: ${esc(c.caption)}"
+                  aria-label="${fmt(c.start)} ${esc(c.kindLabel)}${c.interpretation ? " (a reading)" : ""}: ${esc(c.caption)}"
                   style="--kind-color:${c.color}">
                 <span class="cue-time">${fmt(c.start)}</span>
                 <div class="cue-body">
                   <div class="cue-meta">
                     <span class="cue-dot"></span>
                     <span class="cue-kind">${esc(c.kindLabel)}</span>
+                    ${c.interpretation ? '<span class="cue-reading">· a reading</span>' : ""}
                     <span class="cue-dur">${Math.round(c.end - c.start)}s</span>
                   </div>
                   <p class="cue-text">${esc(c.caption)}</p>
@@ -265,7 +267,7 @@
   }
 
   function renderSources() {
-    els.sources.innerHTML = DATA.sources.map((s) =>
+    els.sources.innerHTML = PIECE.sources.map((s) =>
       `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join("");
   }
 
@@ -394,6 +396,7 @@
     if (cue) {
       els.ovInner.style.setProperty("--kind-color", cue.color);
       els.ovTag.textContent = cue.kindLabel;
+      els.ovReading.hidden = !cue.interpretation;
       const idx = cues.findIndex((c) => c.id === cue.id);
       els.ovCounter.textContent = (idx + 1) + " / " + cues.length;
       els.ovCaption.textContent = cue.caption;
@@ -430,7 +433,7 @@
     probe.setAttribute("aria-hidden", "true");
     probe.style.cssText = "position:absolute;left:0;top:0;width:" + width + "px;min-height:0;visibility:hidden;pointer-events:none";
     const part = (cls) => probe.querySelector("." + cls);
-    const pChapter = part("ov-chapter"), pTag = part("ov-tag"), pCounter = part("ov-counter");
+    const pChapter = part("ov-chapter"), pTag = part("ov-tag"), pReading = part("ov-reading"), pCounter = part("ov-counter");
     const pStory = part("ov-story"), pCaption = part("ov-caption"), pNote = part("ov-note"), pScore = part("ov-score");
     els.overlay.appendChild(probe);
     let tallest = 0;
@@ -440,6 +443,7 @@
       pChapter.innerHTML = ch ? mark(ci + 1) + '<span class="tl-title">' + esc(ch.title) + "</span>" : "";
       pStory.textContent = ch ? ch.text : "";
       pTag.textContent = c.kindLabel;
+      pReading.hidden = !c.interpretation;
       pCounter.textContent = (i + 1) + " / " + cues.length;
       pCaption.textContent = c.caption;
       pNote.textContent = c.note || "";
