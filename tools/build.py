@@ -56,46 +56,43 @@ SILENT_SHARE = 0.05
 def parts_timeline(score, err):
     """score-map "parts" -> [(t0, t1, seats)] in movement seconds.
 
-    parts: {"<page>": [[fraction, "seat seat ..."], ...]}: from that point down the
-    page (0 = top, 0.5 = halfway through the page's bars) those sections have notes.
-    Score position maps to time through anchors: every page turn, plus every mark that
-    says where it sits on its page ("pos", 0-1). Between anchors time is spread evenly,
-    so give "pos" to marks after a cadenza, fermata or big ritardando."""
-    turns = sorted((v, k) for k, v in score.get("pageTurns", {}).items() if k != "end")
-    end = score.get("pageTurns", {}).get("end")
-    anchors = [(int(k), t) for t, k in turns]
-    anchors.append((int(turns[-1][1]) + 1, end))
-    for name, m in score["marks"].items():
-        if "pos" in m:
-            if not 0 <= m["pos"] < 1:
-                err(f"mark {name}: pos must be 0-1")
-            anchors.append((m["page"] + m["pos"], m["t"]))
-    anchors.sort()
-    for (p0, t0), (p1, t1) in zip(anchors, anchors[1:]):
-        if t1 < t0:
-            err(f"parts: mark positions out of order near page {p0:g} ({t0}s > {t1}s)")
+    parts: [["<point>", "seat seat ..."], ...] in score order. A point is a mark name, or
+    "p<page>" for the top of a page (its time comes from pageTurns). From that point until
+    the next one, those sections have notes; the last entry runs to the "end" mark.
+    Every page in pageTurns needs its own "p<page>" entry, so each page is logged.
+    When the players change mid-page, add a mark there and name it in parts."""
+    marks, turns = score["marks"], score.get("pageTurns", {})
 
-    def time_at(pos):
-        for (p0, t0), (p1, t1) in zip(anchors, anchors[1:]):
-            if p0 <= pos <= p1:
-                return t0 if p1 == p0 else t0 + (pos - p0) / (p1 - p0) * (t1 - t0)
-        return end
+    def time_of(point):
+        if point in marks:
+            return marks[point]["t"]
+        if point.startswith("p") and point[1:] in turns and point[1:] != "end":
+            return turns[point[1:]]
+        err(f"parts: {point!r} is neither a mark nor a page turn (p<page>)")
+        return None
 
     parts = score["parts"]
+    if not isinstance(parts, list):
+        err('parts must be a list of ["<mark or p<page>>", "<seats>"]')
+        return []
+    logged = {pt for pt, _ in parts}
+    for page in turns:
+        if page != "end" and f"p{page}" not in logged:
+            err(f"parts: no entry for page {page} (add [\"p{page}\", \"<seats>\"])")
     out = []
-    for _, page in turns:
-        segs = parts.get(page)
-        if segs is None:
-            err(f"parts: no entry for page {page}")
+    times = [time_of(pt) for pt, _ in parts] + [marks["end"]["t"]]
+    for j, (pt, seats) in enumerate(parts):
+        t0, t1 = times[j], times[j + 1]
+        if t0 is None or t1 is None:
             continue
-        for j, (frac, seats) in enumerate(segs):
-            names = set(seats.split())
-            for s in names - SEATS:
-                err(f"parts: page {page}: unknown seat {s!r}")
-            nxt = segs[j + 1][0] if j + 1 < len(segs) else 1.0
-            if not 0 <= frac < nxt <= 1:
-                err(f"parts: page {page}: fractions must rise from 0 to below 1")
-            out.append((time_at(int(page) + frac), time_at(int(page) + nxt), names))
+        names = set(seats.split())
+        for s in names - SEATS:
+            err(f"parts: {pt}: unknown seat {s!r}")
+        if t1 < t0:
+            err(f"parts: {pt} ({t0}s) comes after {parts[j + 1][0] if j + 1 < len(parts) else 'end'} ({t1}s); "
+                "list points in time order")
+            continue
+        out.append((t0, t1, names))
     return out
 
 
@@ -147,6 +144,8 @@ def compile_movement(work, mvt, errors):
         return None
     prev = None
     for name, m in marks.items():
+        if "pos" in m and not 0 <= m["pos"] < 1:
+            err(f"mark {name}: pos must be 0-1")
         if prev is not None and m["t"] < marks[prev]["t"]:
             err(f"mark {name} ({m['t']}) is earlier than {prev} ({marks[prev]['t']}); list marks in time order")
         prev = name

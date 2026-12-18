@@ -71,20 +71,22 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
    may only start a cue on an event at a mark.
 
 8. **Log who plays on every page (`parts`).** Render the movement's pages at 100 dpi or more
-   (`pdftoppm -r 100`) and go down every staff of every page. For each page write which
-   seats have notes (not rests), and where that changes on the page:
-   `"154": [[0, "flutes oboes violins1"], [0.5, "flutes oboes horns violins1"]]` means the
-   first set from the top of page 154 and the second from halfway through its bars. Use the
-   seat names from `AGENTS.md` (doublings share a seat). A section holding one long note
-   still counts; a single short stroke at a page's edge may be left out. Every page in
-   `pageTurns` needs an entry. `build.py` uses this to check every cue's lit seats, so it
+   (`pdftoppm -r 100`) and go down every staff of every page. `parts` is a list, in score
+   order, of points and the seats that have notes (not rests) from that point on:
+   `["p154", "flutes oboes violins1"]` means from the top of page 154 (its page turn), and
+   `["p154.50", "flutes oboes horns violins1"]` from a mark halfway down it. Every page in
+   `pageTurns` needs its own `"p<page>"` entry. Where the players change mid-page, name a
+   mark: an existing one if it sits there (`["Andantino", "bassoons basses"]`), otherwise
+   add one called `p<page>.<pos>` with its `t`, `page` and `pos` (0–1, how far down the
+   page's bars), e.g. `"p154.50": {"t": 0.0, "page": 154, "pos": 0.5}`, and time it like
+   any mark (by ear where you can). Use the seat names from `AGENTS.md` (doublings share
+   a seat). A section holding one long note still counts; a single short stroke at a
+   page's edge may be left out. `build.py` uses this to check every cue's lit seats, so it
    must be complete and honest: this is the one place the score's scoring is recorded.
-   The build spreads time evenly down a page, which is wrong around a cadenza, fermata or
-   big ritardando. Give the marks there a `"pos"` (0–1, where the mark sits on its page,
-   e.g. `0.75` for the last quarter); each one pins that point of the page to its time.
 
 9. **Check.** `python3 tools/build.py <slug>` validates the score map even before cues exist
-   (marks in order, each mark's page agrees with the page turns, `parts` covers every page).
+   (marks in order, each mark's page agrees with the page turns, `parts` covers every page
+   and names only marks and page turns, in time order).
 
 ## Output
 
@@ -99,11 +101,15 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
     "method": "Page turns from the score video; marks by bar position, then checked by ear (tools/listen.py). Snapped: <marks>. Estimates only (±2 s): <marks>."
   },
   "pageTurns": { "<page>": 0.0, "end": 0.0 },
-  "parts": { "<page>": [[0, "<seats playing from the top of the page>"], [0.5, "<from halfway>"]] },
+  "parts": [
+    ["p<page>", "<seats playing from the top of the page>"],
+    ["p<page>.50", "<from the mark halfway down>"]
+  ],
   "marks": {
     "start": { "t": 0.0, "page": 0, "tempo": "", "metre": "", "key": "", "texture": "" },
     "A":     { "t": 0.0, "page": 0, "texture": "" },
     "Recit": { "t": 0.0, "page": 0, "pos": 0.75, "texture": "" },
+    "p0.50": { "t": 0.0, "page": 0, "pos": 0.5 },
     "end":   { "t": 0.0, "page": 0 }
   }
 }

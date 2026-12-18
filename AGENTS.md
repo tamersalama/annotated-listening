@@ -72,6 +72,7 @@ Needs ffmpeg, poppler (`pdftoppm`), Python 3.9+, and uv (or yt-dlp and librosa i
 - Never edit `<slug>/data.js` or `<slug>/index.html`; edit the sources and rebuild.
 - Never commit the video, frames or the PDF (`.work/` and `pieces/*/score/` are ignored).
 - The video is downloaded only to time the score. It is not redistributed.
-- Lit seats must match the score. Each score map has `parts` (who plays on every page);
-  `build.py` fails when a cue leaves a playing section unlit or lights a silent one.
+- Lit seats must match the score. Each score map has `parts`: who plays from each page turn
+  (`"p<page>"`) and from each mark where the players change; `build.py` fails when a cue
+  leaves a playing section unlit or lights a silent one.
 - Run `python3 tools/build.py --check` and the tests before saying you are done.

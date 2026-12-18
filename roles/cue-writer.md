@@ -77,8 +77,8 @@ A connection can carry from one cue to the next: a passage that sounds like Bach
      it at a mark. Use `all` only when every section plays. `build.py` checks each cue
      against `parts` and fails if a section plays for half the cue or more but isn't lit,
      if a lit section plays under 5% of the cue (cues of 6 s or more), or if `all` covers
-     resting sections. If a cadenza or fermata skews the timing inside a page, give the
-     nearby mark a `pos` in the score map (see `score-mapper.md` step 8). If the check is
+     resting sections. If the check looks wrong because a change in `parts` is timed
+     badly, fix that mark's `t` in the score map (see `score-mapper.md` step 8). If the check is
      still wrong for a reason you can name, list those
      seats in `"unlit": [...]`; don't use it to skip work. Each entry is
      `{ "name", "role", "prominence", "seats" }`: `role` is `melody`, `accompaniment`, `bass`,
