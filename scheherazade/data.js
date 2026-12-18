@@ -357,14 +357,22 @@ window.PIECE = {
             "page": 6
           },
           "kind": "form",
-          "caption": "The swell grows: starting pianissimo, woodwinds and horns pile up and the sea surges to forte.",
+          "caption": "The swell grows: the violins keep the sea theme while woodwinds and horns pile up from pianissimo, and the sea surges to forte.",
           "note": "",
           "replay": null,
           "interpretation": false,
           "instruments": [
             {
-              "name": "Woodwinds",
+              "name": "Violins",
               "role": "melody",
+              "seats": [
+                "violins1",
+                "violins2"
+              ]
+            },
+            {
+              "name": "Woodwinds",
+              "role": "accompaniment",
               "seats": [
                 "flutes",
                 "oboes",
@@ -380,13 +388,17 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Strings",
+              "name": "Cellos & violas",
               "role": "accompaniment",
               "seats": [
-                "violins1",
-                "violins2",
                 "violas",
-                "cellos",
+                "cellos"
+              ]
+            },
+            {
+              "name": "Basses",
+              "role": "bass",
+              "seats": [
                 "basses"
               ]
             }
