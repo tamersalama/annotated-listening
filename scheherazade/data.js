@@ -248,7 +248,7 @@ window.PIECE = {
           },
           "kind": "theme",
           "caption": "The voyage begins. The Sultan’s falling phrase returns, now broad and swaying in the violins, while cellos roll up and down beneath — the sea.",
-          "note": "The same theme that was the stern Sultan has become the ocean under Sinbad’s ship.",
+          "note": "The same theme that was the stern Sultan has become the ocean under Sinbad’s ship. A clarinet quietly doubles the violins.",
           "replay": {
             "from": 88.7,
             "to": 104.7
@@ -261,6 +261,13 @@ window.PIECE = {
               "seats": [
                 "violins1",
                 "violins2"
+              ]
+            },
+            {
+              "name": "Clarinet",
+              "role": "melody",
+              "seats": [
+                "clarinets"
               ]
             },
             {
@@ -277,7 +284,6 @@ window.PIECE = {
               "seats": [
                 "flutes",
                 "oboes",
-                "clarinets",
                 "bassoons"
               ]
             },
@@ -321,6 +327,13 @@ window.PIECE = {
               ]
             },
             {
+              "name": "Oboe",
+              "role": "melody",
+              "seats": [
+                "oboes"
+              ]
+            },
+            {
               "name": "Cellos & violas",
               "role": "accompaniment",
               "seats": [
@@ -333,7 +346,6 @@ window.PIECE = {
               "role": "colour",
               "seats": [
                 "flutes",
-                "oboes",
                 "clarinets",
                 "bassoons"
               ]
@@ -357,7 +369,7 @@ window.PIECE = {
             "page": 6
           },
           "kind": "form",
-          "caption": "The swell grows: the violins keep the sea theme while woodwinds and horns pile up from pianissimo, and the sea surges to forte.",
+          "caption": "The swell grows: the violins, doubled by an oboe, keep the sea theme while clarinets, bassoons and horns pile up from pianissimo, and the sea surges to forte.",
           "note": "",
           "replay": null,
           "interpretation": false,
@@ -371,11 +383,17 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Woodwinds",
+              "name": "Oboe",
+              "role": "melody",
+              "seats": [
+                "oboes"
+              ]
+            },
+            {
+              "name": "Other woodwinds",
               "role": "accompaniment",
               "seats": [
                 "flutes",
-                "oboes",
                 "clarinets",
                 "bassoons"
               ]
@@ -532,7 +550,7 @@ window.PIECE = {
             "page": 12
           },
           "kind": "form",
-          "caption": "Forte: trilling winds and ringing brass over the rolling strings — then the wave falls away.",
+          "caption": "Forte: trilling winds, horns and trombones over the rolling strings — then the wave falls away.",
           "note": "A trill is a rapid shake between two neighbouring notes.",
           "replay": null,
           "interpretation": false,
@@ -555,11 +573,10 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Horns & trumpets",
+              "name": "Horns",
               "role": "colour",
               "seats": [
-                "horns",
-                "trumpets"
+                "horns"
               ]
             },
             {
@@ -1497,11 +1514,18 @@ window.PIECE = {
             "page": 41
           },
           "kind": "instrument",
-          "caption": "A solo cello keeps the rocking going while flute and clarinet drift above — the sea almost still.",
+          "caption": "The first violins softly recall the sea theme while a solo cello keeps rocking and flute and clarinet drift above — the sea almost still.",
           "note": "",
           "replay": null,
           "interpretation": false,
           "instruments": [
+            {
+              "name": "First violins",
+              "role": "melody",
+              "seats": [
+                "violins1"
+              ]
+            },
             {
               "name": "Solo cello",
               "role": "accompaniment",
@@ -1511,7 +1535,7 @@ window.PIECE = {
             },
             {
               "name": "Flute & clarinet",
-              "role": "melody",
+              "role": "colour",
               "seats": [
                 "flutes",
                 "clarinets"
@@ -1522,14 +1546,6 @@ window.PIECE = {
               "role": "colour",
               "seats": [
                 "horns"
-              ]
-            },
-            {
-              "name": "Violins",
-              "role": "colour",
-              "seats": [
-                "violins1",
-                "violins2"
               ]
             },
             {

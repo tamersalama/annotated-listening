@@ -168,7 +168,7 @@
       "from": "Allegro",
       "kind": "theme",
       "caption": "The voyage begins. The Sultan’s falling phrase returns, now broad and swaying in the violins, while cellos roll up and down beneath — the sea.",
-      "note": "The same theme that was the stern Sultan has become the ocean under Sinbad’s ship.",
+      "note": "The same theme that was the stern Sultan has become the ocean under Sinbad’s ship. A clarinet quietly doubles the violins.",
       "source": "https://www.bso.org/works/rimsky-korsakov-scheherazade",
       "instruments": [
         {
@@ -177,6 +177,13 @@
           "seats": [
             "violins1",
             "violins2"
+          ]
+        },
+        {
+          "name": "Clarinet",
+          "role": "melody",
+          "seats": [
+            "clarinets"
           ]
         },
         {
@@ -193,7 +200,6 @@
           "seats": [
             "flutes",
             "oboes",
-            "clarinets",
             "bassoons"
           ]
         },
@@ -234,6 +240,13 @@
           ]
         },
         {
+          "name": "Oboe",
+          "role": "melody",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
           "name": "Cellos & violas",
           "role": "accompaniment",
           "seats": [
@@ -246,7 +259,6 @@
           "role": "colour",
           "seats": [
             "flutes",
-            "oboes",
             "clarinets",
             "bassoons"
           ]
@@ -264,7 +276,7 @@
     {
       "from": "Allegro.cr",
       "kind": "form",
-      "caption": "The swell grows: the violins keep the sea theme while woodwinds and horns pile up from pianissimo, and the sea surges to forte.",
+      "caption": "The swell grows: the violins, doubled by an oboe, keep the sea theme while clarinets, bassoons and horns pile up from pianissimo, and the sea surges to forte.",
       "instruments": [
         {
           "name": "Violins",
@@ -275,11 +287,17 @@
           ]
         },
         {
-          "name": "Woodwinds",
+          "name": "Oboe",
+          "role": "melody",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Other woodwinds",
           "role": "accompaniment",
           "seats": [
             "flutes",
-            "oboes",
             "clarinets",
             "bassoons"
           ]
@@ -415,7 +433,7 @@
     {
       "from": "A.f",
       "kind": "form",
-      "caption": "Forte: trilling winds and ringing brass over the rolling strings — then the wave falls away.",
+      "caption": "Forte: trilling winds, horns and trombones over the rolling strings — then the wave falls away.",
       "note": "A trill is a rapid shake between two neighbouring notes.",
       "instruments": [
         {
@@ -436,11 +454,10 @@
           ]
         },
         {
-          "name": "Horns & trumpets",
+          "name": "Horns",
           "role": "colour",
           "seats": [
-            "horns",
-            "trumpets"
+            "horns"
           ]
         },
         {
@@ -1240,8 +1257,15 @@
     {
       "from": "M",
       "kind": "instrument",
-      "caption": "A solo cello keeps the rocking going while flute and clarinet drift above — the sea almost still.",
+      "caption": "The first violins softly recall the sea theme while a solo cello keeps rocking and flute and clarinet drift above — the sea almost still.",
       "instruments": [
+        {
+          "name": "First violins",
+          "role": "melody",
+          "seats": [
+            "violins1"
+          ]
+        },
         {
           "name": "Solo cello",
           "role": "accompaniment",
@@ -1251,7 +1275,7 @@
         },
         {
           "name": "Flute & clarinet",
-          "role": "melody",
+          "role": "colour",
           "seats": [
             "flutes",
             "clarinets"
@@ -1262,14 +1286,6 @@
           "role": "colour",
           "seats": [
             "horns"
-          ]
-        },
-        {
-          "name": "Violins",
-          "role": "colour",
-          "seats": [
-            "violins1",
-            "violins2"
           ]
         },
         {

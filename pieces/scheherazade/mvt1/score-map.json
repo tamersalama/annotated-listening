@@ -74,7 +74,6 @@
     ["p10.45", "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"],
     ["p11", "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"],
     ["p12", "flutes oboes clarinets bassoons horns trombones violins1 violins2 violas cellos basses"],
-    ["p12.55", "flutes oboes clarinets bassoons horns trumpets trombones violins1 violins2 violas cellos basses"],
     ["p13", "clarinets bassoons cellos basses"],
     ["p13.20", "flutes clarinets bassoons violas cellos basses"],
     ["p13.35", "flutes oboes clarinets bassoons cellos basses"],
@@ -165,7 +164,7 @@
       "tempo": "Allegro non troppo",
       "metre": "6/4",
       "key": "E major",
-      "texture": "Woodwind and horn chords mf; cellos and violas start a rolling arpeggio; tutti violins (p) take up the broad theme — the Sultan's phrase, now swaying like the sea. Harp tacet."
+      "texture": "Woodwind and horn chords mf; cellos and violas start a rolling arpeggio; tutti violins (p), doubled by the first clarinet, take up the broad theme — the Sultan's phrase, now swaying like the sea. Harp tacet."
     },
     "p5.35": {"t": 92.69, "page": 5},
     "p5.90": {"t": 100.06, "page": 5},
@@ -173,7 +172,7 @@
     "Allegro.cr": {
       "t": 115.7,
       "page": 6,
-      "texture": "Pianissimo restart, then ‘cresc. poco a poco’: oboe, clarinets, bassoons and horns hold rising chords over the violins' theme and the rolling lower strings, building to forte (p. 7, ~135.4 s)."
+      "texture": "Pianissimo restart, then ‘cresc. poco a poco’: an oboe doubles the violins' theme (clarinets join it at the p. 7 forte) while clarinets, bassoons and horns hold rising chords and the rolling lower strings, building to forte (p. 7, ~135.4 s)."
     },
     "p7.65": {"t": 135.25, "page": 7},
     "p8.50": {"t": 146.2, "page": 8},
@@ -195,9 +194,8 @@
     "A.f": {
       "t": 192.1,
       "page": 12,
-      "texture": "Forte: flutes, oboes and clarinets with trills, horns and trumpets, the theme in the violins over rolling violas and cellos; then it falls away."
+      "texture": "Forte: flutes, oboes and clarinets with trills, horns and trombones, the theme in the violins over rolling violas and cellos; then it falls away (horns 3–4 add accented notes, p. 12 bar 4). Trumpets tacet."
     },
-    "p12.55": {"t": 198.31, "page": 12},
     "B": {
       "t": 203.5,
       "page": 13,
@@ -293,7 +291,7 @@
     "M": {
       "t": 529.3,
       "page": 41,
-      "texture": "Pianissimo: a solo cello rocks in arpeggios; flutes, clarinets and horns hold soft chords; the gentle melody drifts in flute and clarinet (p. 42)."
+      "texture": "Pianissimo: a solo cello rocks in arpeggios; flutes, clarinets and horns hold soft chords; the first violins softly recall the sea theme (p. 42), with flute and clarinet drifting above."
     },
     "p42.50": {"t": 543.65, "page": 42},
     "M.end": {
