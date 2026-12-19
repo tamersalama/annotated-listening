@@ -54,9 +54,9 @@
   "parts": [
     ["p107", "violins1 violins2 violas cellos basses"],
     ["p108", "violins1 violins2 violas cellos basses"],
-    ["p108.67", "clarinets bassoons violins1 violins2 violas cellos basses"],
+    ["start.cl", "clarinets bassoons violins1 violins2 violas cellos basses"],
     ["p109", "clarinets bassoons violins1 cellos basses"],
-    ["p109.33", "flutes oboes clarinets bassoons horns violins2 violas cellos basses"],
+    ["A", "flutes oboes clarinets bassoons horns violins2 violas cellos basses"],
     ["p110", "flutes oboes clarinets bassoons horns violins2 violas cellos basses"],
     ["p110.50", "flutes clarinets bassoons horns violins2 violas cellos basses"],
     ["p111", "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"],
@@ -76,9 +76,9 @@
     ["p116.67", "bassoons horns violins1 violins2 violas cellos basses"],
     ["p117", "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"],
     ["p117.30", "horns violins1 violins2 cellos basses"],
-    ["p117.80", "percussion violins1 violins2 violas basses"],
+    ["p117.80", "horns percussion violins1 violins2 violas basses"],
     ["p118", "clarinets percussion violins1 violins2 violas cellos basses"],
-    ["p119", "percussion violas cellos basses"],
+    ["p119", "clarinets percussion violas cellos basses"],
     ["p119.25", "flutes oboes clarinets bassoons percussion violins1 violins2 violas cellos basses"],
     ["p120", "flutes oboes clarinets bassoons percussion violins1 violins2 violas cellos basses"],
     ["p121", "flutes oboes clarinets bassoons percussion violins1 violins2 violas cellos basses"],
@@ -91,7 +91,8 @@
     ["p125.33", "flutes oboes clarinets bassoons percussion harp violins1 violins2 violas cellos basses"],
     ["p126", "flutes oboes clarinets bassoons percussion harp violins1 violins2 violas cellos basses"],
     ["p126.40", "timpani harp violins1 violins2 violas cellos basses"],
-    ["p127", "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"],
+    ["p127", "flutes clarinets timpani harp violins1 violins2 violas cellos basses"],
+    ["G", "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"],
     ["p128", "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"],
     ["p129", "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"],
     ["p129.33", "flutes oboes clarinets bassoons horns trumpets timpani harp violins1 violins2 violas cellos basses"],
@@ -99,7 +100,7 @@
     ["p131", "flutes oboes clarinets bassoons horns timpani percussion harp violins1 violins2 violas cellos basses"],
     ["p132", "flutes oboes clarinets bassoons horns timpani percussion harp violins1 violins2 violas cellos basses"],
     ["p132.25", "horns trumpets trombones percussion"],
-    ["p132.50", "horns trumpets trombones percussion violins1 violins2 violas cellos basses"],
+    ["p132.50", "horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"],
     ["p132.60", "horns trumpets trombones percussion"],
     ["p133", "horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"],
     ["p133.25", "flutes clarinets bassoons violins1 violins2 violas cellos basses"],
@@ -120,8 +121,9 @@
     ["p141", "flutes oboes clarinets bassoons harp violins1 violins2 violas cellos basses"],
     ["p141.60", "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"],
     ["p142", "bassoons horns cellos basses"],
-    ["p142.80", "flutes bassoons violins1 violins2 violas cellos basses"],
-    ["p143", "flutes oboes clarinets horns timpani violins1 violins2"],
+    ["p142.80", "flutes violins1 violins2 violas cellos"],
+    ["p143", "flutes oboes horns"],
+    ["p143.20", "bassoons horns timpani"],
     ["p143.50", "flutes oboes clarinets bassoons horns timpani violins1 violins2 violas cellos basses"],
     ["p144", "flutes oboes clarinets bassoons horns timpani violins1 violins2 violas cellos basses"],
     ["p145", "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"],
@@ -129,10 +131,82 @@
     ["p147", "flutes oboes clarinets bassoons horns trumpets trombones timpani harp violins1 violins2 violas cellos basses"],
     ["p147.50", "oboes clarinets bassoons horns timpani violins1 violins2 violas cellos basses"],
     ["p148", "oboes clarinets bassoons horns timpani violins1 violins2 violas cellos basses"],
+    ["p148.25", "flutes oboes clarinets bassoons horns timpani violins1 violins2 violas cellos basses"],
     ["p149", "flutes clarinets bassoons timpani violins1 violins2 violas cellos basses"],
     ["p149.40", "flutes clarinets bassoons horns violins1 violins2 violas cellos basses"],
     ["p150", "flutes oboes clarinets bassoons violins1 violins2 violas cellos basses"],
     ["p151", "flutes oboes clarinets bassoons horns timpani percussion violins1 violins2 violas cellos basses"]
+  ],
+  "melody": [
+    ["p107", "violins1 violins2"],
+    ["start.cl", "clarinets"],
+    ["A", "oboes cellos"],
+    ["p110.50", "clarinets cellos"],
+    ["p111", "cellos"],
+    ["p111.14", "oboes bassoons cellos"],
+    ["A.fl", "flutes"],
+    ["B", "clarinets violins2"],
+    ["p112.25", "violins1"],
+    ["p112.75", "clarinets violins2"],
+    ["p113", "violins1"],
+    ["p113.30", "clarinets violins2"],
+    ["p113.75", "oboes"],
+    ["p114", "clarinets violins2"],
+    ["p114.25", "violins1"],
+    ["p114.75", "clarinets violins2"],
+    ["p115", "violins1"],
+    ["p115.30", "clarinets violins2"],
+    ["p115.75", "oboes"],
+    ["p116", "violins1"],
+    ["p116.33", "flutes clarinets"],
+    ["p116.67", "violins1"],
+    ["p117", "flutes clarinets"],
+    ["p117.30", "violins1"],
+    ["p117.80", ""],
+    ["p118", "clarinets"],
+    ["E", "flutes clarinets"],
+    ["F", "violins1 violins2"],
+    ["p122.67", "flutes oboes"],
+    ["p123.67", ""],
+    ["p124", "violins1 violins2"],
+    ["p125.33", "flutes oboes"],
+    ["p126.40", "violins1 cellos"],
+    ["G", "flutes clarinets"],
+    ["H", ""],
+    ["p129.67", "violins1 cellos"],
+    ["p131", "flutes oboes clarinets"],
+    ["p132", ""],
+    ["p132.25", "trumpets"],
+    ["p132.50", "horns"],
+    ["p132.75", "trumpets"],
+    ["p133", "horns"],
+    ["I", "violins1 violins2"],
+    ["K", "cellos"],
+    ["p134.75", "flutes oboes"],
+    ["p134.88", "cellos"],
+    ["K.ob", "oboes"],
+    ["K.vln", "violins1"],
+    ["L", "oboes"],
+    ["p136.89", "violins1"],
+    ["M", "flutes oboes violins1 violins2 cellos"],
+    ["p138", "violins1 cellos"],
+    ["p138.33", "oboes violins1 violins2 cellos"],
+    ["p138.67", "violins1"],
+    ["M.rip", "flutes clarinets"],
+    ["p141.50", ""],
+    ["N", "horns"],
+    ["p142.80", "violins1"],
+    ["p143", "flutes"],
+    ["p143.20", ""],
+    ["O", "flutes clarinets violins1 violins2"],
+    ["p147", "flutes clarinets violins1 violins2 cellos"],
+    ["p147.50", "violins1 violins2 cellos"],
+    ["P", "violins1 violins2"],
+    ["p150.20", "cellos"],
+    ["p150.60", "flutes"],
+    ["p151.25", "oboes"],
+    ["p151.50", "bassoons"],
+    ["p151.75", ""]
   ],
   "marks": {
     "start": {
@@ -152,10 +226,11 @@
     "A": {
       "t": 84.3,
       "page": 109,
-      "texture": "Cellos (soli, dolce ed espressivo) take the melody; flutes, oboe and cor anglais answer; plucked violins and violas (pp); woodwinds share the tune, crescendo (p. 110)."
+      "texture": "Cellos (soli, dolce ed espressivo) take the melody with oboe, then cor anglais and clarinet (p. 110); soft flute chords and plucked strings."
     },
     "p109.33": {"t": 87.84, "page": 109},
     "p110.50": {"t": 123.1, "page": 110},
+    "p111.14": {"t": 142.78, "page": 111},
     "A.fl": {
       "t": 150.5,
       "page": 111,
@@ -170,9 +245,11 @@
     "p112.25": {"t": 168.25, "page": 112},
     "p112.75": {"t": 172.75, "page": 112},
     "p113.30": {"t": 178.51, "page": 113},
+    "p113.75": {"t": 183.77, "page": 113},
     "p114.25": {"t": 188.9, "page": 114},
     "p114.75": {"t": 193.3, "page": 114},
     "p115.30": {"t": 198.95, "page": 115},
+    "p115.75": {"t": 204.12, "page": 115},
     "C": {
       "t": 207.5,
       "page": 116,
@@ -202,6 +279,7 @@
       "texture": "Harp chords; muted violins (arco, espressivo) sing the dance; flutes and clarinets in soft runs; triangle, tambourine, snare and cymbals (pp. 122–125)."
     },
     "p122.67": {"t": 267.62, "page": 122},
+    "p123.67": {"t": 273.39, "page": 123},
     "p125.33": {"t": 283.08, "page": 125},
     "p126.40": {"t": 291.14, "page": 126},
     "G": {
@@ -215,9 +293,11 @@
       "texture": "Harp arpeggio f; violins and cellos ‘passionato’; woodwinds and timpani; the dance builds (pp. 130–132) to ff with brilliant pizzicato."
     },
     "p129.33": {"t": 313.45, "page": 129},
+    "p129.67": {"t": 315.35, "page": 129},
     "p132.25": {"t": 330.45, "page": 132},
     "p132.50": {"t": 332.6, "page": 132},
     "p132.60": {"t": 333.46, "page": 132},
+    "p132.75": {"t": 334.75, "page": 132},
     "I": {
       "t": 339.2,
       "page": 133,
@@ -232,6 +312,8 @@
       "page": 134,
       "texture": "Muted horns; flute, oboe and cor anglais answer; violins in soft rippling runs (pp); cellos pizzicato."
     },
+    "p134.75": {"t": 374.7, "page": 134},
+    "p134.88": {"t": 378.7, "page": 134},
     "K.ob": {
       "t": 385.0,
       "page": 135,
@@ -248,9 +330,10 @@
       "t": 442.4,
       "page": 136,
       "tempo": "Tempo I",
-      "texture": "Solo violin in rippling arpeggios while flute, oboe, cor anglais and bassoon sing the melody (dolce); then the violin plays it ‘cantabile con forza’."
+      "texture": "Solo violin in rippling arpeggios while oboe and cor anglais sing (dolce); flute and bassoon support them. The violin takes the melody ‘cantabile con forza’."
     },
     "p136.67": {"t": 461.76, "page": 136},
+    "p136.89": {"t": 468.12, "page": 136},
     "p137.50": {"t": 481.0, "page": 137},
     "p137.75": {"t": 485.85, "page": 137},
     "M": {
@@ -259,6 +342,7 @@
       "tempo": "Allargando assai",
       "texture": "Fortissimo: all violins (tutti) and full orchestra with the melody, broad; then a tempo with solo flute, clarinet and solo violin (p. 138)."
     },
+    "p138.33": {"t": 496.28, "page": 138},
     "p138.67": {"t": 502.02, "page": 138},
     "M.rip": {
       "t": 507.6,
@@ -266,6 +350,7 @@
       "texture": "Flutes and clarinets in long rippling runs, pp, with harp glissandi; strings hold (colla parte) (pp. 139–141)."
     },
     "p140.50": {"t": 512.4, "page": 140},
+    "p141.50": {"t": 516.55, "page": 141},
     "p141.60": {"t": 516.96, "page": 141},
     "N": {
       "t": 518.6,
@@ -273,6 +358,7 @@
       "texture": "Soft bassoons and horn with a dolce melody over low strings; then violins (p)."
     },
     "p142.80": {"t": 533.16, "page": 142},
+    "p143.20": {"t": 539.64, "page": 143},
     "p143.50": {"t": 543.9, "page": 143},
     "O": {
       "t": 547.0,
@@ -281,18 +367,24 @@
       "texture": "After a pause: the dance again in woodwinds and strings, p, with horn triplets and plucked strings; building, cresc. poco a poco (pp. 144–145), forte (p. 146), then cantabile strings with harp (p. 147)."
     },
     "p147.50": {"t": 576.55, "page": 147},
+    "p148.25": {"t": 582.05, "page": 148},
     "p149.40": {"t": 595.3, "page": 149},
     "P": {
       "t": 599.8,
       "page": 149,
-      "texture": "Pianissimo: flutes, clarinets and strings with the melody; violas and cellos plucked; poco rit., rit. molto (p. 150)."
+      "texture": "Pianissimo: both violin sections lead; expressive cellos and then flutes pick up the line as it slows (p. 150)."
     },
+    "p150.20": {"t": 610.82, "page": 150},
+    "p150.60": {"t": 619.66, "page": 150},
     "P.coda": {
       "t": 628.2,
       "page": 150,
       "tempo": "a tempo",
-      "texture": "Coda (scherzando): flute, clarinet and bassoon toss quick figures over pp triangle, tambourine, snare drum and cymbals; soft plucked chords end it (p. 151)."
+      "texture": "Coda (scherzando): flute, oboe and bassoon trade quick runs over pp triangle, tambourine, snare drum and cymbals; soft plucked chords end it (p. 151)."
     },
+    "p151.25": {"t": 630.92, "page": 151},
+    "p151.50": {"t": 633.35, "page": 151},
+    "p151.75": {"t": 635.78, "page": 151},
     "end": {"t": 638.2, "page": 151}
   }
 }
