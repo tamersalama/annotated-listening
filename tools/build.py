@@ -320,6 +320,13 @@ def render_page(work, movements):
     first = movements[0]
     page = work["page"]
     dur = first["reference"]["movementDurationSeconds"]
+    alt = work.get("alternate")
+    if alt:
+        alt_link = (f'<span class="rec-switch" id="rec-switch">Also: '
+                    f'<a href="../{html.escape(alt["slug"], quote=True)}/" rel="alternate">'
+                    f'{html.escape(alt.get("label", "another recording"))}</a></span>')
+    else:
+        alt_link = ""
     fill = {
         "slug": work["slug"],
         "title": page["title"],
@@ -338,8 +345,9 @@ def render_page(work, movements):
         "durationMax": str(round(dur)),
         "credit": work["video"].get("credit", ""),
         "footer": page["footer"],
+        "alternate": alt_link,
     }
-    raw = {"heading", "credit", "footer"}  # trusted HTML from work.json
+    raw = {"heading", "credit", "footer", "alternate"}  # trusted HTML from work.json
     text = TEMPLATE.read_text()
     for key, val in fill.items():
         text = text.replace("{{" + key + "}}", val if key in raw else html.escape(val, quote=True))

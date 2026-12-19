@@ -100,6 +100,22 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
    accompaniment figure called melody, or a missed doubling, is worth a fix; don't chase
    every bar.
 
+8c. **Cross-check the tune against the recording (`audio_check`).** The melody record is read
+   from the score, but a listening model can catch a seat that is really accompaniment or a
+   doubled line the reader missed. Run it on the movement's test marks (start, the solos,
+   the tutti surges, and any spot where you are unsure):
+   ```bash
+   python3 tools/audio_check.py --points start,Lento,Cadenza,B.hn,D,M,F.calm,K \
+     --env-file <your key file>
+   ```
+   It cuts a short clip at each mark's time from the recording (the `points.json` file names
+   the media; put `media_hint` or `media` there) and asks `qwen/qwen3.8-omni-flash`
+   (OpenRouter, ~$0.0002 a clip) which seats carry the tune. Treat a disagreement with the
+   record as a question, not a verdict: an ear cannot separate a unison run or a doubling,
+   so the model naming only the loudest of those seats is expected. Where the model names a
+   different single seat and the score backs it up, fix the record. Then re-run
+   `python3 tools/build.py <slug>` so `melody` and the cues still agree.
+
 9. **Check.** `python3 tools/build.py <slug>` validates the score map even before cues exist
    (marks in order, each mark's page agrees with the page turns, `parts` covers every page
    and names only marks and page turns, in time order, and `melody` names only seats that

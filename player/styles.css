@@ -235,6 +235,17 @@ h2 {
 
 .frame-ref { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+.rec-switch {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.rec-switch a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.rec-switch a:hover { color: var(--accent-hover); }
+
 .stage {
   position: relative;
   width: 100%;

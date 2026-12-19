@@ -103,5 +103,9 @@
       "movement": "IV. Allegro molto — Vivo — Allegro non troppo maestoso",
       "title": "Festival at Baghdad. The Sea. The Ship Breaks against a Cliff Surmounted by a Bronze Horseman"
     }
-  ]
+  ],
+  "alternate": {
+    "slug": "scheherazade-gergiev",
+    "label": "Vienna Philharmonic · Valery Gergiev · Salzburg 2005"
+  }
 }
