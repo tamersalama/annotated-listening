@@ -104,7 +104,7 @@
     {
       "from": "A",
       "kind": "instrument",
-      "caption": "Now a solo oboe takes the tune, over harp chords and soft plucked low strings.",
+      "caption": "Now a solo oboe takes the tune, over harp chords and softly plucked cellos.",
       "instruments": [
         {
           "name": "Solo oboe",
@@ -128,11 +128,10 @@
           ]
         },
         {
-          "name": "Plucked low strings",
+          "name": "Plucked cellos",
           "role": "bass",
           "seats": [
-            "cellos",
-            "basses"
+            "cellos"
           ]
         },
         {
@@ -201,22 +200,28 @@
     {
       "from": "B",
       "kind": "theme",
-      "caption": "The whole violin section takes the tune, gracefully (‘grazioso’), over plucked strings — a little louder, a quick surge, a pause.",
+      "caption": "The first violins take the tune over plucked strings. The cellos double them as the music swells.",
       "instruments": [
         {
-          "name": "Violins",
+          "name": "First violins",
           "role": "melody",
           "seats": [
-            "violins1",
-            "violins2"
+            "violins1"
           ]
         },
         {
-          "name": "Plucked violas, cellos and basses",
+          "name": "Cellos",
+          "role": "melody",
+          "seats": [
+            "cellos"
+          ]
+        },
+        {
+          "name": "Plucked second violins, violas and basses",
           "role": "accompaniment",
           "seats": [
+            "violins2",
             "violas",
-            "cellos",
             "basses"
           ]
         },
@@ -241,22 +246,22 @@
     {
       "from": "C",
       "kind": "instrument",
-      "caption": "Woodwinds and horns punch out the tune in crisp, loud chords, over plucked strings and timpani.",
+      "caption": "Flutes, oboes and clarinets punch out the tune in crisp chords over plucked strings and timpani.",
       "instruments": [
         {
-          "name": "Woodwinds",
+          "name": "Flutes, oboes and clarinets",
           "role": "melody",
           "seats": [
             "flutes",
             "oboes",
-            "clarinets",
-            "bassoons"
+            "clarinets"
           ]
         },
         {
-          "name": "Horns",
-          "role": "melody",
+          "name": "Bassoons and horns",
+          "role": "accompaniment",
           "seats": [
+            "bassoons",
             "horns"
           ]
         },
@@ -300,14 +305,14 @@
         },
         {
           "name": "Cellos",
-          "role": "accompaniment",
+          "role": "melody",
           "seats": [
             "cellos"
           ]
         },
         {
-          "name": "Horn",
-          "role": "colour",
+          "name": "Solo horn",
+          "role": "melody",
           "seats": [
             "horns"
           ]
@@ -472,17 +477,17 @@
           ]
         },
         {
+          "name": "Bassoons",
+          "role": "melody",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
           "name": "Oboes",
           "role": "accompaniment",
           "seats": [
             "oboes"
-          ]
-        },
-        {
-          "name": "Bassoons",
-          "role": "accompaniment",
-          "seats": [
-            "bassoons"
           ]
         },
         {
@@ -549,29 +554,47 @@
       "source": "https://www.bso.org/works/rimsky-korsakov-scheherazade",
       "instruments": [
         {
-          "name": "Brass",
+          "name": "Trumpets",
           "role": "melody",
           "seats": [
+            "trumpets"
+          ]
+        },
+        {
+          "name": "Flutes and oboes",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes"
+          ]
+        },
+        {
+          "name": "First violins",
+          "role": "melody",
+          "seats": [
+            "violins1"
+          ]
+        },
+        {
+          "name": "Horns and trombones",
+          "role": "accompaniment",
+          "seats": [
             "horns",
-            "trumpets",
             "trombones"
           ]
         },
         {
-          "name": "Woodwinds",
-          "role": "melody",
+          "name": "Clarinets and bassoons",
+          "role": "accompaniment",
           "seats": [
-            "flutes",
-            "oboes",
             "clarinets",
             "bassoons"
           ]
         },
         {
-          "name": "Strings",
+          "name": "Second violins, violas, cellos and basses",
           "role": "accompaniment",
           "seats": [
-            "violins1",
             "violins2",
             "violas",
             "cellos",
@@ -624,6 +647,15 @@
           ]
         },
         {
+          "name": "Flutes, oboes and bassoons",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes",
+            "bassoons"
+          ]
+        },
+        {
           "name": "Tremolo second violins and violas",
           "role": "accompaniment",
           "seats": [
@@ -632,13 +664,10 @@
           ]
         },
         {
-          "name": "Woodwinds",
+          "name": "Clarinets",
           "role": "colour",
           "seats": [
-            "flutes",
-            "oboes",
-            "clarinets",
-            "bassoons"
+            "clarinets"
           ]
         },
         {
@@ -664,10 +693,37 @@
       "note": "‘Vivace scherzando’: lively and playful.",
       "instruments": [
         {
-          "name": "Muted violins",
+          "name": "Muted first violins",
           "role": "melody",
           "seats": [
-            "violins1",
+            "violins1"
+          ]
+        },
+        {
+          "name": "Flutes and piccolos",
+          "role": "melody",
+          "seats": [
+            "flutes"
+          ]
+        },
+        {
+          "name": "Clarinets",
+          "role": "melody",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Trumpets",
+          "role": "melody",
+          "seats": [
+            "trumpets"
+          ]
+        },
+        {
+          "name": "Second violins",
+          "role": "accompaniment",
+          "seats": [
             "violins2"
           ]
         },
@@ -680,24 +736,10 @@
           ]
         },
         {
-          "name": "Flutes",
-          "role": "accompaniment",
-          "seats": [
-            "flutes"
-          ]
-        },
-        {
           "name": "Oboes",
           "role": "accompaniment",
           "seats": [
             "oboes"
-          ]
-        },
-        {
-          "name": "Trumpets",
-          "role": "accompaniment",
-          "seats": [
-            "trumpets"
           ]
         },
         {
@@ -723,13 +765,6 @@
       "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
       "instruments": [
         {
-          "name": "Triangle and cymbals",
-          "role": "accent",
-          "seats": [
-            "percussion"
-          ]
-        },
-        {
           "name": "Piccolos and flute",
           "role": "melody",
           "seats": [
@@ -737,18 +772,32 @@
           ]
         },
         {
-          "name": "Violins",
+          "name": "First violins",
           "role": "melody",
           "seats": [
-            "violins1",
-            "violins2"
+            "violins1"
+          ]
+        },
+        {
+          "name": "Solo horn",
+          "role": "melody",
+          "seats": [
+            "horns"
           ]
         },
         {
           "name": "Clarinets",
-          "role": "accompaniment",
+          "role": "melody",
           "seats": [
             "clarinets"
+          ]
+        },
+        {
+          "name": "Second violins and violas",
+          "role": "accompaniment",
+          "seats": [
+            "violins2",
+            "violas"
           ]
         },
         {
@@ -759,10 +808,10 @@
           ]
         },
         {
-          "name": "Violas",
-          "role": "accompaniment",
+          "name": "Triangle and cymbals",
+          "role": "accent",
           "seats": [
-            "violas"
+            "percussion"
           ]
         }
       ]
@@ -773,32 +822,50 @@
       "caption": "The strings gather speed and volume (‘poco stringendo’, ‘cresc. poco a poco’) — and the march is back.",
       "instruments": [
         {
-          "name": "Strings",
+          "name": "Cellos and basses",
           "role": "melody",
           "seats": [
-            "violins1",
-            "violins2",
-            "violas",
             "cellos",
             "basses"
           ]
         },
         {
-          "name": "Woodwinds and brass",
-          "role": "colour",
+          "name": "Trumpets",
+          "role": "melody",
           "seats": [
-            "flutes",
-            "oboes",
-            "clarinets",
-            "horns",
             "trumpets"
           ]
         },
         {
-          "name": "Bassoons",
+          "name": "Flutes, oboes, clarinets and bassoons",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes",
+            "clarinets",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "First violins",
+          "role": "melody",
+          "seats": [
+            "violins1"
+          ]
+        },
+        {
+          "name": "Second violins and violas",
           "role": "accompaniment",
           "seats": [
-            "bassoons"
+            "violins2",
+            "violas"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "colour",
+          "seats": [
+            "horns"
           ]
         }
       ]
@@ -806,7 +873,7 @@
     {
       "from": "H.t1",
       "kind": "theme",
-      "caption": "The march again, in the woodwinds and horns, over plucked strings and cymbals.",
+      "caption": "The march passes between violas, cellos and bassoons and the upper woodwinds. Listen for the cymbal strokes.",
       "instruments": [
         {
           "name": "Woodwinds",
@@ -819,20 +886,40 @@
           ]
         },
         {
-          "name": "Horns",
+          "name": "Violas and cellos",
           "role": "melody",
+          "seats": [
+            "violas",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "melody",
+          "seats": [
+            "basses"
+          ]
+        },
+        {
+          "name": "Trumpets",
+          "role": "melody",
+          "seats": [
+            "trumpets"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
           "seats": [
             "horns"
           ]
         },
         {
-          "name": "Plucked strings",
+          "name": "Violins",
           "role": "accompaniment",
           "seats": [
-            "violins2",
-            "violas",
-            "cellos",
-            "basses"
+            "violins1",
+            "violins2"
           ]
         },
         {
@@ -840,20 +927,6 @@
           "role": "accent",
           "seats": [
             "percussion"
-          ]
-        },
-        {
-          "name": "Trumpets",
-          "role": "accompaniment",
-          "seats": [
-            "trumpets"
-          ]
-        },
-        {
-          "name": "First violins",
-          "role": "accompaniment",
-          "seats": [
-            "violins1"
           ]
         }
       ]
@@ -875,26 +948,33 @@
         },
         {
           "name": "Horns",
-          "role": "colour",
+          "role": "melody",
           "seats": [
             "horns"
           ]
         },
         {
-          "name": "Plucked strings",
-          "role": "accompaniment",
+          "name": "Trombones",
+          "role": "melody",
           "seats": [
-            "violins2",
-            "violas",
+            "trombones"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "melody",
+          "seats": [
             "cellos",
             "basses"
           ]
         },
         {
-          "name": "Triangle and cymbals",
-          "role": "accent",
+          "name": "Violins and violas",
+          "role": "accompaniment",
           "seats": [
-            "percussion"
+            "violins1",
+            "violins2",
+            "violas"
           ]
         },
         {
@@ -905,17 +985,10 @@
           ]
         },
         {
-          "name": "Trombones",
-          "role": "accompaniment",
+          "name": "Triangle and cymbals",
+          "role": "accent",
           "seats": [
-            "trombones"
-          ]
-        },
-        {
-          "name": "First violins",
-          "role": "accompaniment",
-          "seats": [
-            "violins1"
+            "percussion"
           ]
         }
       ]
@@ -926,23 +999,47 @@
       "caption": "Forte, a quick hush in the brass, and the whole orchestra builds once more.",
       "instruments": [
         {
-          "name": "Full orchestra",
+          "name": "Flutes, oboes and clarinets",
           "role": "melody",
           "seats": [
             "flutes",
             "oboes",
-            "clarinets",
-            "bassoons",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Horns, trumpets and trombones",
+          "role": "melody",
+          "seats": [
             "horns",
             "trumpets",
-            "trombones",
-            "timpani",
-            "percussion",
-            "violins1",
-            "violins2",
-            "violas",
+            "trombones"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "melody",
+          "seats": [
             "cellos",
             "basses"
+          ]
+        },
+        {
+          "name": "Bassoons and upper strings",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons",
+            "violins1",
+            "violins2",
+            "violas"
+          ]
+        },
+        {
+          "name": "Timpani, triangle and cymbals",
+          "role": "accent",
+          "seats": [
+            "timpani",
+            "percussion"
           ]
         }
       ]
@@ -960,6 +1057,15 @@
           ]
         },
         {
+          "name": "Flutes, oboes and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes",
+            "clarinets"
+          ]
+        },
+        {
           "name": "Plucked strings",
           "role": "accompaniment",
           "seats": [
@@ -968,15 +1074,6 @@
             "violas",
             "cellos",
             "basses"
-          ]
-        },
-        {
-          "name": "Woodwinds",
-          "role": "colour",
-          "seats": [
-            "flutes",
-            "oboes",
-            "clarinets"
           ]
         }
       ],
@@ -1001,8 +1098,8 @@
           ]
         },
         {
-          "name": "Woodwinds",
-          "role": "colour",
+          "name": "Flutes, oboes and clarinets",
+          "role": "melody",
           "seats": [
             "flutes",
             "oboes",
@@ -1049,20 +1146,26 @@
           ]
         },
         {
-          "name": "Tremolo strings",
-          "role": "accompaniment",
+          "name": "First violins",
+          "role": "melody",
           "seats": [
-            "violins1",
-            "violins2",
-            "violas",
-            "cellos"
+            "violins1"
           ]
         },
         {
-          "name": "Bassoons",
-          "role": "accompaniment",
+          "name": "Solo bassoon",
+          "role": "melody",
           "seats": [
             "bassoons"
+          ]
+        },
+        {
+          "name": "Tremolo strings",
+          "role": "accompaniment",
+          "seats": [
+            "violins2",
+            "violas",
+            "cellos"
           ]
         },
         {
@@ -1090,6 +1193,14 @@
           ]
         },
         {
+          "name": "First violins and violas",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violas"
+          ]
+        },
+        {
           "name": "Horns",
           "role": "colour",
           "seats": [
@@ -1097,12 +1208,10 @@
           ]
         },
         {
-          "name": "Strings",
+          "name": "Other strings",
           "role": "accompaniment",
           "seats": [
-            "violins1",
             "violins2",
-            "violas",
             "cellos",
             "basses"
           ]
@@ -1112,26 +1221,44 @@
     {
       "from": "O",
       "kind": "form",
-      "caption": "The strings take the tune, softly and expressively (‘p espressivo’); the woodwinds answer, and it builds again.",
+      "caption": "First violins and cellos take up the tune softly, doubling the oboe. Flutes and clarinets join in.",
       "instruments": [
         {
-          "name": "Strings",
+          "name": "First violins and cellos",
           "role": "melody",
           "seats": [
             "violins1",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Flutes, oboes and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Second violins and violas",
+          "role": "accompaniment",
+          "seats": [
             "violins2",
-            "violas",
-            "cellos",
+            "violas"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
             "basses"
           ]
         },
         {
-          "name": "Woodwinds",
-          "role": "colour",
+          "name": "Bassoons",
+          "role": "accompaniment",
           "seats": [
-            "flutes",
-            "oboes",
-            "clarinets",
             "bassoons"
           ]
         },
@@ -1152,23 +1279,41 @@
       "source": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)",
       "instruments": [
         {
-          "name": "Strings",
+          "name": "First violins and cellos",
           "role": "melody",
           "seats": [
             "violins1",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Flutes, oboes and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Second violins and violas",
+          "role": "accompaniment",
+          "seats": [
             "violins2",
-            "violas",
-            "cellos",
+            "violas"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
             "basses"
           ]
         },
         {
-          "name": "Woodwinds",
-          "role": "colour",
+          "name": "Bassoons",
+          "role": "accompaniment",
           "seats": [
-            "flutes",
-            "oboes",
-            "clarinets",
             "bassoons"
           ]
         }
@@ -1180,37 +1325,46 @@
       "caption": "Fortissimo: the violins dig into their lowest string (‘sul G’), the full orchestra crashes in with triangle and cymbals — then long held chords.",
       "instruments": [
         {
-          "name": "Violins",
+          "name": "Violins, violas and cellos",
           "role": "melody",
           "seats": [
             "violins1",
-            "violins2"
+            "violins2",
+            "violas",
+            "cellos"
           ]
         },
         {
-          "name": "Full orchestra",
-          "role": "colour",
+          "name": "Flutes, oboes and clarinets",
+          "role": "melody",
           "seats": [
             "flutes",
             "oboes",
-            "clarinets",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Bassoons and brass",
+          "role": "colour",
+          "seats": [
             "bassoons",
             "horns",
             "trumpets",
-            "trombones",
-            "timpani",
-            "percussion",
-            "violins1",
-            "violins2",
-            "violas",
-            "cellos",
+            "trombones"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
             "basses"
           ]
         },
         {
-          "name": "Triangle and cymbals",
+          "name": "Timpani, triangle and cymbals",
           "role": "accent",
           "seats": [
+            "timpani",
             "percussion"
           ]
         }
@@ -1232,7 +1386,7 @@
         },
         {
           "name": "Harp",
-          "role": "melody",
+          "role": "colour",
           "seats": [
             "harp"
           ]
@@ -1334,18 +1488,18 @@
           ]
         },
         {
+          "name": "Horn",
+          "role": "melody",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
           "name": "Strings",
           "role": "accompaniment",
           "seats": [
             "violas",
             "basses"
-          ]
-        },
-        {
-          "name": "Horns",
-          "role": "accompaniment",
-          "seats": [
-            "horns"
           ]
         }
       ]
@@ -1357,18 +1511,32 @@
       "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
       "instruments": [
         {
-          "name": "Violas",
-          "role": "accompaniment",
-          "seats": [
-            "violas"
-          ]
-        },
-        {
           "name": "Clarinets and bassoon",
           "role": "melody",
           "seats": [
             "clarinets",
             "bassoons"
+          ]
+        },
+        {
+          "name": "Flutes",
+          "role": "melody",
+          "seats": [
+            "flutes"
+          ]
+        },
+        {
+          "name": "Cellos",
+          "role": "melody",
+          "seats": [
+            "cellos"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
           ]
         },
         {
@@ -1380,7 +1548,7 @@
         },
         {
           "name": "Violins",
-          "role": "melody",
+          "role": "accompaniment",
           "seats": [
             "violins1",
             "violins2"
@@ -1401,10 +1569,9 @@
           ]
         },
         {
-          "name": "Cellos and basses",
+          "name": "Basses",
           "role": "bass",
           "seats": [
-            "cellos",
             "basses"
           ]
         }
@@ -1416,22 +1583,46 @@
       "caption": "Animato: the full orchestra rushes to a final crash.",
       "instruments": [
         {
-          "name": "Full orchestra",
+          "name": "Flutes, clarinets and first violins",
           "role": "melody",
           "seats": [
             "flutes",
-            "oboes",
             "clarinets",
+            "violins1"
+          ]
+        },
+        {
+          "name": "Oboes, bassoons and brass",
+          "role": "accompaniment",
+          "seats": [
+            "oboes",
             "bassoons",
             "horns",
             "trumpets",
-            "trombones",
-            "timpani",
-            "violins1",
+            "trombones"
+          ]
+        },
+        {
+          "name": "Second violins and violas",
+          "role": "accompaniment",
+          "seats": [
             "violins2",
-            "violas",
+            "violas"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "seats": [
             "cellos",
             "basses"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "accent",
+          "seats": [
+            "timpani"
           ]
         }
       ]
