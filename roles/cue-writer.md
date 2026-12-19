@@ -84,7 +84,10 @@ A connection can carry from one cue to the next: a passage that sounds like Bach
      seats in `"unlit": [...]`; don't use it to skip work. Each entry is
      `{ "name", "role", "seats" }`: `role` is `melody`, `accompaniment`, `bass`, `colour`
      or `accent` (the map highlights `melody` seats); `seats` from the fixed list in `AGENTS.md`.
-     Put the melody first. Don't name a section the score says is resting. `context` cues
+     Put the melody first. Role `melody` goes to the seats the score map's `melody` record
+     gives the tune: `build.py` fails if a section carries the tune for half the cue or more
+     but isn't marked melody, or is marked melody but carries it for under a tenth of the cue.
+     If the tune passes from one section to another inside a cue, mark both melody. Don't name a section the score says is resting. `context` cues
      list instruments too: the map keeps showing who is playing while the reader reads.
    - `interpretation: true` on story cues that read meaning into the music; the page marks
      them "a reading".

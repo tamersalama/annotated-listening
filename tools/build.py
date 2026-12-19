@@ -50,16 +50,18 @@ SEAT_ORDER = ["flutes", "oboes", "clarinets", "bassoons", "horns", "trumpets", "
 PLAYING = 0.5    # a section playing for this share of a cue must be lit
 SILENT_MIN = 6.0  # a lit section playing under 5% of a cue this long is an error
 SILENT_SHARE = 0.05
+TUNE_MIN = 0.10   # a seat marked melody must carry the tune for this share of a cue
 
 
-def parts_timeline(score, err):
-    """score-map "parts" -> [(t0, t1, seats)] in movement seconds.
+def point_timeline(score, key, err, every_page=True):
+    """score-map "parts" or "melody" -> [(t0, t1, seats)] in movement seconds.
 
-    parts: [["<point>", "seat seat ..."], ...] in score order. A point is a mark name, or
-    "p<page>" for the top of a page (its time comes from pageTurns). From that point until
-    the next one, those sections have notes; the last entry runs to the "end" mark.
-    Every page in pageTurns needs its own "p<page>" entry, so each page is logged.
-    When the players change mid-page, add a mark there and name it in parts."""
+    Both are lists of ["<point>", "seat seat ..."] in score order. A point is a mark name,
+    or "p<page>" for the top of a page (its time comes from pageTurns). From that point until
+    the next one, those seats apply; the last entry runs to the "end" mark.
+    parts: the seats that have notes. Every page in pageTurns needs its own "p<page>" entry,
+    so each page is logged. When the players change mid-page, add a mark there.
+    melody: the seats carrying the tune (a subset of parts); "" means no tune."""
     marks, turns = score["marks"], score.get("pageTurns", {})
 
     def time_of(point):
@@ -67,44 +69,92 @@ def parts_timeline(score, err):
             return marks[point]["t"]
         if point.startswith("p") and point[1:] in turns and point[1:] != "end":
             return turns[point[1:]]
-        err(f"parts: {point!r} is neither a mark nor a page turn (p<page>)")
+        err(f"{key}: {point!r} is neither a mark nor a page turn (p<page>)")
         return None
 
-    parts = score["parts"]
-    if not isinstance(parts, list):
-        err('parts must be a list of ["<mark or p<page>>", "<seats>"]')
+    entries = score[key]
+    if not isinstance(entries, list):
+        err(f'{key} must be a list of ["<mark or p<page>>", "<seats>"]')
         return []
-    logged = {pt for pt, _ in parts}
-    for page in turns:
-        if page != "end" and f"p{page}" not in logged:
-            err(f"parts: no entry for page {page} (add [\"p{page}\", \"<seats>\"])")
+    if every_page:
+        logged = {pt for pt, _ in entries}
+        for page in turns:
+            if page != "end" and f"p{page}" not in logged:
+                err(f"{key}: no entry for page {page} (add [\"p{page}\", \"<seats>\"])")
     out = []
-    times = [time_of(pt) for pt, _ in parts] + [marks["end"]["t"]]
-    for j, (pt, seats) in enumerate(parts):
+    times = [time_of(pt) for pt, _ in entries] + [marks["end"]["t"]]
+    for j, (pt, seats) in enumerate(entries):
         t0, t1 = times[j], times[j + 1]
         if t0 is None or t1 is None:
             continue
         names = set(seats.split())
         for s in names - SEATS:
-            err(f"parts: {pt}: unknown seat {s!r}")
+            err(f"{key}: {pt}: unknown seat {s!r}")
         if t1 < t0:
-            err(f"parts: {pt} ({t0}s) comes after {parts[j + 1][0] if j + 1 < len(parts) else 'end'} ({t1}s); "
+            err(f"{key}: {pt} ({t0}s) comes after {entries[j + 1][0] if j + 1 < len(entries) else 'end'} ({t1}s); "
                 "list points in time order")
             continue
         out.append((t0, t1, names))
     return out
 
 
-def check_seats(timeline, cid, c, start, end, err):
-    """Compare a cue's lit seats with what the score says is playing."""
-    if end <= start:
-        return
+def parts_timeline(score, err):
+    return point_timeline(score, "parts", err)
+
+
+def shares(timeline, start, end):
+    """Share of [start, end) during which each seat is in the timeline."""
     share = dict.fromkeys(SEAT_ORDER, 0.0)
+    if end <= start:
+        return share
     for t0, t1, seats in timeline:
         overlap = min(end, t1) - max(start, t0)
         if overlap > 0:
             for s in seats & SEATS:
                 share[s] += overlap / (end - start)
+    return share
+
+
+def melody_timeline(score, parts, err):
+    """The melody record, checked against parts: the tune is only given to sections that play."""
+    tune = point_timeline(score, "melody", err, every_page=False)
+    if parts is not None:
+        for (t0, t1, seats), (pt, _) in zip(tune, score["melody"]):
+            playing = shares(parts, t0, t1)
+            idle = [s for s in SEAT_ORDER if s in seats and playing[s] < PLAYING]
+            if idle and t1 > t0:
+                err(f"melody: {pt}: {', '.join(idle)} carry the tune but parts has them resting")
+    return tune
+
+
+def check_melody(tune, cid, c, start, end, err):
+    """Compare a cue's melody roles with the melody record.
+
+    A section carrying the tune for half the cue or more must have role melody; a section
+    given role melody must carry the tune for at least a tenth of the cue."""
+    if end <= start:
+        return
+    share = shares(tune, start, end)
+    melody = {s for ins in c.get("instruments", []) if ins.get("role") == "melody" for s in ins.get("seats", [])}
+    if "all" in melody:
+        melody = set(SEAT_ORDER)
+    unlit_ok = set(c.get("unlit", []))
+    missing = [s for s in SEAT_ORDER if share[s] >= PLAYING and s not in melody and s not in unlit_ok]
+    if missing:
+        err(f"{cid}: the melody record gives {', '.join(f'{s} ({share[s]:.0%})' for s in missing)} the tune "
+            "but the cue does not mark them melody")
+    if end - start >= SILENT_MIN:
+        idle = [s for s in SEAT_ORDER if s in melody and share[s] < TUNE_MIN]
+        if idle:
+            err(f"{cid}: {', '.join(f'{s} ({share[s]:.0%})' for s in idle)} marked melody but the melody record "
+                "barely gives them the tune; use accompaniment, colour, bass or accent")
+
+
+def check_seats(timeline, cid, c, start, end, err):
+    """Compare a cue's lit seats with what the score says is playing."""
+    if end <= start:
+        return
+    share = shares(timeline, start, end)
     lit = {s for ins in c.get("instruments", []) for s in ins.get("seats", [])}
     unlit_ok = set(c.get("unlit", []))
     if "all" in lit:
@@ -164,6 +214,11 @@ def compile_movement(work, mvt, errors):
     else:
         timeline = None
         print(f"  warning: {where}: score map has no 'parts'; seat check skipped")
+    if "melody" in score:
+        tune = melody_timeline(score, timeline, err)
+    else:
+        tune = None
+        print(f"  warning: {where}: score map has no 'melody'; melody check skipped")
 
     # --- cues: each runs from its own start to the next cue's start (the last to "end") ---
     src_cues = src["cues"]
@@ -200,6 +255,8 @@ def compile_movement(work, mvt, errors):
                 err(f"{cid}: unlit: unknown seat {s!r}")
         if timeline is not None:
             check_seats(timeline, cid, c, start, end, err)
+        if tune is not None:
+            check_melody(tune, cid, c, start, end, err)
         cues.append({
             "id": cid,
             "start": start,

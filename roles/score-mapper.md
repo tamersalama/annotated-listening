@@ -84,9 +84,26 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
    page's edge may be left out. `build.py` uses this to check every cue's lit seats, so it
    must be complete and honest: this is the one place the score's scoring is recorded.
 
+8b. **Log who carries the tune (`melody`).** Same format as `parts`, a list of
+   `["<point>", "<seats>"]` in score order, but only the seats carrying the tune, and only
+   where it changes; `""` means no tune (held chords, a pause, pure accompaniment). The tune
+   is the line a listener follows: include every section doubling it in unison or octaves,
+   a unison run shared by several sections, and a passage marked solo that is the only
+   moving line. Melody seats must be playing in `parts`.
+   `tools/read_score.py` drafts it: `pages` renders the movement's pages with every staff
+   numbered; `read` has one vision model read each page (OpenRouter, about $0.05 a page);
+   `draft --write` turns the readings into the `melody` list and adds the `p<page>.<nn>`
+   marks it needs, timed between the page turns by bar position. A reading can also be
+   written by any agent that looks at the numbered pages itself (format in the script's
+   docstring). `draft` also lists pages where the reading disagrees with `parts`: look at
+   those staves and fix whichever is wrong. Then skim the draft against the pages: an
+   accompaniment figure called melody, or a missed doubling, is worth a fix; don't chase
+   every bar.
+
 9. **Check.** `python3 tools/build.py <slug>` validates the score map even before cues exist
    (marks in order, each mark's page agrees with the page turns, `parts` covers every page
-   and names only marks and page turns, in time order).
+   and names only marks and page turns, in time order, and `melody` names only seats that
+   `parts` has playing).
 
 ## Output
 
@@ -102,6 +119,10 @@ ffmpeg, pdftoppm and uv (for `tools/listen.py`). Look at `pieces/antar/mvt4/scor
   "parts": [
     ["p<page>", "<seats playing from the top of the page>"],
     ["p<page>.50", "<from the mark halfway down>"]
+  ],
+  "melody": [
+    ["p<page>", "<seats carrying the tune>"],
+    ["p<page>.40", ""]
   ],
   "marks": {
     "start": { "t": 0.0, "page": 0, "tempo": "", "metre": "", "key": "", "texture": "" },

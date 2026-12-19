@@ -19,6 +19,7 @@ pieces/<slug>/score/               IMSLP PDF (provided by the owner, not committ
 tools/fetch_video.sh               download the reference video (480p) into .work/
 tools/page_turns.py                scene + silence detection → frames and draft times
 tools/listen.py                    audio around each mark → snap marks to what you hear
+tools/read_score.py                numbered score pages → one vision model → draft melody record
 tools/build.py                     validate + compile → <slug>/data.js, <slug>/index.html
 
 player/                            shared page: template.html, app.js, styles.css, feedback.js
@@ -50,6 +51,8 @@ tools/fetch_video.sh <slug> <videoId>                     # → .work/<slug>/vid
 python3 tools/page_turns.py .work/<slug>/video.mkv --from 0:00 --to 45:00
 pdftoppm -r 50 -png score/<file>.pdf .work/<slug>/pages/p # page images for matching
 uv run --with librosa python3 tools/listen.py .work/<slug>/video.mkv --marks pieces/<slug>/<mvt>/score-map.json
+uv run --with numpy --with pillow python3 tools/read_score.py read <slug> <mvt> --offset -1
+python3 tools/read_score.py draft <slug> <mvt> [--write]
 python3 tools/build.py [<slug>] [--check]
 python3 -m unittest discover -s tests
 python3 -m http.server 8000                               # then /<slug>/  (?mvt=2 for movement 2)
@@ -75,5 +78,6 @@ Needs ffmpeg, poppler (`pdftoppm`), Python 3.9+, and uv (or yt-dlp and librosa i
 - The video is downloaded only to time the score. It is not redistributed.
 - Lit seats must match the score. Each score map has `parts`: who plays from each page turn
   (`"p<page>"`) and from each mark where the players change; `build.py` fails when a cue
-  leaves a playing section unlit or lights a silent one.
+  leaves a playing section unlit or lights a silent one. Each score map also has `melody`:
+  who carries the tune, in the same format; cues mark those seats with role `melody`.
 - Run `python3 tools/build.py --check` and the tests before saying you are done.

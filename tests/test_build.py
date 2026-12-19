@@ -171,6 +171,44 @@ class BuildTests(unittest.TestCase):
                 build.build("mini", check=False)
             self.assertIn(text, str(cm.exception))
 
+    def melody_score(self, melody):
+        score = self.score_with_parts([["p1", "flutes oboes"], ["p2", "flutes oboes"]])
+        score["melody"] = melody
+        return score
+
+    def cues_with(self, *instrument_lists):
+        cues = copy.deepcopy(CUES)
+        for c, ins in zip(cues["cues"], instrument_lists):
+            c["instruments"] = ins
+        return cues
+
+    def test_melody_matches_cues(self):
+        acc = {"name": "Oboes", "role": "accompaniment", "seats": ["oboes"]}
+        mel = {"name": "Oboes", "role": "melody", "seats": ["oboes"]}
+        cues = self.cues_with([INS[0], acc], [INS[0], acc], [INS[0], acc])
+        self.write(WORK, self.melody_score([["p1", "flutes"]]), cues)
+        build.build("mini", check=False)
+        # the tune moves to the oboes at B, but cue 3 still calls them accompaniment
+        self.write(WORK, self.melody_score([["p1", "flutes"], ["B", "oboes"]]), cues)
+        with self.assertRaises(SystemExit) as cm:
+            build.build("mini", check=False)
+        self.assertIn("c03: the melody record gives oboes (100%) the tune", str(cm.exception))
+        self.assertIn("c03: flutes (0%) marked melody", str(cm.exception))
+        cues = self.cues_with([INS[0], acc], [INS[0], acc], [dict(INS[0], role="colour"), mel])
+        self.write(WORK, self.melody_score([["p1", "flutes"], ["B", "oboes"]]), cues)
+        build.build("mini", check=False)
+
+    def test_melody_none_and_resting(self):
+        acc = {"name": "Flutes", "role": "accompaniment", "seats": ["flutes"]}
+        both = {"name": "Oboes", "role": "accompaniment", "seats": ["oboes"]}
+        self.write(WORK, self.melody_score([["p1", ""]]), self.cues_with([acc, both], [acc, both], [acc, both]))
+        build.build("mini", check=False)  # no tune anywhere: nothing marked melody is fine
+        score = self.melody_score([["p1", "flutes"], ["A", "basses"]])
+        self.write(WORK, score, CUES)
+        with self.assertRaises(SystemExit) as cm:
+            build.build("mini", check=False)
+        self.assertIn("melody: A: basses carry the tune but parts has them resting", str(cm.exception))
+
     def test_chapters_in_time_order(self):
         cues = copy.deepcopy(CUES)
         cues["story"]["chapters"][1]["from"] = "start"
