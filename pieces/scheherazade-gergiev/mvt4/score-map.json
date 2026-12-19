@@ -1,0 +1,1891 @@
+{
+  "edition": "Eulenburg (IMSLP #682325), Movement IV, printed pp. 152–259 (PDF page = printed − 1)",
+  "video": {
+    "movementStartSeconds": 1830.3,
+    "method": "Carried from the reference recording (MpZ7jLpA5yg) by audio-to-audio alignment (tools/align_recordings.py, chroma DTW at 0.1 s). Not yet checked by ear."
+  },
+  "pageTurns": {
+    "152": 0.0,
+    "153": 8.5,
+    "154": 34.6,
+    "155": 40.0,
+    "156": 43.9,
+    "157": 50.6,
+    "158": 74.8,
+    "159": 86.6,
+    "160": 94.2,
+    "161": 98.5,
+    "162": 102.5,
+    "163": 106.6,
+    "164": 110.0,
+    "165": 113.2,
+    "166": 118.6,
+    "167": 123.4,
+    "168": 127.8,
+    "169": 132.0,
+    "170": 136.4,
+    "171": 140.8,
+    "172": 145.8,
+    "173": 150.4,
+    "174": 155.0,
+    "175": 159.3,
+    "176": 166.5,
+    "177": 170.2,
+    "178": 174.4,
+    "179": 178.7,
+    "180": 182.7,
+    "181": 186.6,
+    "182": 191.1,
+    "183": 194.9,
+    "184": 198.8,
+    "185": 203.1,
+    "186": 207.2,
+    "187": 211.3,
+    "188": 214.7,
+    "189": 219.6,
+    "190": 223.1,
+    "191": 226.6,
+    "192": 230.1,
+    "193": 233.8,
+    "194": 242.0,
+    "195": 250.7,
+    "196": 255.1,
+    "197": 258.7,
+    "198": 262.6,
+    "199": 266.9,
+    "200": 271.1,
+    "201": 275.3,
+    "202": 279.7,
+    "203": 282.9,
+    "204": 288.9,
+    "205": 292.3,
+    "206": 296.8,
+    "207": 301.3,
+    "208": 305.3,
+    "209": 308.8,
+    "210": 311.7,
+    "211": 315.0,
+    "212": 318.6,
+    "213": 322.6,
+    "214": 327.1,
+    "215": 331.4,
+    "216": 335.1,
+    "217": 338.9,
+    "218": 345.0,
+    "219": 348.4,
+    "220": 351.1,
+    "221": 354.3,
+    "222": 360.1,
+    "223": 364.4,
+    "224": 368.5,
+    "225": 372.6,
+    "226": 377.0,
+    "227": 380.6,
+    "228": 384.6,
+    "229": 388.9,
+    "230": 393.2,
+    "231": 397.4,
+    "232": 401.3,
+    "233": 404.7,
+    "234": 407.5,
+    "235": 410.8,
+    "236": 414.6,
+    "237": 418.8,
+    "238": 423.0,
+    "239": 427.0,
+    "240": 431.9,
+    "241": 435.5,
+    "242": 439.6,
+    "243": 443.6,
+    "244": 448.0,
+    "245": 452.3,
+    "246": 456.2,
+    "247": 461.1,
+    "248": 464.5,
+    "249": 468.8,
+    "250": 473.5,
+    "251": 477.0,
+    "252": 482.6,
+    "253": 490.4,
+    "254": 506.7,
+    "255": 520.6,
+    "256": 528.3,
+    "257": 542.3,
+    "258": 595.8,
+    "259": 631.9
+  },
+  "parts": [
+    [
+      "p152",
+      "oboes clarinets bassoons violins1 violins2 violas cellos basses"
+    ],
+    [
+      "Recit",
+      "violins1 cellos basses"
+    ],
+    [
+      "p153",
+      "violins1 cellos basses"
+    ],
+    [
+      "p153.60",
+      "harp violins1 cellos basses"
+    ],
+    [
+      "p154",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p155",
+      "flutes oboes clarinets bassoons percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p155.85",
+      "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p156",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "Recit2",
+      "violins1 cellos basses"
+    ],
+    [
+      "p157",
+      "violins1 cellos basses"
+    ],
+    [
+      "Vivo",
+      "horns timpani percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "Vivo.pulse",
+      "horns percussion violins1 violins2 violas"
+    ],
+    [
+      "p158",
+      "flutes horns percussion violins2 violas"
+    ],
+    [
+      "p158.70",
+      "flutes bassoons horns percussion violins1 violins2 violas"
+    ],
+    [
+      "p159",
+      "bassoons horns percussion violins1 violins2 violas basses"
+    ],
+    [
+      "p159.50",
+      "bassoons horns percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p160",
+      "flutes oboes clarinets bassoons horns timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p161",
+      "flutes oboes clarinets bassoons horns timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p162",
+      "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p162.20",
+      "horns trumpets percussion"
+    ],
+    [
+      "p162.60",
+      "horns trumpets percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p163",
+      "horns trumpets percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p164",
+      "horns trumpets percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p164.85",
+      "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p165",
+      "bassoons"
+    ],
+    [
+      "p165.30",
+      "clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p165.85",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p166",
+      "flutes oboes clarinets bassoons horns percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p166.50",
+      "clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p167",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p167.15",
+      "percussion violins1"
+    ],
+    [
+      "p167.85",
+      "horns trumpets percussion violins1"
+    ],
+    [
+      "p168",
+      "horns trumpets percussion violins1"
+    ],
+    [
+      "p168.30",
+      "flutes horns trumpets percussion violins1 violins2"
+    ],
+    [
+      "p168.55",
+      "flutes horns trumpets trombones percussion violins1 violins2"
+    ],
+    [
+      "p169",
+      "flutes horns trumpets trombones percussion violins1 violins2"
+    ],
+    [
+      "p169.60",
+      "violins1 violins2"
+    ],
+    [
+      "p170",
+      "bassoons horns trumpets percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p170.14",
+      "bassoons percussion violins1 violins2 violas"
+    ],
+    [
+      "p170.40",
+      "flutes clarinets bassoons percussion violas"
+    ],
+    [
+      "p170.55",
+      "flutes oboes clarinets bassoons percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p171",
+      "flutes oboes clarinets bassoons percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p172",
+      "flutes oboes clarinets bassoons percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p172.70",
+      "flutes oboes clarinets bassoons horns harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p173",
+      "flutes oboes clarinets bassoons horns harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p174",
+      "flutes oboes clarinets bassoons horns harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p175",
+      "oboes bassoons violins1 violins2 violas cellos"
+    ],
+    [
+      "p176",
+      "oboes bassoons violins1 violins2 violas cellos"
+    ],
+    [
+      "p176.55",
+      "oboes clarinets bassoons cellos basses"
+    ],
+    [
+      "p177",
+      "oboes clarinets bassoons horns percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p178",
+      "oboes clarinets bassoons horns percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p178.95",
+      "flutes oboes clarinets bassoons horns timpani percussion violas cellos basses"
+    ],
+    [
+      "p179",
+      "flutes oboes clarinets bassoons percussion violas cellos"
+    ],
+    [
+      "p179.50",
+      "flutes oboes clarinets bassoons trumpets trombones percussion violas cellos basses"
+    ],
+    [
+      "p180",
+      "flutes oboes clarinets bassoons trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p181",
+      "flutes oboes clarinets bassoons trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p182",
+      "flutes oboes clarinets bassoons trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p182.86",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p183",
+      "oboes clarinets bassoons horns percussion violins1 violins2 violas"
+    ],
+    [
+      "p183.55",
+      "flutes oboes clarinets bassoons horns timpani percussion violas cellos basses"
+    ],
+    [
+      "p184",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p185",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p186",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p187",
+      "flutes oboes clarinets bassoons trumpets trombones percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p188",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p188.55",
+      "clarinets bassoons horns violas cellos"
+    ],
+    [
+      "p189",
+      "clarinets bassoons horns violas cellos"
+    ],
+    [
+      "p189.50",
+      "oboes clarinets bassoons horns trombones violins1 violins2 violas cellos"
+    ],
+    [
+      "p190",
+      "oboes clarinets horns trombones violins1 violins2 violas cellos"
+    ],
+    [
+      "p190.85",
+      "flutes oboes clarinets bassoons horns trumpets trombones violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p191",
+      "flutes oboes clarinets bassoons horns trumpets trombones violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p191.50",
+      "flutes oboes clarinets violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p192",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p193",
+      "flutes clarinets bassoons timpani percussion violas cellos"
+    ],
+    [
+      "p193.40",
+      "flutes clarinets bassoons timpani percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p193.64",
+      "flutes clarinets bassoons timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p194",
+      "clarinets bassoons trumpets timpani percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p194.43",
+      "clarinets bassoons trumpets timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p194.50",
+      "horns timpani violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p195",
+      "horns timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p195.60",
+      "flutes oboes horns timpani percussion harp violins1 violas cellos basses"
+    ],
+    [
+      "p196",
+      "flutes oboes clarinets bassoons horns timpani percussion harp violins1 violas cellos basses"
+    ],
+    [
+      "p197",
+      "flutes oboes clarinets horns timpani percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p198",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p199",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p200",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p201",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p202",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p202.45",
+      "horns trumpets percussion"
+    ],
+    [
+      "p203",
+      "horns trumpets percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p204",
+      "horns trumpets percussion"
+    ],
+    [
+      "p204.50",
+      "horns trumpets percussion violins1 violins2 violas"
+    ],
+    [
+      "p204.70",
+      "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas"
+    ],
+    [
+      "p205",
+      "violas"
+    ],
+    [
+      "p205.15",
+      "flutes oboes clarinets bassoons horns percussion violas"
+    ],
+    [
+      "p205.50",
+      "flutes oboes clarinets bassoons percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p205.80",
+      "oboes clarinets bassoons horns trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p206",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p207",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p207.15",
+      "percussion violins1"
+    ],
+    [
+      "p207.85",
+      "horns trumpets percussion violins1"
+    ],
+    [
+      "p208",
+      "horns trumpets percussion violins1"
+    ],
+    [
+      "p208.40",
+      "flutes oboes horns trumpets trombones percussion violins1 violins2"
+    ],
+    [
+      "p209",
+      "flutes oboes horns trumpets trombones percussion violins1 violins2"
+    ],
+    [
+      "p210",
+      "flutes oboes horns trumpets trombones percussion violins1 violins2"
+    ],
+    [
+      "p210.80",
+      "flutes oboes clarinets trumpets percussion violins1 violins2 violas cellos"
+    ],
+    [
+      "p211",
+      "trumpets percussion violas"
+    ],
+    [
+      "p211.40",
+      "flutes oboes clarinets bassoons trumpets percussion harp violins1 violins2 violas cellos"
+    ],
+    [
+      "p212",
+      "flutes oboes clarinets bassoons trumpets percussion harp violins1 violins2 violas cellos"
+    ],
+    [
+      "p213",
+      "flutes oboes clarinets bassoons trumpets percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p213.86",
+      "flutes oboes clarinets bassoons horns trumpets percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p214",
+      "flutes oboes clarinets bassoons horns harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p215",
+      "flutes oboes clarinets bassoons horns violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p216",
+      "flutes oboes clarinets bassoons horns harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p216.60",
+      "oboes clarinets bassoons violins1 cellos basses"
+    ],
+    [
+      "p217",
+      "oboes clarinets bassoons violins1 violins2 violas cellos"
+    ],
+    [
+      "p218",
+      "oboes clarinets bassoons violins1 violins2 violas cellos"
+    ],
+    [
+      "p218.80",
+      "flutes oboes clarinets bassoons horns percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p219",
+      "flutes oboes clarinets bassoons horns percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p220",
+      "flutes oboes clarinets bassoons horns percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p221",
+      "flutes oboes clarinets bassoons horns percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p221.20",
+      "horns violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p222",
+      "oboes clarinets horns trumpets percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p223",
+      "horns trumpets percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p223.35",
+      "oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p224",
+      "oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p225",
+      "oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p225.70",
+      "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p226",
+      "flutes oboes clarinets bassoons horns trumpets percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p227",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p228",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p229",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p230",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p231",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p232",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p233",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p234",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p235",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p236",
+      "flutes oboes clarinets bassoons horns trombones percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p237",
+      "flutes oboes clarinets bassoons horns trombones percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p238",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p239",
+      "flutes oboes clarinets bassoons horns trombones percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p240",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p241",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p242",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p243",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p244",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p245",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p246",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p247",
+      "flutes oboes clarinets bassoons horns trumpets trombones percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p248",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p249",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p250",
+      "flutes oboes clarinets bassoons horns trumpets trombones timpani percussion harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p251",
+      "violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p251.33",
+      "bassoons timpani cellos basses"
+    ],
+    [
+      "p252",
+      "clarinets bassoons horns trumpets trombones timpani percussion cellos basses"
+    ],
+    [
+      "p253",
+      "clarinets bassoons horns trumpets trombones timpani percussion cellos basses"
+    ],
+    [
+      "p253.60",
+      "flutes clarinets bassoons timpani percussion harp violas cellos basses"
+    ],
+    [
+      "p253.85",
+      "clarinets timpani violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p254",
+      "clarinets timpani violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p254.65",
+      "horns timpani violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p255",
+      "oboes clarinets horns timpani violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p255.67",
+      "flutes oboes clarinets horns timpani violins1 violas basses"
+    ],
+    [
+      "p256",
+      "flutes oboes clarinets bassoons horns timpani violins1 violas basses"
+    ],
+    [
+      "p256.30",
+      "flutes oboes clarinets bassoons horns timpani violins1 violas cellos basses"
+    ],
+    [
+      "Recit3",
+      "harp violins1"
+    ],
+    [
+      "p257",
+      "harp violins1"
+    ],
+    [
+      "Tempo1",
+      "oboes bassoons harp violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p258",
+      "violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p258.60",
+      "flutes oboes clarinets bassoons violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p259",
+      "flutes oboes clarinets bassoons horns timpani harp violins1"
+    ],
+    [
+      "p259.60",
+      "flutes oboes clarinets bassoons horns timpani violins1 violins2 violas cellos basses"
+    ]
+  ],
+  "melody": [
+    [
+      "p152",
+      "oboes clarinets bassoons violins1 violins2 violas cellos basses"
+    ],
+    [
+      "Recit",
+      "violins1"
+    ],
+    [
+      "p154",
+      "flutes oboes clarinets bassoons violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p155",
+      "clarinets bassoons violins2 violas cellos basses"
+    ],
+    [
+      "p156",
+      "bassoons violins1 violins2 violas cellos basses"
+    ],
+    [
+      "Recit2",
+      "violins1"
+    ],
+    [
+      "Vivo",
+      ""
+    ],
+    [
+      "p158.05",
+      "flutes"
+    ],
+    [
+      "p158.70",
+      "violins1 violins2"
+    ],
+    [
+      "p160",
+      "flutes oboes clarinets"
+    ],
+    [
+      "C",
+      ""
+    ],
+    [
+      "p165.30",
+      "clarinets violins1 violins2"
+    ],
+    [
+      "p166",
+      "flutes oboes"
+    ],
+    [
+      "p166.50",
+      "clarinets trumpets violins1 violins2"
+    ],
+    [
+      "p167",
+      ""
+    ],
+    [
+      "p167.14",
+      "violins1"
+    ],
+    [
+      "p168.29",
+      "flutes violins1 violins2"
+    ],
+    [
+      "p169.57",
+      "violins1 violins2"
+    ],
+    [
+      "p170",
+      ""
+    ],
+    [
+      "p170.40",
+      "flutes clarinets"
+    ],
+    [
+      "p172",
+      "clarinets"
+    ],
+    [
+      "G",
+      "flutes oboes violins1 violins2"
+    ],
+    [
+      "p175",
+      "oboes bassoons"
+    ],
+    [
+      "I",
+      "clarinets"
+    ],
+    [
+      "p178.95",
+      "flutes oboes"
+    ],
+    [
+      "p179",
+      "flutes"
+    ],
+    [
+      "p179.43",
+      "flutes oboes clarinets"
+    ],
+    [
+      "p180",
+      "flutes"
+    ],
+    [
+      "p180.57",
+      "flutes oboes clarinets"
+    ],
+    [
+      "p181",
+      ""
+    ],
+    [
+      "p181.14",
+      "flutes"
+    ],
+    [
+      "p181.71",
+      "flutes oboes clarinets"
+    ],
+    [
+      "p182",
+      ""
+    ],
+    [
+      "p183",
+      "clarinets violins1 violins2 violas"
+    ],
+    [
+      "L",
+      "flutes oboes"
+    ],
+    [
+      "p184",
+      "clarinets"
+    ],
+    [
+      "p184.57",
+      "flutes oboes"
+    ],
+    [
+      "p185",
+      ""
+    ],
+    [
+      "p185.14",
+      "clarinets"
+    ],
+    [
+      "p185.71",
+      "flutes oboes"
+    ],
+    [
+      "p186",
+      "flutes"
+    ],
+    [
+      "p186.29",
+      "flutes oboes clarinets"
+    ],
+    [
+      "p187",
+      "clarinets"
+    ],
+    [
+      "p187.43",
+      "flutes oboes violins1 violins2 violas"
+    ],
+    [
+      "p188",
+      "flutes violins1 violins2"
+    ],
+    [
+      "M",
+      "clarinets bassoons violas cellos"
+    ],
+    [
+      "p189",
+      "bassoons violas cellos"
+    ],
+    [
+      "p189.50",
+      "oboes clarinets violins1 violins2"
+    ],
+    [
+      "p190",
+      "oboes clarinets"
+    ],
+    [
+      "p191",
+      "bassoons cellos basses"
+    ],
+    [
+      "p191.50",
+      "flutes oboes"
+    ],
+    [
+      "p192",
+      ""
+    ],
+    [
+      "p192.17",
+      "flutes oboes"
+    ],
+    [
+      "p193",
+      ""
+    ],
+    [
+      "p193.07",
+      "flutes"
+    ],
+    [
+      "p193.36",
+      "clarinets"
+    ],
+    [
+      "p193.50",
+      ""
+    ],
+    [
+      "p193.64",
+      "flutes"
+    ],
+    [
+      "p194",
+      "clarinets"
+    ],
+    [
+      "p194.20",
+      "clarinets trumpets"
+    ],
+    [
+      "p194.47",
+      "horns"
+    ],
+    [
+      "p195.60",
+      "flutes oboes violins1"
+    ],
+    [
+      "p196.17",
+      "flutes oboes bassoons violins1"
+    ],
+    [
+      "p197",
+      "flutes oboes violins1"
+    ],
+    [
+      "p197.43",
+      "flutes oboes clarinets violins1"
+    ],
+    [
+      "p198",
+      "flutes clarinets violins1 violins2"
+    ],
+    [
+      "p200",
+      "flutes clarinets violins1"
+    ],
+    [
+      "p200.29",
+      "flutes violins1 violins2"
+    ],
+    [
+      "p201",
+      ""
+    ],
+    [
+      "p202",
+      "flutes oboes violins1 violins2"
+    ],
+    [
+      "Q",
+      ""
+    ],
+    [
+      "p205.14",
+      "flutes bassoons"
+    ],
+    [
+      "p205.71",
+      "oboes clarinets violins1 violins2"
+    ],
+    [
+      "p206",
+      "clarinets violins2"
+    ],
+    [
+      "p206.29",
+      "flutes oboes violins1"
+    ],
+    [
+      "p207",
+      "violins1"
+    ],
+    [
+      "p208.40",
+      "flutes oboes violins1 violins2"
+    ],
+    [
+      "p210",
+      "flutes violins1 violins2"
+    ],
+    [
+      "p210.80",
+      ""
+    ],
+    [
+      "T",
+      "trumpets"
+    ],
+    [
+      "p211.40",
+      "flutes clarinets"
+    ],
+    [
+      "p214",
+      "flutes clarinets horns violins1 violins2 cellos"
+    ],
+    [
+      "p216",
+      "flutes clarinets horns violins2 cellos"
+    ],
+    [
+      "V",
+      "violins1"
+    ],
+    [
+      "p219",
+      "flutes"
+    ],
+    [
+      "p221.20",
+      "horns violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p223",
+      "horns"
+    ],
+    [
+      "p223.43",
+      "oboes clarinets bassoons violins1 violins2 violas cellos basses"
+    ],
+    [
+      "p225.70",
+      "flutes bassoons violas cellos basses"
+    ],
+    [
+      "p226",
+      "bassoons violins2 violas cellos basses"
+    ],
+    [
+      "p227",
+      "bassoons violas cellos basses"
+    ],
+    [
+      "W",
+      "flutes oboes clarinets violins1 violins2"
+    ],
+    [
+      "p229",
+      ""
+    ],
+    [
+      "p229.57",
+      "flutes oboes clarinets horns trumpets"
+    ],
+    [
+      "p230",
+      ""
+    ],
+    [
+      "p230.14",
+      "horns trumpets"
+    ],
+    [
+      "p230.43",
+      "violas"
+    ],
+    [
+      "p230.71",
+      "flutes oboes clarinets violins1 violins2"
+    ],
+    [
+      "p231.57",
+      ""
+    ],
+    [
+      "p232",
+      "flutes oboes clarinets violins1 violins2"
+    ],
+    [
+      "p232.20",
+      ""
+    ],
+    [
+      "p235",
+      "violins1"
+    ],
+    [
+      "p236",
+      "trombones"
+    ],
+    [
+      "p241",
+      "oboes horns trumpets"
+    ],
+    [
+      "p244",
+      "oboes violins1"
+    ],
+    [
+      "p248",
+      "oboes horns trumpets"
+    ],
+    [
+      "p249",
+      "flutes clarinets violins1"
+    ],
+    [
+      "p250",
+      "flutes clarinets"
+    ],
+    [
+      "Y",
+      "violins1 violas"
+    ],
+    [
+      "p251",
+      "violins2 cellos"
+    ],
+    [
+      "Y.pont",
+      "bassoons"
+    ],
+    [
+      "p252",
+      "clarinets trumpets"
+    ],
+    [
+      "p253",
+      ""
+    ],
+    [
+      "tranquillo",
+      "clarinets"
+    ],
+    [
+      "p253.85",
+      "clarinets violins1"
+    ],
+    [
+      "p254.65",
+      "cellos"
+    ],
+    [
+      "p255",
+      "clarinets"
+    ],
+    [
+      "p256.30",
+      "cellos"
+    ],
+    [
+      "Recit3",
+      "violins1"
+    ],
+    [
+      "Tempo1",
+      "cellos basses"
+    ],
+    [
+      "p257.86",
+      "violins1 cellos basses"
+    ],
+    [
+      "p258",
+      "cellos basses"
+    ],
+    [
+      "p258.25",
+      "violins1 cellos basses"
+    ],
+    [
+      "p258.60",
+      "violins1"
+    ]
+  ],
+  "marks": {
+    "start": {
+      "t": 0.0,
+      "page": 152,
+      "tempo": "Allegro molto",
+      "metre": "2/2",
+      "key": "E minor",
+      "texture": "Oboes, clarinets, bassoons and all the strings in fortissimo unison: the stern opening motive of the suite, now fast, broken by general pauses."
+    },
+    "Recit": {
+      "t": 6.4,
+      "page": 152,
+      "tempo": "Lento (Recit.)",
+      "texture": "Solo violin cadenza, capriccioso, over a ppp low-string chord and a single harp chord."
+    },
+    "p153.60": {
+      "t": 24.5,
+      "page": 153
+    },
+    "frenetico": {
+      "t": 34.6,
+      "page": 154,
+      "tempo": "Allegro molto e frenetico",
+      "texture": "Tutti ff with trills, triangle, tambourine and cymbals; then strings drop to p and build again (pp. 154–156)."
+    },
+    "p155.85": {
+      "t": 43.2,
+      "page": 155
+    },
+    "Recit2": {
+      "t": 49.5,
+      "page": 156,
+      "tempo": "Lento (Recit.)",
+      "texture": "After a tutti ff, a general pause and the first bass-drum stroke, the solo violin's second cadenza, con forza in double stops, rit. molto."
+    },
+    "Vivo": {
+      "t": 70.9,
+      "page": 157,
+      "tempo": "Vivo",
+      "metre": "6/8",
+      "texture": "Sforzando horns, harp and timpani; then plucked strings and a pattering viola rhythm set up the festival dance, flute first."
+    },
+    "Vivo.pulse": {
+      "t": 71.3,
+      "page": 157
+    },
+    "A": {
+      "t": 74.8,
+      "page": 158,
+      "texture": "The dance tune passes to bassoons and horns with triangle; violins take it up arco, p."
+    },
+    "p158.05": {
+      "t": 75.3,
+      "page": 158
+    },
+    "p158.70": {
+      "t": 83.0,
+      "page": 158
+    },
+    "p159.50": {
+      "t": 90.4,
+      "page": 159
+    },
+    "B": {
+      "t": 94.9,
+      "page": 160,
+      "texture": "First tutti of the dance, f: woodwinds a2, tambourine and cymbals."
+    },
+    "C": {
+      "t": 103.1,
+      "page": 162,
+      "texture": "Horns and trumpets in repeated-note figures; snare-drum rolls and cymbals."
+    },
+    "p162.20": {
+      "t": 103.4,
+      "page": 162
+    },
+    "p162.60": {
+      "t": 105.2,
+      "page": 162
+    },
+    "p164.85": {
+      "t": 112.8,
+      "page": 164
+    },
+    "p165.30": {
+      "t": 114.9,
+      "page": 165
+    },
+    "D": {
+      "t": 115.0,
+      "page": 165,
+      "texture": "Un poco pesante: strings arco f in heavy chords, bass drum and cymbals."
+    },
+    "p165.85": {
+      "t": 117.7,
+      "page": 165
+    },
+    "p166.50": {
+      "t": 121.1,
+      "page": 166
+    },
+    "E": {
+      "t": 123.4,
+      "page": 167,
+      "texture": "Tutti sforzando; tambourine trill; violins in running semiquavers, flutes and oboes doubling."
+    },
+    "p167.14": {
+      "t": 124.0,
+      "page": 167
+    },
+    "p167.15": {
+      "t": 124.0,
+      "page": 167
+    },
+    "p167.85": {
+      "t": 127.3,
+      "page": 167
+    },
+    "p168.29": {
+      "t": 129.2,
+      "page": 168
+    },
+    "p168.30": {
+      "t": 129.3,
+      "page": 168
+    },
+    "p168.55": {
+      "t": 130.3,
+      "page": 168
+    },
+    "p169.57": {
+      "t": 134.5,
+      "page": 169
+    },
+    "p169.60": {
+      "t": 134.6,
+      "page": 169
+    },
+    "F": {
+      "t": 136.4,
+      "page": 170,
+      "key": "A major",
+      "texture": "Sudden calm: flute and clarinet dolce over pizzicato strings pp, harp and tambourine; bassoons keep the running figure."
+    },
+    "p170.14": {
+      "t": 137.3,
+      "page": 170
+    },
+    "p170.40": {
+      "t": 138.0,
+      "page": 170
+    },
+    "p170.55": {
+      "t": 138.8,
+      "page": 170
+    },
+    "p172.70": {
+      "t": 149.1,
+      "page": 172
+    },
+    "G": {
+      "t": 149.4,
+      "page": 172,
+      "texture": "Woodwinds trade the tune; violins and violas return arco, horns hold soft chords, harp accompanies."
+    },
+    "H": {
+      "t": 159.3,
+      "page": 175,
+      "texture": "Oboes and bassoons in close chords, p; violins spiccato assai below; plucked chords in the lower strings."
+    },
+    "p176.55": {
+      "t": 168.5,
+      "page": 176
+    },
+    "I": {
+      "t": 168.6,
+      "page": 176,
+      "texture": "Solo clarinet in a rippling line over sforzando horn and string chords; cymbal strokes."
+    },
+    "K": {
+      "t": 177.6,
+      "page": 178,
+      "texture": "Woodwinds in octaves with the running tune, f; trombones and violas join; violas and cellos pulse in repeated notes; triangle rolls."
+    },
+    "p178.95": {
+      "t": 178.4,
+      "page": 178
+    },
+    "p179.43": {
+      "t": 180.3,
+      "page": 179
+    },
+    "p179.50": {
+      "t": 180.6,
+      "page": 179
+    },
+    "p180.57": {
+      "t": 184.9,
+      "page": 180
+    },
+    "p181.14": {
+      "t": 187.1,
+      "page": 181
+    },
+    "p181.71": {
+      "t": 189.8,
+      "page": 181
+    },
+    "p182.86": {
+      "t": 194.5,
+      "page": 182
+    },
+    "p183.55": {
+      "t": 197.1,
+      "page": 183
+    },
+    "L": {
+      "t": 197.2,
+      "page": 183,
+      "texture": "Flutes and oboes again on top; horns and trombones hold chords, mf; bass-drum and cymbal accents."
+    },
+    "p184.57": {
+      "t": 201.2,
+      "page": 184
+    },
+    "p185.14": {
+      "t": 203.6,
+      "page": 185
+    },
+    "p185.71": {
+      "t": 205.9,
+      "page": 185
+    },
+    "p186.29": {
+      "t": 208.4,
+      "page": 186
+    },
+    "p187.43": {
+      "t": 212.8,
+      "page": 187
+    },
+    "p188.55": {
+      "t": 217.0,
+      "page": 188
+    },
+    "M": {
+      "t": 217.1,
+      "page": 188,
+      "texture": "Tutti sforzando; bassoons, cellos and basses con forza with the Kalendar Prince's fanfare figure, then violins con forza."
+    },
+    "p189.50": {
+      "t": 221.3,
+      "page": 189
+    },
+    "p190.85": {
+      "t": 226.1,
+      "page": 190
+    },
+    "p191.50": {
+      "t": 228.4,
+      "page": 191
+    },
+    "p192.17": {
+      "t": 230.7,
+      "page": 192
+    },
+    "N": {
+      "t": 233.8,
+      "page": 193,
+      "texture": "Quieter: flute and clarinet over timpani and tambourine; violins sul G, cellos sul ponticello; solo trumpet answers (pp. 192–194)."
+    },
+    "p193.07": {
+      "t": 234.3,
+      "page": 193
+    },
+    "p193.36": {
+      "t": 236.7,
+      "page": 193
+    },
+    "p193.40": {
+      "t": 237.1,
+      "page": 193
+    },
+    "p193.50": {
+      "t": 238.0,
+      "page": 193
+    },
+    "p193.64": {
+      "t": 239.1,
+      "page": 193
+    },
+    "p194.20": {
+      "t": 243.7,
+      "page": 194
+    },
+    "p194.43": {
+      "t": 245.6,
+      "page": 194
+    },
+    "p194.47": {
+      "t": 246.1,
+      "page": 194
+    },
+    "p194.50": {
+      "t": 246.3,
+      "page": 194
+    },
+    "O": {
+      "t": 252.8,
+      "page": 195,
+      "texture": "Two flutes (or flute and oboe), dolce, over horn chords pp, triangle and harp; violins morendo, then dolce."
+    },
+    "p195.60": {
+      "t": 253.2,
+      "page": 195
+    },
+    "p196.17": {
+      "t": 255.6,
+      "page": 196
+    },
+    "p197.43": {
+      "t": 260.3,
+      "page": 197
+    },
+    "P": {
+      "t": 263.1,
+      "page": 198,
+      "texture": "Full orchestra f: the dance in all violins and woodwinds, brass and percussion on the off-beats; ff bursts with cymbals and bass drum."
+    },
+    "p200.29": {
+      "t": 272.2,
+      "page": 200
+    },
+    "Q": {
+      "t": 280.9,
+      "page": 202,
+      "texture": "Horns and trumpets in fast repeated notes (triple-tonguing), tambourine and cymbals; strings in short rising runs."
+    },
+    "p202.45": {
+      "t": 281.1,
+      "page": 202
+    },
+    "p204.50": {
+      "t": 290.6,
+      "page": 204
+    },
+    "R": {
+      "t": 290.8,
+      "page": 204,
+      "texture": "A tutti sforzando chord and a break; then a whispering p restart: woodwinds and plucked strings, triangle."
+    },
+    "p204.70": {
+      "t": 291.2,
+      "page": 204
+    },
+    "p205.14": {
+      "t": 292.8,
+      "page": 205
+    },
+    "p205.15": {
+      "t": 292.8,
+      "page": 205
+    },
+    "p205.50": {
+      "t": 294.6,
+      "page": 205
+    },
+    "p205.71": {
+      "t": 295.5,
+      "page": 205
+    },
+    "p205.80": {
+      "t": 295.8,
+      "page": 205
+    },
+    "p206.29": {
+      "t": 297.9,
+      "page": 206
+    },
+    "S": {
+      "t": 301.4,
+      "page": 207,
+      "texture": "Tutti sf chord; a tambourine roll alone; violins run on, horns enter f."
+    },
+    "p207.15": {
+      "t": 302.0,
+      "page": 207
+    },
+    "p207.85": {
+      "t": 304.8,
+      "page": 207
+    },
+    "p208.40": {
+      "t": 306.7,
+      "page": 208
+    },
+    "p210.80": {
+      "t": 314.3,
+      "page": 210
+    },
+    "T": {
+      "t": 314.9,
+      "page": 210,
+      "texture": "Wind and strings in a sforzando chord; then the dance calms: flute and clarinet dolce, solo trumpet figure p, harp."
+    },
+    "p211.40": {
+      "t": 316.2,
+      "page": 211
+    },
+    "p213.86": {
+      "t": 326.6,
+      "page": 213
+    },
+    "U": {
+      "t": 327.2,
+      "page": 214,
+      "key": "E major",
+      "texture": "Woodwinds in fluttering chords p over violins in rapid repeated notes; harp chords."
+    },
+    "p216.60": {
+      "t": 337.3,
+      "page": 216
+    },
+    "V": {
+      "t": 337.5,
+      "page": 216,
+      "texture": "Strings non legato, pizzicato basses; oboe, clarinet and bassoon in short chords; triangle, pp."
+    },
+    "p218.80": {
+      "t": 347.8,
+      "page": 218
+    },
+    "stretto": {
+      "t": 355.0,
+      "page": 221,
+      "tempo": "Più stretto",
+      "texture": "After a fermata, horns and strings start a dotted, driving rhythm p, then crescendo; tambourine accents."
+    },
+    "p221.20": {
+      "t": 355.6,
+      "page": 221
+    },
+    "p223.35": {
+      "t": 365.8,
+      "page": 223
+    },
+    "p223.43": {
+      "t": 366.1,
+      "page": 223
+    },
+    "p225.70": {
+      "t": 375.8,
+      "page": 225
+    },
+    "W": {
+      "t": 382.9,
+      "page": 227,
+      "tempo": "Spiritoso",
+      "texture": "Full orchestra ff, spiritoso; all percussion; the earlier themes piled together at speed."
+    },
+    "p229.57": {
+      "t": 391.3,
+      "page": 229
+    },
+    "p230.14": {
+      "t": 393.7,
+      "page": 230
+    },
+    "p230.43": {
+      "t": 395.0,
+      "page": 230
+    },
+    "p230.71": {
+      "t": 396.1,
+      "page": 230
+    },
+    "p231.57": {
+      "t": 399.6,
+      "page": 231
+    },
+    "p232.20": {
+      "t": 401.7,
+      "page": 232
+    },
+    "Maestoso": {
+      "t": 410.7,
+      "page": 234,
+      "tempo": "Allegro non troppo maestoso",
+      "metre": "6/4",
+      "texture": "The sea: tutti ff on held chords; trombones (a2) maestoso with the stern opening motive; cellos and basses surge in arpeggios; harp glissandos; cymbals and triangle."
+    },
+    "X": {
+      "t": 435.5,
+      "page": 241,
+      "texture": "Horns (a2) take the stern motive while trumpets and trombones hold; flutes and clarinets swirl in chromatic runs; timpani roll; bass drum p."
+    },
+    "Y": {
+      "t": 474.8,
+      "page": 250,
+      "texture": "A massive tutti ff chord: the ship strikes."
+    },
+    "p251.33": {
+      "t": 478.8,
+      "page": 251
+    },
+    "Y.pont": {
+      "t": 478.9,
+      "page": 251,
+      "texture": "Cellos and basses sul ponticello, f, in shuddering triplets; violins fall away; timpani triplets."
+    },
+    "Y.tamtam": {
+      "t": 482.7,
+      "page": 252,
+      "texture": "Trumpets and trombones ff with a tam-tam stroke, then diminuendo; low strings in triplets, timpani roll."
+    },
+    "tranquillo": {
+      "t": 498.4,
+      "page": 253,
+      "tempo": "Poco più tranquillo",
+      "texture": "Calm after the wreck: harp harmonics, pp horns; violins (sul A, p dolce) begin a quiet melody, violas pizzicato; low strings hold."
+    },
+    "p253.60": {
+      "t": 500.6,
+      "page": 253
+    },
+    "p253.85": {
+      "t": 504.5,
+      "page": 253
+    },
+    "p254.65": {
+      "t": 515.5,
+      "page": 254
+    },
+    "Z": {
+      "t": 520.7,
+      "page": 255,
+      "texture": "Six solo violins in soft chords pp; clarinets in rippling triplets; harp; pizzicato cellos; a low pedal."
+    },
+    "p255.67": {
+      "t": 525.6,
+      "page": 255
+    },
+    "p256.30": {
+      "t": 531.5,
+      "page": 256
+    },
+    "Recit3": {
+      "t": 537.0,
+      "page": 256,
+      "tempo": "Lento (Recit.)",
+      "texture": "The solo violin's last cadenza, dolce e capriccioso, high and soft, with only the harp beside it."
+    },
+    "Tempo1": {
+      "t": 573.0,
+      "page": 257,
+      "tempo": "Alla breve, Tempo come I",
+      "texture": "Cellos and basses pp with the stern motive, now gentle; violins and violas in soft triplets; solo violins on high harmonics; oboe and bassoon pp."
+    },
+    "p257.86": {
+      "t": 584.8,
+      "page": 257
+    },
+    "p258.25": {
+      "t": 607.4,
+      "page": 258
+    },
+    "p258.60": {
+      "t": 620.9,
+      "page": 258
+    },
+    "final": {
+      "t": 631.9,
+      "page": 259,
+      "texture": "Last page: winds hold a dim. chord; the solo violin, a piacere, rises one final time to a high harmonic; plucked strings and a long pp E-major chord."
+    },
+    "p259.60": {
+      "t": 672.0,
+      "page": 259
+    },
+    "end": {
+      "t": 694.7,
+      "page": 259,
+      "texture": "End of the suite."
+    }
+  }
+}

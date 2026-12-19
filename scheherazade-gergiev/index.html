@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rimsky-Korsakov’s Scheherazade, timed to the music: the story, the themes and who is playing, over the Vienna Philharmonic under Valery Gergiev, Salzburg 2005.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Annotated Listening">
+  <meta property="og:url" content="https://tamersalama.github.io/annotated-listening/scheherazade-gergiev/">
+  <meta property="og:title" content="Rimsky-Korsakov — Scheherazade (Salzburg 2005) · Annotated listening">
+  <meta property="og:description" content="Rimsky-Korsakov’s Scheherazade, timed to the music: the story, the themes and who is playing, over the Vienna Philharmonic under Valery Gergiev, Salzburg 2005.">
+  <meta property="og:image" content="https://tamersalama.github.io/annotated-listening/scheherazade-gergiev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rimsky-Korsakov’s Scheherazade — Annotated Listening. A golden sailing ship rides blue waves under a crescent moon.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rimsky-Korsakov — Scheherazade (Salzburg 2005) · Annotated listening">
+  <meta name="twitter:description" content="Rimsky-Korsakov’s Scheherazade, timed to the music: the story, the themes and who is playing, over the Vienna Philharmonic under Valery Gergiev, Salzburg 2005.">
+  <meta name="twitter:image" content="https://tamersalama.github.io/annotated-listening/scheherazade-gergiev/og.png">
+  <title>Scheherazade — Annotated Listening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="../player/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">Annotated listening · A listening guide</div>
+        <h1 id="piece-heading"><span class="composer">Rimsky-Korsakov<span class="separator"> — </span></span><cite>Scheherazade</cite>, <span class="movement-label">Movement I</span></h1>
+        <p class="sub" id="piece-sub">“The Sea and Sinbad’s Ship.” A listener’s guide, timed to the music.</p>
+      </div>
+      <button class="btn next-btn" type="button" data-next-piece aria-label="Which piece next?"><span class="lbl-long">Which piece next?</span><span class="lbl-short">Next piece?</span></button>
+    </header>
+
+    <main>
+      <section class="prime" aria-label="Annotated player">
+        <div class="card player-card">
+          <div class="frame-strip" id="frame-strip">
+            <span class="frame-ref" id="frame-title">Rimsky-Korsakov — Scheherazade, Movement I · Vienna Philharmonic · Valery Gergiev</span>
+            <button class="unmute-btn" id="unmute-btn" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A2 2 0 0 1 5 8.2H3a1 1 0 0 0-1 1v5.6a1 1 0 0 0 1 1h2a2 2 0 0 1 1.4.6l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg><span id="unmute-label">Tap to unmute</span></button>
+          </div>
+          <div class="stage" id="stage">
+            <div class="yt-holder" id="yt-holder">
+              <iframe id="yt-frame" class="yt-frame" title="Rimsky-Korsakov — Scheherazade, Movement I (Vienna Philharmonic / Valery Gergiev)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="stage-message" id="stage-message">
+              <div class="spinner" aria-hidden="true"></div>
+              <div class="msg-title" id="msg-title">Loading the performance…</div>
+              <div class="msg-sub" id="msg-sub">Movement I begins at 0:18 in the video.</div>
+            </div>
+          </div>
+
+          <div class="overlay show-notes" id="overlay" aria-live="polite">
+            <div class="overlay-inner" id="ov-inner">
+              <span class="ov-chapter" id="ov-chapter"></span>
+              <p class="ov-story" id="ov-story"></p>
+              <div class="ov-body">
+                <p class="ov-caption" id="ov-caption"></p>
+                <p class="ov-note" id="ov-note"></p>
+                <p class="ov-score score-only" id="ov-score"></p>
+              </div>
+              <span class="ov-pill"><span class="ov-tag" id="ov-tag">Theme</span><span class="ov-reading" id="ov-reading" hidden>· a reading</span><span class="ov-counter" id="ov-counter"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card stage-card" id="stage-card" aria-label="Orchestra: who is playing now">
+          <div class="seat-map-wrap">
+            <svg id="seat-map" class="seat-map" viewBox="0 28 360 190" role="img" aria-label="Orchestra seating map">
+            <defs>
+              <radialGradient id="stage-floor" cx="50%" cy="100%" r="85%"><stop offset="0" stop-color="#9cc3ff" stop-opacity="0.06"/><stop offset="1" stop-color="#9cc3ff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path class="stage-floor" d="M 4 204 A 176 176 0 0 1 356 204 Z"/>
+            <g class="seat sect-harp" data-seat="harp"><path class="shape" d="M 48.0 202.6 L 6.0 202.2 A 174 174 0 0 1 15.9 146.2 L 55.5 160.2 A 132 132 0 0 0 48.0 202.6 Z"/><text x="29.3" y="179.8">Harp</text></g>
+            <g class="seat sect-perc" data-seat="percussion"><path class="shape" d="M 56.4 157.6 L 17.1 142.8 A 174 174 0 0 1 81.2 60.8 L 105.0 95.3 A 132 132 0 0 0 56.4 157.6 Z"/><text x="59.4" y="112.2">Percussion</text></g>
+            <g class="seat sect-perc" data-seat="timpani"><path class="shape" d="M 107.3 93.8 L 84.2 58.7 A 174 174 0 0 1 136.1 35.6 L 146.7 76.3 A 132 132 0 0 0 107.3 93.8 Z"/><text x="117.8" y="66.6">Timpani</text></g>
+            <g class="seat sect-brass" data-seat="trumpets"><path class="shape" d="M 149.4 75.6 L 139.7 34.7 A 174 174 0 0 1 208.4 32.3 L 201.6 73.8 A 132 132 0 0 0 149.4 75.6 Z"/><text x="174.7" y="53.5">Trumpets</text></g>
+            <g class="seat sect-brass" data-seat="trombones"><path class="shape" d="M 204.3 74.3 L 212.0 33.0 A 174 174 0 0 1 275.8 58.7 L 252.7 93.8 A 132 132 0 0 0 204.3 74.3 Z"/><text x="237.3" y="60.9">Trom-</text><text x="237.3" y="68.5">bones</text></g>
+            <g class="seat sect-brass" data-seat="trombones"><path class="shape" d="M 255.0 95.3 L 278.8 60.8 A 174 174 0 0 1 326.6 110.3 L 291.2 132.9 A 132 132 0 0 0 255.0 95.3 Z"/><text x="290.1" y="100.1">Tuba</text></g>
+            <g class="seat sect-strings" data-seat="basses"><path class="shape" d="M 265.4 151.9 L 328.5 113.3 A 174 174 0 0 1 354.0 202.2 L 280.0 203.0 A 100 100 0 0 0 265.4 151.9 Z"/><text x="311.7" y="168.6">Basses</text></g>
+            <g class="seat sect-brass" data-seat="horns"><path class="shape" d="M 128.4 119.5 L 112.8 93.9 A 129 129 0 0 1 247.2 93.9 L 231.6 119.5 A 99 99 0 0 0 128.4 119.5 Z"/><text x="180.0" y="92.4">French horns</text></g>
+            <g class="seat sect-strings" data-seat="violins1"><path class="shape" d="M 146.0 203.6 L 51.0 202.6 A 129 129 0 0 1 66.5 142.6 L 150.1 187.8 A 34 34 0 0 0 146.0 203.6 Z"/><text x="101.1" y="182.4">First</text><text x="101.1" y="190.0">violins</text></g>
+            <g class="seat sect-strings" data-seat="violins2"><path class="shape" d="M 150.4 187.2 L 67.8 140.3 A 129 129 0 0 1 110.5 95.3 L 161.7 175.4 A 34 34 0 0 0 150.4 187.2 Z"/><text x="120.9" y="146.7">Second</text><text x="120.9" y="154.3">violins</text></g>
+            <g class="seat sect-strings" data-seat="violas"><path class="shape" d="M 198.3 175.4 L 249.5 95.3 A 129 129 0 0 1 288.7 134.5 L 208.6 185.7 A 34 34 0 0 0 198.3 175.4 Z"/><text x="237.6" y="148.8">Violas</text></g>
+            <g class="seat sect-strings" data-seat="cellos"><path class="shape" d="M 209.0 186.3 L 262.8 153.5 A 97 97 0 0 1 277.0 203.0 L 214.0 203.6 A 34 34 0 0 0 209.0 186.3 Z"/><text x="243.0" y="188.3">Cellos</text></g>
+            <g class="seat sect-woodwinds" data-seat="clarinets"><path class="shape" d="M 145.6 147.7 L 129.5 121.2 A 97 97 0 0 1 179.0 107.0 L 179.3 138.0 A 66 66 0 0 0 145.6 147.7 Z"/><text x="157.5" y="128.1">Clarinets</text></g>
+            <g class="seat sect-woodwinds" data-seat="bassoons"><path class="shape" d="M 180.7 138.0 L 181.0 107.0 A 97 97 0 0 1 230.5 121.2 L 214.4 147.7 A 66 66 0 0 0 180.7 138.0 Z"/><text x="202.5" y="128.1">Bassoons</text></g>
+            <g class="seat sect-woodwinds" data-seat="flutes"><path class="shape" d="M 162.3 175.0 L 146.7 149.4 A 64 64 0 0 1 179.3 140.0 L 179.6 170.0 A 34 34 0 0 0 162.3 175.0 Z"/><text x="166.5" y="159.3">Flutes</text></g>
+            <g class="seat sect-woodwinds" data-seat="oboes"><path class="shape" d="M 180.4 170.0 L 180.7 140.0 A 64 64 0 0 1 213.3 149.4 L 197.7 175.0 A 34 34 0 0 0 180.4 170.0 Z"/><text x="193.5" y="159.3">Oboes</text></g>
+            <g class="conductor"><path d="M 156 214 A 24 24 0 0 1 204 214 Z"/><text x="180" y="211">Conductor</text></g>
+            </svg>
+          </div>
+          <p class="stage-role" id="stage-role" aria-live="polite"></p>
+        </div>
+
+        <div class="card controls-card">
+          <div class="player-bar">
+            <span class="clock"><b id="curTime">0:00</b> / <span id="durTime">8:25</span></span>
+            <div class="toggles" role="group" aria-label="Show on the video">
+              <button class="toggle" id="overlayBtn" type="button" aria-pressed="true">Captions</button>
+              <button class="toggle" id="notesBtn" type="button" aria-pressed="true">Notes</button>
+              <button class="toggle" id="scoreBtn" type="button" aria-pressed="false" title="Show rehearsal letters and score pages">Score details</button>
+            </div>
+            <button class="btn" id="demoBtn" type="button" hidden>Pause demo clock</button>
+            <div class="ref-note">
+              <span id="ref-detail"><span id="start-note">Movement I starts at 0:18</span> · timed to the score (±2 s) · <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a> · Timings carried from the AltoClef score video by audio-to-audio alignment (tools/align_recordings.py); performance by the <a href="https://www.youtube.com/watch?v=MRIDRVZTeRE" target="_blank" rel="noopener noreferrer">Vienna Philharmonic under Valery Gergiev (Salzburg 2005)</a>.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="card transport-card">
+          <div class="timeline-chapters" id="timeline-chapters" aria-label="Story chapters"></div>
+          <div class="timeline" id="timeline" role="slider" aria-label="Movement timeline (click to seek)" aria-valuemin="0" aria-valuemax="505" aria-valuenow="0" tabindex="0">
+            <div class="progress" id="progress"></div>
+            <div class="timeline-cues" id="timeline-cues"></div>
+          </div>
+          <div class="timeline-labels" id="timeline-labels" aria-hidden="true"></div>
+          <div class="timeline-foot">
+            <div class="timeline-legend" id="timeline-legend" aria-label="Cue types"></div>
+            <nav class="mvt-nav" id="mvt-nav" aria-label="Movements" hidden></nav>
+          </div>
+      </div>
+
+      <div class="layout">
+        <section class="main-col" aria-label="Story and themes">
+        <details class="card story-card" id="story-card" open>
+          <summary>
+            <span class="story-eyebrow">Programme note</span>
+            <h2 id="story-title">The story so far</h2>
+          </summary>
+          <div class="story-intro" id="story-intro"></div>
+          <p class="story-credit" id="story-credit"></p>
+        </details>
+
+        <div class="card section-card">
+          <div class="card-title">
+            <h2>The story, chapter by chapter</h2>
+            <span>Story readings are one way to hear it — the composer gave the outline, not a bar-by-bar script</span>
+          </div>
+          <ol class="chapter-list" id="chapter-list"></ol>
+        </div>
+
+        <div class="card section-card">
+          <div class="card-title">
+            <h2>Cast of themes</h2>
+            <span id="cast-sub">Know these voices and the music tells a story</span>
+          </div>
+          <div class="cast-grid" id="cast-grid"></div>
+        </div>
+
+        <div class="card section-card">
+          <div class="card-title">
+            <h2>Try this next</h2>
+            <span>Short replays for active listening</span>
+          </div>
+          <div class="replay-prompts" id="replay-prompts"></div>
+        </div>
+        </section>
+
+        <aside class="side-col" aria-label="Cue sheet">
+        <div class="card script-card">
+          <div class="script-head">
+            <h2>Cue sheet</h2>
+            <span class="count" id="cue-count"></span>
+          </div>
+          <ol class="cue-list" id="cue-list"></ol>
+        </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div>
+        Cues timed to the Eulenburg full score (<a href="https://imslp.org/wiki/Scheherazade,_Op.35_(Rimsky-Korsakov,_Nikolay)" target="_blank" rel="noopener noreferrer">IMSLP682325</a>), ±2&nbsp;s. Timings carried over from the AltoClef score video; performance by the <a href="https://www.youtube.com/watch?v=MRIDRVZTeRE" target="_blank" rel="noopener noreferrer">Vienna Philharmonic under Valery Gergiev (Salzburg 2005)</a>. Corrections welcome.
+      </div>
+      <div class="src" id="sources"></div>
+      <div class="made-by">
+        Made by Tamer Salama · <a href="https://x.com/tamersalama" target="_blank" rel="noopener">@tamersalama</a>
+        · <a href="#" data-next-piece>Tell me which piece to annotate next</a>
+      </div>
+    </footer>
+
+    <div class="next-nudge" id="next-nudge" role="dialog" aria-label="Which piece next?" hidden>
+      <button class="next-nudge-close" id="next-nudge-close" type="button" aria-label="Dismiss"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <p><strong>Enjoying it?</strong> Pick the next piece to annotate. It takes 20 seconds.</p>
+      <button class="btn next-btn" type="button" data-next-piece>Which piece next?</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="../player/app.js"></script>
+  <script async src="https://tally.so/widgets/embed.js"></script>
+  <script src="../player/feedback.js"></script>
+  <script data-goatcounter="https://tamersalama.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

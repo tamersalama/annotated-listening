@@ -478,13 +478,6 @@
           ]
         },
         {
-          "name": "Oboes",
-          "role": "accent",
-          "seats": [
-            "oboes"
-          ]
-        },
-        {
           "name": "Tambourine",
           "role": "accent",
           "seats": [
@@ -505,6 +498,9 @@
             "trumpets"
           ]
         }
+      ],
+      "unlit": [
+        "oboes"
       ]
     },
     {

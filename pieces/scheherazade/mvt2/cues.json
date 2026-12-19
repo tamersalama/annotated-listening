@@ -497,6 +497,13 @@
             "violins1",
             "violins2"
           ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "seats": [
+            "horns"
+          ]
         }
       ]
     },

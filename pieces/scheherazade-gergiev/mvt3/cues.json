@@ -1,0 +1,1506 @@
+{
+  "replayPrompts": [
+    {
+      "label": "The Prince — violins",
+      "from": "start",
+      "to": "start",
+      "toOffset": 28.5
+    },
+    {
+      "label": "The Princess — clarinet ripple",
+      "from": "start.cl",
+      "to": "A"
+    },
+    {
+      "label": "The dance — clarinet and snare drum",
+      "from": "D",
+      "to": "E"
+    },
+    {
+      "label": "Scheherazade’s violin",
+      "from": "K.vln",
+      "to": "L"
+    }
+  ],
+  "cues": [
+    {
+      "from": "start",
+      "kind": "theme",
+      "interpretation": true,
+      "caption": "A warm, swaying melody in the violins, all on one string for a richer sound. Perhaps the young Prince.",
+      "note": "‘Sul D’ in the score: played on the D string only.",
+      "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
+      "instruments": [
+        {
+          "name": "Violins",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Divided violas and cellos",
+          "role": "accompaniment",
+          "seats": [
+            "violas",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ],
+      "replay": {
+        "from": "start",
+        "to": "start",
+        "toOffset": 28.5
+      }
+    },
+    {
+      "from": "start",
+      "fromOffset": 28.5,
+      "kind": "context",
+      "caption": "This is the simplest of the four movements: a song-like tune, a dance in the middle, then the tune again.",
+      "source": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)",
+      "instruments": [
+        {
+          "name": "Violins",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Divided violas and cellos",
+          "role": "accompaniment",
+          "seats": [
+            "violas",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "start.cl",
+      "kind": "theme",
+      "interpretation": true,
+      "caption": "A solo clarinet answers with a long run, rippling up and down — perhaps the Princess.",
+      "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
+      "instruments": [
+        {
+          "name": "Solo clarinet",
+          "role": "melody",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "bass",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Low strings",
+          "role": "bass",
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Violins",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
+          ]
+        }
+      ],
+      "replay": {
+        "from": "start.cl",
+        "to": "A"
+      }
+    },
+    {
+      "from": "A",
+      "kind": "instrument",
+      "caption": "The cellos sing sweetly with oboe and cor anglais, over soft flute chords.",
+      "instruments": [
+        {
+          "name": "Cellos",
+          "role": "melody",
+          "seats": [
+            "cellos"
+          ]
+        },
+        {
+          "name": "Oboe and cor anglais",
+          "role": "melody",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Flutes",
+          "role": "colour",
+          "seats": [
+            "flutes"
+          ]
+        },
+        {
+          "name": "Plucked second violins and violas",
+          "role": "accompaniment",
+          "seats": [
+            "violins2",
+            "violas"
+          ]
+        },
+        {
+          "name": "Clarinets",
+          "role": "accompaniment",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "A",
+      "fromOffset": 28.7,
+      "kind": "context",
+      "caption": "He called the suite ‘a kaleidoscope of fairy-tale images’, held together by the themes the movements share.",
+      "source": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)",
+      "instruments": [
+        {
+          "name": "Cellos",
+          "role": "melody",
+          "seats": [
+            "cellos"
+          ]
+        },
+        {
+          "name": "Oboe and cor anglais",
+          "role": "melody",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Clarinets",
+          "role": "melody",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "melody",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Flutes",
+          "role": "colour",
+          "seats": [
+            "flutes"
+          ]
+        },
+        {
+          "name": "Plucked violins and violas",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violins2",
+            "violas"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "A.fl",
+      "kind": "instrument",
+      "caption": "A solo flute — then its own rippling run. The violas slide between notes (glissando).",
+      "instruments": [
+        {
+          "name": "Solo flute",
+          "role": "melody",
+          "seats": [
+            "flutes"
+          ]
+        },
+        {
+          "name": "Clarinet and cor anglais",
+          "role": "colour",
+          "seats": [
+            "clarinets",
+            "oboes"
+          ]
+        },
+        {
+          "name": "Violas and cellos",
+          "role": "accompaniment",
+          "seats": [
+            "violas",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Violins",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "B",
+      "kind": "form",
+      "caption": "A sudden flourish: horns hold a forte chord while the violins rush upward — again and again.",
+      "instruments": [
+        {
+          "name": "Violins",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Clarinet",
+          "role": "melody",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "colour",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Low strings",
+          "role": "accent",
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Oboe and bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "oboes",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "B",
+      "fromOffset": 17.0,
+      "kind": "context",
+      "caption": "Which tale is this? Analysts have tried to match each movement to a particular story — without success.",
+      "source": "https://www.bso.org/works/rimsky-korsakov-scheherazade",
+      "instruments": [
+        {
+          "name": "Violins",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Clarinet",
+          "role": "melody",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "colour",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Oboe and bassoons",
+          "role": "colour",
+          "seats": [
+            "oboes",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "C",
+      "kind": "instrument",
+      "caption": "Flutes and clarinets swirl in loud runs, then everything thins out…",
+      "instruments": [
+        {
+          "name": "Flutes and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "First violins",
+          "role": "melody",
+          "seats": [
+            "violins1"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "colour",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Second violins and violas",
+          "role": "accompaniment",
+          "seats": [
+            "violins2",
+            "violas"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "D",
+      "kind": "theme",
+      "caption": "…to a snare drum alone, and a light dance: solo clarinet, ‘grazioso’, over snare drum and plucked strings.",
+      "instruments": [
+        {
+          "name": "Solo clarinet",
+          "role": "melody",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Snare drum",
+          "role": "accent",
+          "seats": [
+            "percussion"
+          ]
+        },
+        {
+          "name": "Plucked violas and cellos",
+          "role": "accompaniment",
+          "seats": [
+            "violas",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Violins",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ],
+      "replay": {
+        "from": "D",
+        "to": "E"
+      }
+    },
+    {
+      "from": "E",
+      "kind": "context",
+      "caption": "New sounds: snare drum and tambourine. Each movement adds percussion — timpani in I, cymbals and triangle in II, these in III.",
+      "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
+      "instruments": [
+        {
+          "name": "Flutes and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Snare drum, tambourine, triangle",
+          "role": "accent",
+          "seats": [
+            "percussion"
+          ]
+        },
+        {
+          "name": "Plucked strings (muted)",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violins2",
+            "violas",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Oboes and bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "oboes",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "F",
+      "kind": "story",
+      "interpretation": true,
+      "caption": "Muted violins take the dance over harp chords — as if the Princess were carried along in a palanquin.",
+      "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
+      "instruments": [
+        {
+          "name": "Muted violins",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Flutes",
+          "role": "melody",
+          "seats": [
+            "flutes"
+          ]
+        },
+        {
+          "name": "Oboe",
+          "role": "melody",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Harp",
+          "role": "colour",
+          "seats": [
+            "harp"
+          ]
+        },
+        {
+          "name": "Clarinets",
+          "role": "colour",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Snare drum, tambourine, triangle",
+          "role": "accent",
+          "seats": [
+            "percussion"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "F",
+      "fromOffset": 17.5,
+      "kind": "context",
+      "caption": "This middle dance is said to be based on a theme from Tamara.",
+      "note": "Another reading: the love theme turned upside down.",
+      "source": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)",
+      "instruments": [
+        {
+          "name": "Flutes and oboe",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes"
+          ]
+        },
+        {
+          "name": "Violins and cellos",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Clarinets",
+          "role": "colour",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Harp",
+          "role": "colour",
+          "seats": [
+            "harp"
+          ]
+        },
+        {
+          "name": "Snare drum, tambourine, triangle",
+          "role": "accent",
+          "seats": [
+            "percussion"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "G",
+      "kind": "instrument",
+      "caption": "A trumpet taps out repeated notes, ‘piano, ma marcato assai’ — soft but sharply marked — over the full percussion.",
+      "instruments": [
+        {
+          "name": "Piccolo and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Solo trumpet",
+          "role": "accent",
+          "seats": [
+            "trumpets"
+          ]
+        },
+        {
+          "name": "Oboes",
+          "role": "colour",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Harp",
+          "role": "colour",
+          "seats": [
+            "harp"
+          ]
+        },
+        {
+          "name": "Snare drum, tambourine, triangle",
+          "role": "accent",
+          "seats": [
+            "percussion"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Trombones",
+          "role": "accompaniment",
+          "seats": [
+            "trombones"
+          ]
+        },
+        {
+          "name": "Strings",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violins2",
+            "violas",
+            "cellos",
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "H",
+      "kind": "form",
+      "caption": "Harp sweeps, strings ‘passionato’: the dance builds to fortissimo and ends in brilliant plucked chords.",
+      "instruments": [
+        {
+          "name": "First violins and cellos",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Flutes, oboe and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Horns and trumpets",
+          "role": "melody",
+          "seats": [
+            "horns",
+            "trumpets"
+          ]
+        },
+        {
+          "name": "Second violins",
+          "role": "accompaniment",
+          "seats": [
+            "violins2"
+          ]
+        },
+        {
+          "name": "Harp",
+          "role": "colour",
+          "seats": [
+            "harp"
+          ]
+        },
+        {
+          "name": "Timpani and percussion",
+          "role": "accent",
+          "seats": [
+            "timpani",
+            "percussion"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "I",
+      "kind": "theme",
+      "caption": "Come prima: the opening melody returns in the violins, ‘dolce e cantabile’ — sweet and singing.",
+      "instruments": [
+        {
+          "name": "Violins",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Woodwinds",
+          "role": "colour",
+          "seats": [
+            "flutes",
+            "clarinets",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Divided violas and cellos",
+          "role": "accompaniment",
+          "seats": [
+            "violas",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "K",
+      "kind": "instrument",
+      "caption": "Muted horns, woodwinds answering, and violins rippling softly.",
+      "instruments": [
+        {
+          "name": "Muted horns",
+          "role": "colour",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Flute, oboe, cor anglais",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes"
+          ]
+        },
+        {
+          "name": "Violins",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Cellos",
+          "role": "melody",
+          "seats": [
+            "cellos"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "K.ob",
+      "kind": "instrument",
+      "caption": "A solo oboe plays freely, ‘a piacere’ — as if the oboe wanted a turn at telling the story.",
+      "source": "https://www.runyanprogramnotes.com/program_note/scheherazade-op-35/",
+      "instruments": [
+        {
+          "name": "Solo oboe",
+          "role": "melody",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Horns and strings",
+          "role": "accompaniment",
+          "seats": [
+            "horns",
+            "violas"
+          ]
+        },
+        {
+          "name": "Violins",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Cellos and basses",
+          "role": "bass",
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "K.vln",
+      "kind": "theme",
+      "caption": "Then the real narrator: the orchestra falls silent but for harp chords, and Scheherazade’s violin sings, then a cadenza.",
+      "instruments": [
+        {
+          "name": "Solo violin",
+          "role": "melody",
+          "seats": [
+            "violins1"
+          ]
+        },
+        {
+          "name": "Harp",
+          "role": "colour",
+          "seats": [
+            "harp"
+          ]
+        }
+      ],
+      "replay": {
+        "from": "K.vln",
+        "to": "L"
+      }
+    },
+    {
+      "from": "L",
+      "kind": "instrument",
+      "caption": "Tempo I: the violin ripples in arpeggios while the woodwinds sing the melody — then the violin takes it, ‘cantabile con forza’.",
+      "instruments": [
+        {
+          "name": "Solo violin",
+          "role": "melody",
+          "seats": [
+            "violins1"
+          ]
+        },
+        {
+          "name": "Oboe and cor anglais",
+          "role": "melody",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Flute and bassoon",
+          "role": "accompaniment",
+          "seats": [
+            "flutes",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Violas and cellos",
+          "role": "accompaniment",
+          "seats": [
+            "violas",
+            "cellos"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "M",
+      "kind": "form",
+      "caption": "Allargando assai: the whole orchestra swells to fortissimo with the melody, broad and slowing; then solo flute, clarinet and violin.",
+      "instruments": [
+        {
+          "name": "Violins",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Flutes, oboes and cellos",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Orchestral accompaniment",
+          "role": "colour",
+          "seats": [
+            "clarinets",
+            "bassoons",
+            "horns",
+            "trumpets",
+            "trombones",
+            "timpani",
+            "percussion",
+            "harp",
+            "violas",
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "M.rip",
+      "kind": "instrument",
+      "caption": "Flutes and clarinets ripple in long runs, with harp glissandi.",
+      "instruments": [
+        {
+          "name": "Flutes and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Harp",
+          "role": "colour",
+          "seats": [
+            "harp"
+          ]
+        },
+        {
+          "name": "Strings",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violas",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Oboes",
+          "role": "accompaniment",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Second violins",
+          "role": "accompaniment",
+          "seats": [
+            "violins2"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "N",
+      "kind": "instrument",
+      "caption": "Soft bassoons and a horn, ‘dolce’; the violins join.",
+      "instruments": [
+        {
+          "name": "Horn",
+          "role": "melody",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "First violins",
+          "role": "melody",
+          "seats": [
+            "violins1"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Second violins",
+          "role": "accompaniment",
+          "seats": [
+            "violins2"
+          ]
+        },
+        {
+          "name": "Low strings",
+          "role": "bass",
+          "seats": [
+            "cellos",
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "O",
+      "kind": "form",
+      "caption": "Pochissimo più animato: the dance returns softly, then grows little by little (‘cresc. poco a poco’).",
+      "instruments": [
+        {
+          "name": "Flutes and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Violins",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Oboes",
+          "role": "accompaniment",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "colour",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Violas and cellos",
+          "role": "accompaniment",
+          "seats": [
+            "violas",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "seats": [
+            "timpani"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "O",
+      "fromOffset": 27.2,
+      "kind": "context",
+      "caption": "In 1910 the Ballets Russes made Scheherazade a ballet in Paris. The composer’s widow protested at how they rearranged his music.",
+      "source": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)",
+      "instruments": [
+        {
+          "name": "Flutes and clarinets",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Violins and cellos",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2",
+            "cellos"
+          ]
+        },
+        {
+          "name": "Oboes and bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "oboes",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        },
+        {
+          "name": "Harp",
+          "role": "colour",
+          "seats": [
+            "harp"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "seats": [
+            "timpani"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "P",
+      "kind": "form",
+      "caption": "Pianissimo: the melody one last time, slowing (‘poco rit.’, ‘rit. molto’)…",
+      "instruments": [
+        {
+          "name": "Flutes",
+          "role": "melody",
+          "seats": [
+            "flutes"
+          ]
+        },
+        {
+          "name": "Strings",
+          "role": "melody",
+          "seats": [
+            "violins1",
+            "violins2"
+          ]
+        },
+        {
+          "name": "Cellos",
+          "role": "melody",
+          "seats": [
+            "cellos"
+          ]
+        },
+        {
+          "name": "Clarinets",
+          "role": "accompaniment",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Violas",
+          "role": "accompaniment",
+          "seats": [
+            "violas"
+          ]
+        },
+        {
+          "name": "Oboes",
+          "role": "accompaniment",
+          "seats": [
+            "oboes"
+          ]
+        },
+        {
+          "name": "Bassoons",
+          "role": "accompaniment",
+          "seats": [
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Basses",
+          "role": "bass",
+          "seats": [
+            "basses"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "P.coda",
+      "kind": "form",
+      "caption": "…and a quick, playful coda: woodwinds flick over soft triangle, tambourine, snare and cymbals.",
+      "note": "Woodwinds swirl over plucked strings and glittering percussion.",
+      "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm",
+      "instruments": [
+        {
+          "name": "Flute, oboe and bassoon",
+          "role": "melody",
+          "seats": [
+            "flutes",
+            "oboes",
+            "bassoons"
+          ]
+        },
+        {
+          "name": "Snare drum, tambourine, triangle",
+          "role": "accent",
+          "seats": [
+            "percussion"
+          ]
+        },
+        {
+          "name": "Plucked strings",
+          "role": "accompaniment",
+          "seats": [
+            "violins1",
+            "violins2",
+            "violas",
+            "cellos",
+            "basses"
+          ]
+        },
+        {
+          "name": "Clarinets",
+          "role": "accompaniment",
+          "seats": [
+            "clarinets"
+          ]
+        },
+        {
+          "name": "Horns",
+          "role": "accompaniment",
+          "seats": [
+            "horns"
+          ]
+        },
+        {
+          "name": "Timpani",
+          "role": "bass",
+          "seats": [
+            "timpani"
+          ]
+        }
+      ]
+    }
+  ],
+  "story": {
+    "intro": {
+      "title": "The story",
+      "paragraphs": [
+        "The third tale is a love story: a young prince and a young princess. Rimsky-Korsakov gives no plot — only the title.",
+        "One reading hears the Prince in a swaying melody and the Princess in a rippling answer, with a dance in the middle as she is carried in procession. Scheherazade’s violin returns before the end."
+      ],
+      "credit": "After the programme Rimsky-Korsakov printed in the score, and programme notes by Paul Serotsky (MusicWeb) and Wm. E. Runyan."
+    },
+    "chapters": [
+      {
+        "title": "Prince and Princess",
+        "from": "start",
+        "text": "A swaying melody, and a rippling answer."
+      },
+      {
+        "title": "A flourish",
+        "from": "B",
+        "text": "A sudden flourish: rushing and swirling."
+      },
+      {
+        "title": "The dance",
+        "from": "D",
+        "text": "A light dance begins quietly, then fills out."
+      },
+      {
+        "title": "Come prima",
+        "from": "I",
+        "text": "The melody returns, and a new voice tries out the storyteller’s role."
+      },
+      {
+        "title": "The storyteller",
+        "from": "K.vln",
+        "text": "Scheherazade’s violin, almost alone."
+      },
+      {
+        "title": "Together",
+        "from": "M",
+        "text": "A broad, full climax, then a rippling calm."
+      },
+      {
+        "title": "Dance and farewell",
+        "from": "O",
+        "text": "The dance once more, a last soft melody, and a playful coda."
+      }
+    ]
+  }
+}

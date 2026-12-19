@@ -2575,6 +2575,13 @@ window.PIECE = {
                 "violins1",
                 "violins2"
               ]
+            },
+            {
+              "name": "Horns",
+              "role": "accompaniment",
+              "seats": [
+                "horns"
+              ]
             }
           ],
           "source": "https://musicweb-international.com/programme_notes/rimsky_scheheraz.htm"
@@ -6362,13 +6369,6 @@ window.PIECE = {
               "role": "melody",
               "seats": [
                 "flutes"
-              ]
-            },
-            {
-              "name": "Oboes",
-              "role": "accent",
-              "seats": [
-                "oboes"
               ]
             },
             {
