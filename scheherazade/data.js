@@ -5905,23 +5905,40 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Full orchestra",
+              "name": "Flutes, oboes and clarinets",
               "role": "melody",
               "seats": [
                 "flutes",
                 "oboes",
-                "clarinets",
+                "clarinets"
+              ]
+            },
+            {
+              "name": "Bassoons and strings",
+              "role": "melody",
+              "seats": [
                 "bassoons",
-                "horns",
-                "trumpets",
-                "trombones",
-                "timpani",
-                "percussion",
                 "violins1",
                 "violins2",
                 "violas",
                 "cellos",
                 "basses"
+              ]
+            },
+            {
+              "name": "Brass",
+              "role": "accent",
+              "seats": [
+                "horns",
+                "trumpets",
+                "trombones"
+              ]
+            },
+            {
+              "name": "Timpani",
+              "role": "accent",
+              "seats": [
+                "timpani"
               ]
             },
             {
@@ -5949,18 +5966,11 @@ window.PIECE = {
           "interpretation": true,
           "instruments": [
             {
-              "name": "Full orchestra",
+              "name": "Clarinets, bassoons and strings",
               "role": "melody",
               "seats": [
-                "flutes",
-                "oboes",
                 "clarinets",
                 "bassoons",
-                "horns",
-                "trumpets",
-                "trombones",
-                "timpani",
-                "percussion",
                 "violins1",
                 "violins2",
                 "violas",
@@ -5969,7 +5979,31 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Bass drum",
+              "name": "Flutes and oboes",
+              "role": "colour",
+              "seats": [
+                "flutes",
+                "oboes"
+              ]
+            },
+            {
+              "name": "Brass",
+              "role": "accent",
+              "seats": [
+                "horns",
+                "trumpets",
+                "trombones"
+              ]
+            },
+            {
+              "name": "Timpani",
+              "role": "accent",
+              "seats": [
+                "timpani"
+              ]
+            },
+            {
+              "name": "Percussion, including bass drum",
               "role": "accent",
               "seats": [
                 "percussion"
@@ -6003,9 +6037,10 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Basses",
+              "name": "Low strings",
               "role": "bass",
               "seats": [
+                "cellos",
                 "basses"
               ]
             }
@@ -6043,17 +6078,10 @@ window.PIECE = {
               "name": "Plucked strings",
               "role": "accompaniment",
               "seats": [
+                "violins1",
                 "violins2",
-                "violas",
                 "cellos",
                 "basses"
-              ]
-            },
-            {
-              "name": "Flute",
-              "role": "melody",
-              "seats": [
-                "flutes"
               ]
             },
             {
@@ -6065,7 +6093,7 @@ window.PIECE = {
             },
             {
               "name": "Timpani",
-              "role": "bass",
+              "role": "accent",
               "seats": [
                 "timpani"
               ]
@@ -6075,13 +6103,6 @@ window.PIECE = {
               "role": "colour",
               "seats": [
                 "harp"
-              ]
-            },
-            {
-              "name": "First violins",
-              "role": "accompaniment",
-              "seats": [
-                "violins1"
               ]
             }
           ]
@@ -6095,23 +6116,16 @@ window.PIECE = {
             "page": 158
           },
           "kind": "theme",
-          "caption": "The dance tune in bassoons and horns, then the violins. It may grow from the Kalendar Prince’s bassoon tune in the second movement, now a whirling dance.",
+          "caption": "The flutes set the dance spinning, then the violins take over above bassoons, horns and violas.",
           "note": "",
           "replay": null,
           "interpretation": true,
           "instruments": [
             {
-              "name": "Bassoons",
+              "name": "Flutes",
               "role": "melody",
               "seats": [
-                "bassoons"
-              ]
-            },
-            {
-              "name": "Horns",
-              "role": "melody",
-              "seats": [
-                "horns"
+                "flutes"
               ]
             },
             {
@@ -6123,24 +6137,25 @@ window.PIECE = {
               ]
             },
             {
+              "name": "Bassoons and violas",
+              "role": "accompaniment",
+              "seats": [
+                "bassoons",
+                "violas"
+              ]
+            },
+            {
+              "name": "Horns",
+              "role": "accompaniment",
+              "seats": [
+                "horns"
+              ]
+            },
+            {
               "name": "Triangle",
               "role": "accent",
               "seats": [
                 "percussion"
-              ]
-            },
-            {
-              "name": "Flutes",
-              "role": "accompaniment",
-              "seats": [
-                "flutes"
-              ]
-            },
-            {
-              "name": "Violas",
-              "role": "accompaniment",
-              "seats": [
-                "violas"
               ]
             }
           ],
@@ -6161,21 +6176,38 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Full orchestra",
+              "name": "Flutes, oboes and clarinets",
               "role": "melody",
               "seats": [
                 "flutes",
                 "oboes",
-                "clarinets",
+                "clarinets"
+              ]
+            },
+            {
+              "name": "Running violins",
+              "role": "accompaniment",
+              "seats": [
+                "violins1",
+                "violins2"
+              ]
+            },
+            {
+              "name": "Bassoons, horns and low strings",
+              "role": "accent",
+              "seats": [
                 "bassoons",
                 "horns",
-                "timpani",
-                "percussion",
-                "violins1",
-                "violins2",
                 "violas",
                 "cellos",
                 "basses"
+              ]
+            },
+            {
+              "name": "Timpani",
+              "role": "accent",
+              "seats": [
+                "timpani"
               ]
             },
             {
@@ -6203,14 +6235,14 @@ window.PIECE = {
           "instruments": [
             {
               "name": "Horns",
-              "role": "melody",
+              "role": "accent",
               "seats": [
                 "horns"
               ]
             },
             {
               "name": "Trumpets",
-              "role": "melody",
+              "role": "accent",
               "seats": [
                 "trumpets"
               ]
@@ -6255,11 +6287,25 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Strings",
+              "name": "Violins and clarinets",
               "role": "melody",
               "seats": [
                 "violins1",
                 "violins2",
+                "clarinets"
+              ]
+            },
+            {
+              "name": "Trumpets",
+              "role": "melody",
+              "seats": [
+                "trumpets"
+              ]
+            },
+            {
+              "name": "Violas, cellos and basses",
+              "role": "accompaniment",
+              "seats": [
                 "violas",
                 "cellos",
                 "basses"
@@ -6273,13 +6319,6 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Clarinets",
-              "role": "accompaniment",
-              "seats": [
-                "clarinets"
-              ]
-            },
-            {
               "name": "Bassoons",
               "role": "accompaniment",
               "seats": [
@@ -6287,11 +6326,10 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Brass",
+              "name": "Horns and trombones",
               "role": "accompaniment",
               "seats": [
                 "horns",
-                "trumpets",
                 "trombones"
               ]
             }
@@ -6320,10 +6358,16 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Flutes and oboes",
+              "name": "Flutes",
               "role": "melody",
               "seats": [
-                "flutes",
+                "flutes"
+              ]
+            },
+            {
+              "name": "Oboes",
+              "role": "accent",
+              "seats": [
                 "oboes"
               ]
             },
@@ -6445,27 +6489,27 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Woodwinds",
+              "name": "Flutes, oboes and violins",
               "role": "melody",
               "seats": [
                 "flutes",
                 "oboes",
-                "clarinets"
+                "violins1",
+                "violins2"
               ]
             },
             {
-              "name": "Horns",
+              "name": "Clarinets and horns",
               "role": "accompaniment",
               "seats": [
+                "clarinets",
                 "horns"
               ]
             },
             {
-              "name": "Strings",
+              "name": "Violas",
               "role": "accompaniment",
               "seats": [
-                "violins1",
-                "violins2",
                 "violas"
               ]
             },
@@ -6800,24 +6844,18 @@ window.PIECE = {
               ]
             },
             {
+              "name": "Oboes and clarinets",
+              "role": "melody",
+              "seats": [
+                "oboes",
+                "clarinets"
+              ]
+            },
+            {
               "name": "Percussion",
               "role": "accent",
               "seats": [
                 "percussion"
-              ]
-            },
-            {
-              "name": "Oboes",
-              "role": "accompaniment",
-              "seats": [
-                "oboes"
-              ]
-            },
-            {
-              "name": "Clarinets",
-              "role": "accompaniment",
-              "seats": [
-                "clarinets"
               ]
             },
             {
@@ -6908,6 +6946,13 @@ window.PIECE = {
               "seats": [
                 "bassoons"
               ]
+            },
+            {
+              "name": "Basses",
+              "role": "bass",
+              "seats": [
+                "basses"
+              ]
             }
           ]
         },
@@ -6920,16 +6965,24 @@ window.PIECE = {
             "page": 195
           },
           "kind": "instrument",
-          "caption": "Two flutes, sweetly, over soft horn chords, triangle and harp.",
+          "caption": "Flute and oboe play sweetly together. Listen for the first violins answering over soft horn chords, triangle and harp.",
           "note": "",
           "replay": null,
           "interpretation": false,
           "instruments": [
             {
-              "name": "Flutes",
+              "name": "Flutes and oboes",
               "role": "melody",
               "seats": [
-                "flutes"
+                "flutes",
+                "oboes"
+              ]
+            },
+            {
+              "name": "First violins",
+              "role": "melody",
+              "seats": [
+                "violins1"
               ]
             },
             {
@@ -6954,20 +7007,18 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Strings",
+              "name": "Lower strings",
               "role": "accompaniment",
               "seats": [
-                "violins1",
                 "violins2",
                 "violas",
                 "cellos"
               ]
             },
             {
-              "name": "Woodwinds",
+              "name": "Clarinets and bassoons",
               "role": "accompaniment",
               "seats": [
-                "oboes",
                 "clarinets",
                 "bassoons"
               ]
@@ -7003,19 +7054,30 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Full orchestra",
+              "name": "Flutes, clarinets and violins",
               "role": "melody",
               "seats": [
                 "flutes",
-                "oboes",
                 "clarinets",
+                "violins1",
+                "violins2"
+              ]
+            },
+            {
+              "name": "Oboes, bassoons and brass",
+              "role": "accompaniment",
+              "seats": [
+                "oboes",
                 "bassoons",
                 "horns",
                 "trumpets",
-                "trombones",
-                "percussion",
-                "violins1",
-                "violins2",
+                "trombones"
+              ]
+            },
+            {
+              "name": "Violas, cellos and basses",
+              "role": "accompaniment",
+              "seats": [
                 "violas",
                 "cellos",
                 "basses"
@@ -7049,14 +7111,14 @@ window.PIECE = {
           "instruments": [
             {
               "name": "Trumpets",
-              "role": "melody",
+              "role": "accent",
               "seats": [
                 "trumpets"
               ]
             },
             {
               "name": "Horns",
-              "role": "melody",
+              "role": "accent",
               "seats": [
                 "horns"
               ]
@@ -7074,8 +7136,8 @@ window.PIECE = {
               "seats": [
                 "violins1",
                 "violins2",
-                "violas",
-                "cellos"
+                "cellos",
+                "violas"
               ]
             }
           ],
@@ -7161,6 +7223,22 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
+              "name": "Violins",
+              "role": "melody",
+              "seats": [
+                "violins1",
+                "violins2"
+              ]
+            },
+            {
+              "name": "Flutes and oboes",
+              "role": "melody",
+              "seats": [
+                "flutes",
+                "oboes"
+              ]
+            },
+            {
               "name": "Tambourine",
               "role": "accent",
               "seats": [
@@ -7168,31 +7246,10 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Violins",
-              "role": "melody",
-              "seats": [
-                "violins1"
-              ]
-            },
-            {
               "name": "Horns",
               "role": "accompaniment",
               "seats": [
                 "horns"
-              ]
-            },
-            {
-              "name": "Flutes",
-              "role": "accompaniment",
-              "seats": [
-                "flutes"
-              ]
-            },
-            {
-              "name": "Oboes",
-              "role": "accompaniment",
-              "seats": [
-                "oboes"
               ]
             },
             {
@@ -7207,13 +7264,6 @@ window.PIECE = {
               "role": "accompaniment",
               "seats": [
                 "trombones"
-              ]
-            },
-            {
-              "name": "Second violins",
-              "role": "accompaniment",
-              "seats": [
-                "violins2"
               ]
             }
           ]
@@ -7303,27 +7353,35 @@ window.PIECE = {
             "page": 214
           },
           "kind": "instrument",
-          "caption": "Woodwinds flutter in soft chords over violins in rapid repeated notes.",
+          "caption": "Flutes and violins flutter together in rapid repeated notes. Clarinets, horns and cellos sing a slower line underneath.",
           "note": "",
           "replay": null,
           "interpretation": false,
           "instruments": [
             {
-              "name": "Woodwinds",
+              "name": "Flutes and violins",
               "role": "melody",
               "seats": [
                 "flutes",
-                "oboes",
-                "clarinets",
-                "bassoons"
+                "violins1",
+                "violins2"
               ]
             },
             {
-              "name": "Violins",
+              "name": "Clarinets, horns and cellos",
+              "role": "melody",
+              "seats": [
+                "clarinets",
+                "horns",
+                "cellos"
+              ]
+            },
+            {
+              "name": "Oboes and bassoons",
               "role": "accompaniment",
               "seats": [
-                "violins1",
-                "violins2"
+                "oboes",
+                "bassoons"
               ]
             },
             {
@@ -7334,24 +7392,9 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Horns",
-              "role": "accompaniment",
-              "seats": [
-                "horns"
-              ]
-            },
-            {
-              "name": "Trumpets",
-              "role": "accompaniment",
-              "seats": [
-                "trumpets"
-              ]
-            },
-            {
-              "name": "Cellos and basses",
+              "name": "Basses",
               "role": "bass",
               "seats": [
-                "cellos",
                 "basses"
               ]
             },
@@ -7379,10 +7422,23 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Strings",
+              "name": "First violins",
               "role": "melody",
               "seats": [
-                "violins1",
+                "violins1"
+              ]
+            },
+            {
+              "name": "Flutes",
+              "role": "melody",
+              "seats": [
+                "flutes"
+              ]
+            },
+            {
+              "name": "Second violins and violas",
+              "role": "accompaniment",
+              "seats": [
                 "violins2",
                 "violas"
               ]
@@ -7441,16 +7497,10 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Trumpets",
+              "name": "Bassoons and strings",
               "role": "melody",
               "seats": [
-                "trumpets"
-              ]
-            },
-            {
-              "name": "Strings",
-              "role": "melody",
-              "seats": [
+                "bassoons",
                 "violins1",
                 "violins2",
                 "violas",
@@ -7459,13 +7509,25 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Woodwinds",
+              "name": "Oboes and clarinets",
+              "role": "melody",
+              "seats": [
+                "oboes",
+                "clarinets"
+              ]
+            },
+            {
+              "name": "Trumpets",
+              "role": "accent",
+              "seats": [
+                "trumpets"
+              ]
+            },
+            {
+              "name": "Flutes",
               "role": "accompaniment",
               "seats": [
-                "flutes",
-                "oboes",
-                "clarinets",
-                "bassoons"
+                "flutes"
               ]
             },
             {
@@ -7499,23 +7561,40 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Full orchestra",
+              "name": "Flutes, oboes, clarinets and violins",
               "role": "melody",
               "seats": [
                 "flutes",
                 "oboes",
                 "clarinets",
+                "violins1",
+                "violins2"
+              ]
+            },
+            {
+              "name": "Bassoons and brass",
+              "role": "accompaniment",
+              "seats": [
                 "bassoons",
                 "horns",
                 "trumpets",
-                "trombones",
-                "timpani",
-                "percussion",
-                "violins1",
-                "violins2",
+                "trombones"
+              ]
+            },
+            {
+              "name": "Violas, cellos and basses",
+              "role": "accompaniment",
+              "seats": [
                 "violas",
                 "cellos",
                 "basses"
+              ]
+            },
+            {
+              "name": "Timpani",
+              "role": "accent",
+              "seats": [
+                "timpani"
               ]
             },
             {
@@ -7552,17 +7631,17 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Violins",
+              "name": "First violins",
               "role": "melody",
               "seats": [
-                "violins1",
-                "violins2"
+                "violins1"
               ]
             },
             {
-              "name": "Violas",
+              "name": "Second violins and violas",
               "role": "accompaniment",
               "seats": [
+                "violins2",
                 "violas"
               ]
             },
@@ -7680,13 +7759,6 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Timpani",
-              "role": "bass",
-              "seats": [
-                "timpani"
-              ]
-            },
-            {
               "name": "Cymbals and triangle",
               "role": "accent",
               "seats": [
@@ -7711,18 +7783,26 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Horns (the stern motive)",
+              "name": "Horns, oboes and trumpets (the stern motive)",
               "role": "melody",
               "seats": [
-                "horns"
+                "horns",
+                "oboes",
+                "trumpets"
               ]
             },
             {
-              "name": "Trombones and trumpets",
+              "name": "First violins",
+              "role": "melody",
+              "seats": [
+                "violins1"
+              ]
+            },
+            {
+              "name": "Trombones",
               "role": "accompaniment",
               "seats": [
-                "trombones",
-                "trumpets"
+                "trombones"
               ]
             },
             {
@@ -7734,18 +7814,16 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Oboes and bassoons",
+              "name": "Bassoons",
               "role": "accompaniment",
               "seats": [
-                "oboes",
                 "bassoons"
               ]
             },
             {
-              "name": "Strings",
+              "name": "Lower strings",
               "role": "accompaniment",
               "seats": [
-                "violins1",
                 "violins2",
                 "violas",
                 "cellos",
@@ -7790,8 +7868,18 @@ window.PIECE = {
           "interpretation": true,
           "instruments": [
             {
-              "name": "Full orchestra",
+              "name": "Violins, violas and cellos",
               "role": "melody",
+              "seats": [
+                "violins1",
+                "violins2",
+                "violas",
+                "cellos"
+              ]
+            },
+            {
+              "name": "Orchestral chords",
+              "role": "accent",
               "seats": [
                 "flutes",
                 "oboes",
@@ -7803,10 +7891,6 @@ window.PIECE = {
                 "timpani",
                 "percussion",
                 "harp",
-                "violins1",
-                "violins2",
-                "violas",
-                "cellos",
                 "basses"
               ]
             }
@@ -7831,8 +7915,15 @@ window.PIECE = {
           "interpretation": true,
           "instruments": [
             {
-              "name": "Cellos and basses",
+              "name": "Bassoons",
               "role": "melody",
+              "seats": [
+                "bassoons"
+              ]
+            },
+            {
+              "name": "Cellos and basses",
+              "role": "colour",
               "seats": [
                 "cellos",
                 "basses"
@@ -7843,13 +7934,6 @@ window.PIECE = {
               "role": "bass",
               "seats": [
                 "timpani"
-              ]
-            },
-            {
-              "name": "Bassoons",
-              "role": "accompaniment",
-              "seats": [
-                "bassoons"
               ]
             }
           ],
@@ -7870,10 +7954,17 @@ window.PIECE = {
           "interpretation": true,
           "instruments": [
             {
-              "name": "Trumpets and trombones",
+              "name": "Trumpets and clarinets",
               "role": "melody",
               "seats": [
                 "trumpets",
+                "clarinets"
+              ]
+            },
+            {
+              "name": "Trombones",
+              "role": "accent",
+              "seats": [
                 "trombones"
               ]
             },
@@ -7897,13 +7988,6 @@ window.PIECE = {
               "role": "bass",
               "seats": [
                 "timpani"
-              ]
-            },
-            {
-              "name": "Clarinets",
-              "role": "accompaniment",
-              "seats": [
-                "clarinets"
               ]
             },
             {
@@ -7938,11 +8022,10 @@ window.PIECE = {
           "interpretation": false,
           "instruments": [
             {
-              "name": "Violins",
+              "name": "First violins",
               "role": "melody",
               "seats": [
-                "violins1",
-                "violins2"
+                "violins1"
               ]
             },
             {
@@ -7960,9 +8043,10 @@ window.PIECE = {
               ]
             },
             {
-              "name": "Violas (plucked)",
+              "name": "Second violins and plucked violas",
               "role": "accompaniment",
               "seats": [
+                "violins2",
                 "violas"
               ]
             },
